@@ -30,6 +30,7 @@ Pick which unit is large; the other always sits right next to it.
 
 ## What's new
 
+- **2.3.7**: new App Store pictures, and Android forecasts that read back exactly as saved on freezing days.
 - **2.3.6**: a new icon, widgets' "Now" matching the app, Today's icon showing the sky now, readings that never wrap away
   from their unit. The Android APK is now signed with the Google Play upload key: a copy installed before
   26 November 2026 must be uninstalled first, as Android won't update over a different key.
