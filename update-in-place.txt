@@ -1,0 +1,46 @@
+== old install script (no lsregister) (new build 279)
+bundle id:                  Two Degrees (0x2054)
+class:                      kLSBundleClassApplication (0x2)
+container:                  / (0x4)
+mount state:                mounted
+Mach-O UUIDs:               32FD0C85-F22E-3827-9922-79ACEA203A30, 97AE5F4A-13BB-3F0E-82CF-A502385FE6F9
+sequenceNum:                8276
+path:                       /Users/runner/work/_temp/inplace/app/TwoDegrees.app (0x3848)
+directory:                  ~
+name:                       Two Degrees
+displayName:                Two Degrees
+localizedNames:             "LSDefaultLocalizedValue" = "Two Degrees"
+localizedShortNames:        "LSDefaultLocalizedValue" = "Two Degrees"
+category:                   public.app-category.weather (0xd738)
+identifier:                 com.bradcowdrey.twodegrees
+version:                    279.0 ({length = 32, bytes = 0x17010000 00000000 00000000 00000000 ... 00000000 00000000 })
+versionString:              279
+displayVersion:             0.0.0-selftest
+mod date:                   2026-12-02 20:33 (POSIX 1796243631, 𝛥 18sec)
+exec mod date:              2026-12-02 20:33 (POSIX 1796243632, 𝛥 17sec)
+reg date:                   2026-12-02 20:33 (POSIX 1796243639, 𝛥 10sec)
+rec mod date:               2026-12-02 20:33 (POSIX 1796243639, 𝛥 10sec)
+type code:                  'APPL' (4150504c)
+creator code:               '????' (3f3f3f3f)
+bundle flags:               has-display-name  launch-disabled (0000000000000082)
+plist flags:                has-custom-bindings (0000000000010000)
+icon flags:                 relative-icon-path  supports-asset-catalog (0000000000000005)
+slices:                     x86_64  arm64 (0000000000000088)
+item flags:                 package  application  container  native-app  extension-hidden (000000000010008e)
+App Nap:                    capable (0000000000000001)
+eGPU:                       capable  can-change (0000000000000005)
+safeAperture system fullscreen: capable  can-change (0000000000000005)
+safeAperture app fullscreen: capable  can-change (0000000000000005)
+safeAperture windowed:      capable  can-change (0000000000000005)
+Game Mode:                  capable  can-change (0000000000000005)
+Identified Game:            capable  can-change (0000000000000005)
+platform:                   native
+iconName:                   AppIcon
+iconDict:                   1 values (69584 (0x10fd0))
+                            {
+                                CFBundlePrimaryIcon =     {
+== new install script (new build 279)
+path:                       /Users/runner/work/_temp/inplace/app/TwoDegrees.app (0x3850)
+identifier:                 com.bradcowdrey.twodegrees
+version:                    279.0 ({length = 32, bytes = 0x17010000 00000000 00000000 00000000 ... 00000000 00000000 })
+versionString:              279
