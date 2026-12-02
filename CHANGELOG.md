@@ -8,6 +8,11 @@ A **patch** (2.0.1) fixes things, a **minor** version (2.1.0) adds features, and
 (3.0.0) is a big redesign or a change that stops something working the way it did. The build number
 counts every change ever made, so each build is higher than the last.
 
+## [2.3.8] - 2026-12-02
+
+- **Updated Terms of Use and Privacy** (December 1, 2026): they now also cover Cowdrey.PDF, Bearings, Golden Hour and
+  Cowdrey One. What they say about Two Degrees is unchanged. You're asked to agree once more.
+
 ## [2.3.7] - 2026-12-01
 
 - **New App Store pictures** for iPhone, iPad and Mac, in the Cowdrey family style.
@@ -299,6 +304,7 @@ Also new on [bradcowdrey.com/two-degrees](https://bradcowdrey.com/two-degrees) s
 - First release: the weather in °F and °C at once, in the Dock (a live temperature on the icon) and the menu bar,
   with the next 24 hours, a 5-day forecast, up to five cities and a Share button. Data from Open-Meteo.
 
+[2.3.8]: https://github.com/bradleycowdrey/two-degrees/releases/tag/v2.3.8
 [2.3.7]: https://github.com/bradleycowdrey/two-degrees/releases/tag/v2.3.7
 [2.3.6]: https://github.com/bradleycowdrey/two-degrees/releases/tag/v2.3.6
 [2.3.5]: https://github.com/bradleycowdrey/two-degrees/releases/tag/v2.3.5
