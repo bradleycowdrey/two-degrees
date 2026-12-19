@@ -10,10 +10,10 @@ counts every change ever made, so each build is higher than the last.
 
 ## [Unreleased]
 
-- **Highlights** (web): a short card under the reading with what's worth knowing in the next five days —
+- **Highlights** (iPhone, iPad, Mac and web): a short card under the reading with what's worth knowing in the next five days —
   rain on the way, a big change in temperature, frost, strong gusts, very high UV, a day far from normal.
   Each opens its day. It only appears when there's something to say.
-- **Temperature | Rain | Wind** (web): one small switch on the hourly card shows the next 24 hours and the
+- **Temperature | Rain | Wind** (iPhone, iPad, Mac and web): one small switch on the hourly card shows the next 24 hours and the
   10 days as chances and amounts of rain, or as wind speed, direction and gusts.
 - **Two columns on wide windows** (web): the forecast on the left, the map and tiles on the right.
 - Cards and switches have a lighter, glassier finish.

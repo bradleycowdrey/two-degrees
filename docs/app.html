@@ -1649,11 +1649,13 @@
         break;
       }
     }
-    // Frost: the first night at or below freezing, when it isn't freezing now.
-    if (cur.t > 1) {
-      const i = days.slice(0, 3).findIndex((d) => d.min <= 0);
-      if (i >= 0) out.push({ day: i, rank: 3, icon: 'freeze', acc: '#B4D2F0', title: `Freezing ${i === 0 ? 'tonight' : dayWord(days[i], i) + ' night'}`,
-        sub: `Low ${span(days[i].min)}`, at: days[i].date + 'T04:00' });
+    // Frost: the first hour at or below freezing in the next 60, when it isn't freezing now, with the
+    // lowest reading of the 12 hours from then.
+    const k = cur.t > 1 ? ahead.slice(0, 60).findIndex((h) => h.t <= 0) : -1;
+    if (k >= 0) {
+      const low = Math.min(...ahead.slice(k, k + 12).map((h) => h.t));
+      out.push({ day: dayIndex(ahead[k].time), rank: 3, icon: 'freeze', acc: '#B4D2F0', title: `Freezing ${partOfDay(ahead[k].time, today)}`,
+        sub: `Low ${span(low)}`, at: ahead[k].time });
     }
     // Strong gusts: 55 km/h (about 35 mph) or more.
     const gi = days.slice(0, 5).findIndex((d) => d.gmax != null && d.gmax >= 55);

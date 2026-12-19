@@ -140,7 +140,7 @@ Settings (Mac Settings › General; iPhone ⋯ menu › Units; Android ⋮ menu;
 
 - Up to **20** cities of your own (My Location doesn't count). Update every "up to 5" message.
 
-## 15. Highlights (web first, 2.4)
+## 15. Highlights (web, iPhone, iPad and Mac, 2.4; Android to follow)
 
 A short card under the reading (and under any severe weather alerts), shown only when something is worth
 saying; otherwise it isn't there at all. At most **three** lines, soonest first. Each line is a tinted
@@ -152,8 +152,9 @@ The rules, over the next five days:
   reason "85% chance · about 0.22 in that day" (no amount for snow).
 - **A big swing**: the first of the next five days whose high is ≥ 6 °C from the day before's:
   "Much colder Thursday", "High 41°F · 5°C, 14° below the day before" (degrees in the larger unit).
-- **Frost**: today, tomorrow or the day after has a low ≤ 0 °C while it's above 1 °C now: "Freezing
-  tonight" / "Freezing tomorrow night", "Low 28°F · -2°C".
+- **Frost**: the first hour in the next 60 at or below 0 °C, while it's above 1 °C now, named by its part
+  of the day ("Freezing tonight", "Freezing tomorrow morning"), with the lowest reading of the 12 hours
+  from then: "Low 28°F · -2°C".
 - **Strong gusts**: the first of the next five days with gusts ≥ 55 km/h: "Strong gusts Friday",
   "Gusts to 40 mph · 64 km/h".
 - **Very high UV**: today's max ≥ 8, in daylight before 3 PM: "Very high UV today", "UV 9 around midday.
@@ -161,7 +162,7 @@ The rules, over the next five days:
 - **Far from normal**: today's high ≥ 5 °C from the normal high (section 13): "Unusually warm today",
   "High 12° above normal for the date".
 
-## 16. Temperature | Rain | Wind (web first, 2.4)
+## 16. Temperature | Rain | Wind (web, iPhone, iPad and Mac, 2.4; Android to follow)
 
 One small three-way switch in the hourly card's title row (a thermometer, a drop, the wind lines; the
 chosen one in white), changing both the next 24 hours and the 10-day forecast. Temperature is the
@@ -171,13 +172,15 @@ default and is chosen again on each visit. Nothing else on the page changes.
   around 3 PM (70%). Total 0.19 in."), or "No rain expected in the next 24 hours." Each hour: a thin
   column filled to the chance (rain blue, snow white), the chance in blue (grey under 20%), the amount
   below when ≥ 0.1 mm. Each day: the chance, a blue bar filled to it, and the day's total with the other
-  system under it (blank on a dry day). The days' title row says "Chance · in" (or mm).
+  system under it (blank on a dry day). The days' title row says "Chance · in" (or mm); not on the Mac,
+  where that row is the line that folds the card.
 - **Wind**: the line gives the range and the gusts ("Wind 3 to 9 mph, gusts to 18 mph around 2 PM.").
   Each hour: an arrow the way the wind blows, the speed, "gust 15". Each day: the dominant direction's
   arrow, a mint bar to the top speed with a fainter part out to the top gust (one scale for the ten
-  days), the top speed and "gust 22". The title row names the wind unit.
+  days), the top speed and "gust 22". The title row names the wind unit (not on the Mac, as above).
+  Hours without a direction of their own use their day's dominant direction.
 
-## 17. Wide windows (web first, 2.4)
+## 17. Wide windows (web, 2.4)
 
 At 1000 px and wider (a laptop, an iPad on its side), the page is two columns, as the iPhone in
 landscape: on the left the reading, alerts, Highlights, Next 2 hours, the hourly card and the 10 days;

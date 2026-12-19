@@ -91,6 +91,7 @@ private struct WeatherPanelContent: View {
                             }
                         if let forecast = store.activeForecast {
                             AlertCards(city: store.active)
+                            HighlightsCard(forecast: forecast, city: store.active)
                             NextHoursCard(forecast: forecast)
                             HourlyCard(forecast: forecast)
                             daysSection(forecast).id("days")

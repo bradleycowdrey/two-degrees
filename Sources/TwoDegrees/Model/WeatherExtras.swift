@@ -196,6 +196,136 @@ enum NextHours {
     }
 }
 
+// MARK: - Temperature | Rain | Wind
+
+/// What the hourly card and the 10-day forecast show (design/weather-features.md, section 16).
+enum ForecastView: String, CaseIterable, Identifiable {
+    case temperature, rain, wind
+    var id: String { rawValue }
+    var label: String { ["temperature": "Temperature", "rain": "Rain", "wind": "Wind"][rawValue]! }
+    var symbol: String { ["temperature": "thermometer.medium", "rain": "drop.fill", "wind": "wind"][rawValue]! }
+
+    /// An amount without its unit, for the columns ("0.12", "3.4"): the unit is named once above them.
+    static func rainNumber(_ mm: Double, _ unit: RainUnit) -> String {
+        if mm < 0.005 { return "0" }
+        if unit == .inch { let inches = mm / 25.4; return inches < 0.01 ? "<0.01" : String(format: "%.2f", inches) }
+        return mm < 10 ? String(format: "%.1f", mm) : "\(Int(mm.rounded()))"
+    }
+
+    /// The line above the hours in the Rain view.
+    static func rainLine(_ forecast: Forecast, rainUnit: RainUnit, unit: TempUnit) -> String {
+        let hours = forecast.upcomingHours
+        guard let peak = hours.filter({ $0.rainChance >= 30 }).max(by: { $0.rainChance < $1.rainChance }) else {
+            return NextHours.shows(forecast) ? "Some rain in the next two hours, then little chance." : "No rain expected in the next 24 hours."
+        }
+        let what = Condition.isSnow(peak.code) ? "Snow" : ([95, 96, 99].contains(peak.code) ? "Storms" : "Rain")
+        let total = hours.compactMap(\.precipitation).reduce(0, +)
+        return "\(what) most likely around \(Forecast.format(peak.time, "j")) (\(peak.rainChance)%)." + (total >= 0.1 ? " Total \(rainUnit.text(total, temp: unit).main)." : "")
+    }
+
+    /// The line above the hours in the Wind view: the range, and the gusts when they stand out.
+    static func windLine(_ forecast: Forecast, windUnit: WindUnit, unit: TempUnit) -> String {
+        let hours = forecast.upcomingHours.filter { $0.wind != nil }
+        guard let low = hours.compactMap(\.wind).min(), let high = hours.compactMap(\.wind).max() else { return "" }
+        let w = windUnit.resolved(unit)
+        let range = w.value(low) == w.value(high) ? "\(w.value(high)) \(w.label)" : "\(w.value(low)) to \(w.value(high)) \(w.label)"
+        if let gust = hours.filter({ $0.gusts != nil }).max(by: { $0.gusts! < $1.gusts! }), let g = gust.gusts, g - high >= 10 {
+            return "Wind \(range), gusts to \(w.value(g)) \(w.label) around \(Forecast.format(gust.time, "j"))."
+        }
+        return "Wind \(range)."
+    }
+}
+
+// MARK: - Highlights
+
+/// The few things worth knowing in the next five days, a line each (design/weather-features.md,
+/// section 15). At most three, soonest first; none, and the card isn't shown. Rain in the next 12 hours
+/// is left to the hourly card's line, so nothing is said twice.
+enum Highlights {
+    struct Item: Identifiable {
+        let title: String
+        let reason: String
+        let symbol: String
+        let accent: UInt32
+        /// The day it's about (a `Forecast.Day.date`), which tapping opens.
+        let day: Date
+        let at: Date
+        let rank: Int
+        var id: String { title }
+    }
+
+    static func items(_ forecast: Forecast, climate: Climate?, unit: TempUnit, windUnit: WindUnit, rainUnit: RainUnit) -> [Item] {
+        let calendar = Forecast.localCalendar
+        let now = forecast.now
+        let days = forecast.days.prefix(10).enumerated().map { $0.offset == 0 ? $0.element.including(now.temperature) : $0.element }
+        guard let today = days.first else { return [] }
+        let other = unit.other
+        let span = { (c: Double) in "\(unit.spaced(unit.value(c))) · \(other.spaced(other.value(c)))" }
+        let degrees = { (dc: Double) in Int(abs(unit == .fahrenheit ? dc * 9 / 5 : dc).rounded()) }
+        let name = { (i: Int) -> String in i == 0 ? "today" : i == 1 ? "tomorrow" : Forecast.format(days[i].date, "EEEE") }
+        let at = { (i: Int, hour: Double) in days[i].date.addingTimeInterval(hour * 3600) }
+        var out: [Item] = []
+
+        // Rain or snow on the way, after a dry spell of at least 12 hours.
+        let hourStart = calendar.dateInterval(of: .hour, for: now.time)?.start ?? now.time
+        let ahead = Array(forecast.hours.filter { $0.time > hourStart }.prefix(120))
+        let soonWet = ahead.prefix(12).contains { $0.rainChance >= 50 } || Condition.isWet(now.code)
+        if !soonWet, let wet = ahead.dropFirst(12).first(where: { $0.rainChance >= 50 }),
+           let i = days.firstIndex(where: { calendar.isDate($0.date, inSameDayAs: wet.time) }) {
+            let snow = Condition.isSnow(wet.code)
+            let word = snow ? "Snow" : ([95, 96, 99].contains(wet.code) ? "Storms" : "Rain")
+            var reason = "\(wet.rainChance)% chance"
+            if !snow, let mm = days[i].precipitation, mm >= 0.1 { reason += " · about \(rainUnit.text(mm, temp: unit).main) that day" }
+            out.append(Item(title: "\(word) likely \(partOfDay(wet.time, today: today.date))", reason: reason,
+                            symbol: snow ? "cloud.snow.fill" : "cloud.rain.fill", accent: snow ? 0xF4F7FB : 0x8DB4E2,
+                            day: days[i].date, at: wet.time, rank: 1))
+        }
+        // A big swing in the high from one day to the next: 6 °C (about 11 °F) or more.
+        if days.count > 1, let i = (1..<min(days.count, 6)).first(where: { abs(days[$0].high - days[$0 - 1].high) >= 6 }) {
+            let dc = days[i].high - days[i - 1].high
+            out.append(Item(title: "\(dc > 0 ? "Much warmer" : "Much colder") \(name(i))",
+                            reason: "High \(span(days[i].high)), \(degrees(dc))° \(dc > 0 ? "above" : "below") the day before",
+                            symbol: "thermometer.medium", accent: dc > 0 ? 0xF28B62 : 0x8CC0F5, day: days[i].date, at: at(i, 12), rank: 2))
+        }
+        // Frost: the first hour at or below freezing in the next 60, when it isn't freezing now, with the
+        // lowest reading of the 12 hours from then.
+        if now.temperature > 1, let k = ahead.prefix(60).firstIndex(where: { $0.temperature <= 0 }),
+           let i = days.firstIndex(where: { calendar.isDate($0.date, inSameDayAs: ahead[k].time) }) {
+            let low = ahead[k..<min(k + 12, ahead.count)].map(\.temperature).min() ?? ahead[k].temperature
+            out.append(Item(title: "Freezing \(partOfDay(ahead[k].time, today: today.date))", reason: "Low \(span(low))",
+                            symbol: "snowflake", accent: 0xB4D2F0, day: days[i].date, at: ahead[k].time, rank: 3))
+        }
+        // Strong gusts: 55 km/h (about 35 mph) or more.
+        if let i = days.prefix(5).firstIndex(where: { ($0.gustMax ?? 0) >= 55 }), let g = days[i].gustMax {
+            let text = windUnit.text(g, temp: unit)
+            out.append(Item(title: "Strong gusts \(name(i))", reason: "Gusts to \(text.main)\(text.other.map { " · \($0)" } ?? "")",
+                            symbol: "wind", accent: 0x9EDCC2, day: days[i].date, at: at(i, 12), rank: 4))
+        }
+        // Very high UV today, while the sun is still up.
+        if let uv = today.uvIndex, uv >= 8, now.isDay, calendar.component(.hour, from: now.time) < 15 {
+            out.append(Item(title: "\(Meteo.uvLevel(uv)) UV today", reason: "UV \(Int(uv.rounded())) around midday. Use sun protection.",
+                            symbol: "sun.max.fill", accent: uv < 11 ? 0xE5604A : 0xB57BD0, day: today.date, at: at(0, 12), rank: 5))
+        }
+        // Today far from normal for the date: 5 °C (9 °F) or more.
+        if let normal = climate?.entry(for: today.date)?.normalHigh, abs(today.high - normal) >= 5 {
+            let dc = today.high - normal
+            out.append(Item(title: "Unusually \(dc > 0 ? "warm" : "cold") today", reason: "High \(degrees(dc))° \(dc > 0 ? "above" : "below") normal for the date",
+                            symbol: "chart.line.uptrend.xyaxis", accent: dc > 0 ? 0xF2A65A : 0x8CC0F5, day: today.date, at: at(0, 12), rank: 6))
+        }
+        return Array(out.sorted { $0.at != $1.at ? $0.at < $1.at : $0.rank < $1.rank }.prefix(3))
+    }
+
+    /// "this afternoon", "tonight", "tomorrow morning", "Monday afternoon".
+    static func partOfDay(_ time: Date, today: Date) -> String {
+        let calendar = Forecast.localCalendar
+        let hour = calendar.component(.hour, from: time)
+        let part = hour < 5 ? "overnight" : hour < 12 ? "morning" : hour < 17 ? "afternoon" : "evening"
+        if calendar.isDate(time, inSameDayAs: today) { return part == "evening" || part == "overnight" ? "tonight" : "this \(part)" }
+        let tomorrow = calendar.date(byAdding: .day, value: 1, to: today).map { calendar.isDate(time, inSameDayAs: $0) } ?? false
+        return "\(tomorrow ? "tomorrow" : Forecast.format(time, "EEEE")) \(part == "overnight" ? "night" : part)"
+    }
+}
+
 // MARK: - Moon
 
 enum Moon {
