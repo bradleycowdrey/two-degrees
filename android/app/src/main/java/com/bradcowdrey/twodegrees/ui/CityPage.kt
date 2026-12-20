@@ -77,6 +77,8 @@ import com.bradcowdrey.twodegrees.Brand
 import com.bradcowdrey.twodegrees.City
 import com.bradcowdrey.twodegrees.Condition
 import com.bradcowdrey.twodegrees.Forecast
+import com.bradcowdrey.twodegrees.ForecastView
+import com.bradcowdrey.twodegrees.Highlights
 import com.bradcowdrey.twodegrees.Meteo
 import com.bradcowdrey.twodegrees.Air
 import com.bradcowdrey.twodegrees.Detail
@@ -104,14 +106,15 @@ fun CityPage(city: City, state: WeatherStore.State, store: WeatherStore, scrollT
     val forecast = state.forecasts[city.id]
     val alerts = state.alerts[city.id].orEmpty()
     val nextHours = forecast != null && NextHours.shows(forecast)
+    val highlights = forecast?.let { Highlights.items(it, state.normals(city), state.units) }.orEmpty()
     val list = rememberLazyListState()
     val collapsed by remember { derivedStateOf { list.firstVisibleItemIndex > 0 || list.firstVisibleItemScrollOffset > 420 } }
 
     LaunchedEffect(scrollTo, forecast != null) {
         if (scrollTo != null && forecast != null && city.id == state.activeID) {
             delay(2500)
-            // Header, alerts, next 2 hours, 24 hours, days, map, tiles, more tiles.
-            val days = 2 + (if (alerts.isNotEmpty()) 1 else 0) + (if (nextHours) 1 else 0)
+            // Header, alerts, highlights, next 2 hours, 24 hours, days, map, tiles, more tiles.
+            val days = 2 + (if (alerts.isNotEmpty()) 1 else 0) + (if (highlights.isNotEmpty()) 1 else 0) + (if (nextHours) 1 else 0)
             list.animateScrollToItem(when (scrollTo) { "days" -> days; "more" -> days + 3; else -> days + 2 })
         }
     }
@@ -136,9 +139,10 @@ fun CityPage(city: City, state: WeatherStore.State, store: WeatherStore, scrollT
                 item { Header(city, state.isHere(city), forecast, state.unit, store, Modifier.statusBarsPadding().padding(top = ui.dp(36f), bottom = ui.dp(26f))) }
                 if (forecast != null) {
                     if (alerts.isNotEmpty()) item { AlertCards(city, alerts, forecast, onOpen) }
+                    if (highlights.isNotEmpty()) item { HighlightsCard(highlights, { i -> onOpen(Overlay.Day(city.id, i)) }, forecast) }
                     if (nextHours) item { NextHoursCard(forecast, state.units) }
-                    item { HourlyCard(forecast, state.unit) }
-                    item { DailyCard(forecast, state.unit) { i -> onOpen(Overlay.Day(city.id, i)) } }
+                    item { HourlyCard(forecast, state.units) }
+                    item { DailyCard(forecast, state.units) { i -> onOpen(Overlay.Day(city.id, i)) } }
                     item { MapCard(city, onOpen) }
                     item { DetailTiles(forecast, state.units) }
                     item { MoreTiles(city, forecast, state) }
@@ -234,65 +238,202 @@ private fun CompactHeader(city: City, forecast: Forecast, unit: TempUnit) {
 
 /** A frosted card with a small uppercase title, as in Apple's Weather. */
 @Composable
-fun Card(title: String, icon: ImageVector, content: @Composable () -> Unit) {
+fun Card(title: String, icon: ImageVector, trailing: (@Composable () -> Unit)? = null, content: @Composable () -> Unit) {
     val ui = LocalMetrics.current
     Column(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(ui.dp(16f))).background(Palette.card)
             .border(1.dp, Palette.cardStroke, RoundedCornerShape(ui.dp(16f))).padding(ui.dp(14f)),
         verticalArrangement = Arrangement.spacedBy(ui.dp(10f)),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.alpha(0.6f)) {
-            Icon(icon, null, tint = Color.White, modifier = Modifier.size(ui.dp(14f)))
-            Text(title.uppercase(), style = ui.text(12f, FontWeight.SemiBold))
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.weight(1f).alpha(0.6f)) {
+                Icon(icon, null, tint = Color.White, modifier = Modifier.size(ui.dp(14f)))
+                Text(title.uppercase(), style = ui.text(12f, FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+            trailing?.invoke()
         }
         content()
     }
 }
 
 @Composable
-private fun HourlyCard(forecast: Forecast, unit: TempUnit) {
+private fun HourlyCard(forecast: Forecast, units: Units) {
     val ui = LocalMetrics.current
+    val unit = units.temperature
     val other = unit.other
-    Card("Next 24 hours", Icons.Filled.Schedule) {
-        val summary = Summary.line(forecast, unit)
+    val view = ForecastViewState.view
+    Card("Next 24 hours", Icons.Filled.Schedule, trailing = { ForecastViewSwitch() }) {
+        val summary = when (view) {
+            ForecastView.TEMPERATURE -> Summary.line(forecast, unit)
+            ForecastView.RAIN -> ForecastView.rainLine(forecast, units)
+            ForecastView.WIND -> ForecastView.windLine(forecast, units)
+        }
         if (summary.isNotEmpty()) {
             Text(summary, style = ui.text(15f))
             HorizontalDivider(color = Color.White.copy(alpha = 0.2f))
         }
         LazyRow {
             itemsIndexed(forecast.upcomingHours) { index, hour ->
-                val t = if (index == 0) forecast.now.temperature else hour.temperature
                 val label = if (index == 0) "Now" else Forecast.hour(hour.time)
-                Column(
-                    Modifier.width(ui.dp(62f)).semantics(mergeDescendants = true) {
-                        contentDescription = "$label: ${Condition.name(hour.code)}, ${Speech.temperature(t)}"
-                    },
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(ui.dp(6f)),
-                ) {
-                    Text(label, style = ui.text(15f, FontWeight.SemiBold), maxLines = 1)
-                    WeatherGlyph(if (index == 0) forecast.now.code else hour.code, hour.isDay, ui.dp(26f))
-                    Text(if (hour.rainChance >= 20) "${hour.rainChance}%" else " ", style = ui.text(11f, FontWeight.SemiBold).copy(color = Palette.rain))
-                    Text("${unit.value(t)}°", style = ui.text(18f, FontWeight.Medium), maxLines = 1)
-                    Text(other.spaced(t), style = ui.text(13f), modifier = Modifier.alpha(0.6f), maxLines = 1)
+                when (view) {
+                    ForecastView.TEMPERATURE -> {
+                        val t = if (index == 0) forecast.now.temperature else hour.temperature
+                        HourColumn("$label: ${Condition.name(hour.code)}, ${Speech.temperature(t)}", label) {
+                            WeatherGlyph(if (index == 0) forecast.now.code else hour.code, hour.isDay, ui.dp(26f))
+                            Text(if (hour.rainChance >= 20) "${hour.rainChance}%" else " ", style = ui.text(11f, FontWeight.SemiBold).copy(color = Palette.rain))
+                            Text("${unit.value(t)}°", style = ui.text(18f, FontWeight.Medium), maxLines = 1)
+                            Text(other.spaced(t), style = ui.text(13f), modifier = Modifier.alpha(0.6f), maxLines = 1)
+                        }
+                    }
+                    ForecastView.RAIN -> {
+                        // The chance as a thin column filled to it, the chance, and the amount when there is one.
+                        val snow = Condition.isSnow(hour.code)
+                        val amount = hour.precipitation ?: 0.0
+                        val wet = amount >= 0.1
+                        HourColumn("$label: ${hour.rainChance} percent chance of ${if (snow) "snow" else "rain"}${if (wet) ", ${units.rain.text(amount)}" else ""}", label) {
+                            Box(Modifier.width(ui.dp(8f)).height(ui.dp(30f)).clip(CircleShape).background(Color.White.copy(alpha = 0.12f)), contentAlignment = Alignment.BottomCenter) {
+                                Box(Modifier.fillMaxWidth().height(ui.dp(30f) * (hour.rainChance.coerceIn(0, 100) / 100f)).clip(CircleShape).background(if (snow) Color.White else Palette.rain))
+                            }
+                            Text("${hour.rainChance}%", style = ui.text(18f, FontWeight.Medium).copy(color = if (hour.rainChance >= 20) Palette.rain else Color.White.copy(alpha = 0.6f)), maxLines = 1)
+                            Text(if (wet) ForecastView.rainNumber(amount, units.rain) else " ", style = ui.text(13f), modifier = Modifier.alpha(0.6f), maxLines = 1)
+                        }
+                    }
+                    ForecastView.WIND -> {
+                        val wind = if (index == 0) forecast.now.wind else hour.wind
+                        val gust = if (index == 0) forecast.now.gusts ?: hour.gusts else hour.gusts
+                        val from = (if (index == 0) forecast.now.windDirection else null) ?: hour.windDirection
+                            ?: forecast.days.firstOrNull { it.date == hour.time.toLocalDate() }?.windDirection
+                        val w = units.wind
+                        fun n(kmh: Double) = w.value(kmh).roundHalfUp()
+                        HourColumn("$label: wind ${wind?.let { "${n(it)} ${w.symbol}" } ?: "unknown"}${from?.let { " from the ${Meteo.compassName(it)}" } ?: ""}${gust?.let { ", gusts ${n(it)}" } ?: ""}", label) {
+                            Box(Modifier.height(ui.dp(30f)), contentAlignment = Alignment.Center) { WindArrow(from, ui.dp(18f)) }
+                            Text(wind?.let { "${n(it)}" } ?: "–", style = ui.text(18f, FontWeight.Medium), maxLines = 1)
+                            Text(gust?.let { "gust ${n(it)}" } ?: " ", style = ui.text(13f), modifier = Modifier.alpha(0.6f), maxLines = 1)
+                        }
+                    }
                 }
             }
         }
     }
 }
 
+/** One hour's column: its time, then whatever the view shows, read out as one line. */
 @Composable
-private fun DailyCard(forecast: Forecast, unit: TempUnit, onDay: (Int) -> Unit) {
+private fun HourColumn(description: String, label: String, content: @Composable () -> Unit) {
+    val ui = LocalMetrics.current
+    Column(
+        Modifier.width(ui.dp(62f)).semantics(mergeDescendants = true) { contentDescription = description },
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(ui.dp(6f)),
+    ) {
+        Text(label, style = ui.text(15f, FontWeight.SemiBold), maxLines = 1)
+        content()
+    }
+}
+
+@Composable
+private fun DailyCard(forecast: Forecast, units: Units, onDay: (Int) -> Unit) {
+    val ui = LocalMetrics.current
+    val unit = units.temperature
+    val view = ForecastViewState.view
     val days = forecast.days.take(10)
     val now = forecast.now.temperature
     val low = minOf(now, days.minOfOrNull { it.low } ?: now)
     val high = maxOf(now, days.maxOfOrNull { it.high } ?: now)
-    Card("${days.size}-day forecast", Icons.Filled.CalendarMonth) {
+    val windTop = maxOf(1.0, days.maxOfOrNull { maxOf(it.windMax ?: 0.0, it.gustMax ?: 0.0) } ?: 1.0)
+    // The unit the Rain and Wind views' numbers are in, named once in the title row.
+    val aside = when (view) {
+        ForecastView.RAIN -> "Chance · ${units.rain.label}"
+        ForecastView.WIND -> units.wind.symbol
+        ForecastView.TEMPERATURE -> null
+    }
+    Card("${days.size}-day forecast", Icons.Filled.CalendarMonth, trailing = { aside?.let { Text(it, style = ui.text(12f, FontWeight.Medium), modifier = Modifier.alpha(0.6f), maxLines = 1) } }) {
         Column {
             days.forEachIndexed { i, day ->
                 HorizontalDivider(color = Color.White.copy(alpha = 0.2f))
-                DailyRow(if (i == 0) day.including(now) else day, forecast.rowCode(day, i == 0), i == 0, low, high, if (i == 0) now else null, unit, Modifier.clickable { onDay(i) })
+                val d = if (i == 0) day.including(now) else day
+                val code = forecast.rowCode(day, i == 0)
+                val modifier = Modifier.clickable { onDay(i) }
+                when (view) {
+                    ForecastView.TEMPERATURE -> DailyRow(d, code, i == 0, low, high, if (i == 0) now else null, unit, modifier)
+                    ForecastView.RAIN -> DailyRainRow(d, code, i == 0, units, modifier)
+                    ForecastView.WIND -> DailyWindRow(d, code, i == 0, units, windTop, modifier)
+                }
             }
+        }
+    }
+}
+
+/** A day's name and symbol, the start of every row. */
+@Composable
+private fun DayLead(name: String, code: Int) {
+    val ui = LocalMetrics.current
+    Text(name, style = ui.text(18f, FontWeight.Medium), maxLines = 1, modifier = Modifier.width(ui.dp(56f)))
+    Box(Modifier.width(ui.dp(36f)), contentAlignment = Alignment.Center) { WeatherGlyph(code, true, ui.dp(22f)) }
+}
+
+/** Rain: the chance, a bar filled to it, and the day's total with the other system under it. */
+@Composable
+private fun DailyRainRow(day: Forecast.Day, code: Int, isToday: Boolean, units: Units, modifier: Modifier) {
+    val ui = LocalMetrics.current
+    val name = if (isToday) "Today" else Forecast.weekday(day.date)
+    val amount = day.precipitationSum ?: 0.0
+    val rain = units.rain
+    Row(
+        modifier.fillMaxWidth().heightIn(min = ui.dp(48f)).semantics(mergeDescendants = true) {
+            contentDescription = "$name: ${day.rainChance} percent chance of rain${if (amount >= 0.1) ", ${rain.text(amount)}" else ""}."
+        },
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(ui.dp(10f)),
+    ) {
+        DayLead(name, code)
+        Text("${day.rainChance}%", style = ui.text(17f, FontWeight.Medium, TextAlign.End).copy(color = if (day.rainChance >= 20) Palette.rain else Color.White.copy(alpha = 0.6f)),
+            maxLines = 1, modifier = Modifier.width(ui.dp(50f)))
+        FillBar(listOf(day.rainChance / 100.0 to Palette.rain), Modifier.weight(1f))
+        Column(Modifier.width(ui.dp(50f))) {
+            if (amount >= 0.1) {
+                Text(ForecastView.rainNumber(amount, rain), style = ui.text(17f, FontWeight.Medium), maxLines = 1)
+                Text("${ForecastView.rainNumber(amount, rain.counterpart)} ${rain.counterpart.label}", style = ui.text(11f), modifier = Modifier.alpha(0.6f), maxLines = 1)
+            }
+        }
+    }
+}
+
+/** Wind: where it comes from, the strongest wind and gusts on the ten days' shared scale, and the numbers. */
+@Composable
+private fun DailyWindRow(day: Forecast.Day, code: Int, isToday: Boolean, units: Units, windTop: Double, modifier: Modifier) {
+    val ui = LocalMetrics.current
+    val name = if (isToday) "Today" else Forecast.weekday(day.date)
+    val w = units.wind
+    fun n(kmh: Double) = w.value(kmh).roundHalfUp()
+    val accent = Color(TileAccent.WIND)
+    Row(
+        modifier.fillMaxWidth().heightIn(min = ui.dp(48f)).semantics(mergeDescendants = true) {
+            contentDescription = "$name: wind up to ${day.windMax?.let { "${n(it)} ${w.symbol}" } ?: "unknown"}" +
+                "${day.gustMax?.let { ", gusts ${n(it)}" } ?: ""}${day.windDirection?.let { ", from the ${Meteo.compassName(it)}" } ?: ""}."
+        },
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(ui.dp(10f)),
+    ) {
+        DayLead(name, code)
+        Box(Modifier.width(ui.dp(50f)), contentAlignment = Alignment.CenterEnd) { WindArrow(day.windDirection, ui.dp(16f)) }
+        FillBar(listOfNotNull(day.gustMax?.let { it / windTop to accent.copy(alpha = 0.35f) }, day.windMax?.let { it / windTop to accent }), Modifier.weight(1f))
+        Column(Modifier.width(ui.dp(50f))) {
+            Text(day.windMax?.let { "${n(it)}" } ?: "–", style = ui.text(17f, FontWeight.Medium), maxLines = 1)
+            day.gustMax?.let { Text("gust ${n(it)}", style = ui.text(11f), modifier = Modifier.alpha(0.6f), maxLines = 1) }
+        }
+    }
+}
+
+/** Bars on a 0–1 scale, drawn over one another in order. */
+@Composable
+private fun FillBar(fills: List<Pair<Double, Color>>, modifier: Modifier) {
+    val ui = LocalMetrics.current
+    BoxWithConstraints(modifier.height(ui.dp(20f)), contentAlignment = Alignment.CenterStart) {
+        val h = ui.dp(5f)
+        Box(Modifier.fillMaxWidth().height(h).clip(CircleShape).background(Color.White.copy(alpha = 0.15f)))
+        fills.forEach { (fraction, color) ->
+            Box(Modifier.width(maxOf(h, maxWidth * fraction.coerceIn(0.0, 1.0).toFloat())).height(h).clip(CircleShape).background(color))
         }
     }
 }

@@ -156,6 +156,8 @@ data class Forecast(
         val cloudLow: Double? = null,
         val cloudMid: Double? = null,
         val cloudHigh: Double? = null,
+        /** Where the wind comes from, degrees clockwise from north. */
+        val windDirection: Double? = null,
     )
 
     /** One 15-minute step: its start and the precipitation in it (mm). */

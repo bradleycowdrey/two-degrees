@@ -140,7 +140,7 @@ Settings (Mac Settings › General; iPhone ⋯ menu › Units; Android ⋮ menu;
 
 - Up to **20** cities of your own (My Location doesn't count). Update every "up to 5" message.
 
-## 15. Highlights (web, iPhone, iPad and Mac, 2.4; Android to follow)
+## 15. Highlights (web, iPhone, iPad, Mac and Android, 2.4)
 
 A short card under the reading (and under any severe weather alerts), shown only when something is worth
 saying; otherwise it isn't there at all. At most **three** lines, soonest first. Each line is a tinted
@@ -162,7 +162,7 @@ The rules, over the next five days:
 - **Far from normal**: today's high ≥ 5 °C from the normal high (section 13): "Unusually warm today",
   "High 12° above normal for the date".
 
-## 16. Temperature | Rain | Wind (web, iPhone, iPad and Mac, 2.4; Android to follow)
+## 16. Temperature | Rain | Wind (web, iPhone, iPad, Mac and Android, 2.4)
 
 One small three-way switch in the hourly card's title row (a thermometer, a drop, the wind lines; the
 chosen one in white), changing both the next 24 hours and the 10-day forecast. Temperature is the
