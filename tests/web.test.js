@@ -40,10 +40,24 @@ async function fresh(browser, w, h, query = '', api = {}) {
 async function layoutProblems(page) {
   return page.evaluate(() => {
     const problems = [];
-    const blocks = [...document.querySelectorAll('.panel > *')].filter((e) => !e.hidden && e.offsetParent !== null && getComputedStyle(e).position !== 'fixed');
+    // On a wide window the forecast and the tiles stand in two columns: each column's blocks in turn.
+    const flat = (els) => els.flatMap((e) => (getComputedStyle(e).display === 'contents' ? flat([...e.children]) : [e]));
+    const groups = [...document.querySelectorAll('.panel > *')].some((e) => e.matches('.col-main, .col-side') && getComputedStyle(e).display !== 'contents')
+      ? [[...document.querySelectorAll('.panel > :not(.col-main):not(.col-side)')].filter((e) => !e.matches('.foot')), [...document.querySelector('.col-main').children], [...document.querySelector('.col-side').children]]
+      : [flat([...document.querySelectorAll('.panel > *')])];
+    for (const group of groups) {
+    const blocks = group.filter((e) => !e.hidden && e.offsetParent !== null && getComputedStyle(e).position !== 'fixed');
     for (let i = 1; i < blocks.length; i++) {
       const a = blocks[i - 1].getBoundingClientRect(), b = blocks[i].getBoundingClientRect();
       if (b.top < a.bottom - 0.5) problems.push(`${blocks[i].className || blocks[i].tagName} overlaps ${blocks[i - 1].className || blocks[i - 1].tagName} by ${(a.bottom - b.top).toFixed(1)}px`);
+    }
+    }
+    // Two columns: side by side, and both above the footer.
+    const cm = document.querySelector('.col-main'), cs = document.querySelector('.col-side'), foot = document.querySelector('.foot');
+    if (getComputedStyle(cm).display !== 'contents') {
+      const a = cm.getBoundingClientRect(), b = cs.getBoundingClientRect(), f = foot.getBoundingClientRect();
+      if (b.left < a.right - 0.5) problems.push('the two columns overlap');
+      if (f.top < Math.max(a.bottom, b.bottom) - 0.5) problems.push('the footer overlaps the columns');
     }
     for (const sel of ['.hdr h1', '.place h2', '.place .local', '.temps', '.cond', '.hilo', '.summary', '.hour .h', '.hour .f', '.hour .c', '.day .d', '.day .lo', '.day .hi', '.foot .brand', '.foot .status', '#statusText',
       '.chip', '.alert b', '.alert .m', '.soon-line', '#soonAside', '.dt .eyebrow', '.dt .dv', '.dt .ds', '.dt .dn', '.mapcard b', '#mapText']) {
@@ -157,7 +171,8 @@ async function setSize(page, size) {
     // The reading: centred, the city, both units on one baseline, the sky, today's high and low in each unit.
     const hilo = await page.$$eval('.hilo', (els) => els.map((e) => [...e.children].map((c) => c.textContent).join(' ')));
     check(/^H:-?\d+°F L:-?\d+°F$/.test(hilo[0]) && /^H:-?\d+°C L:-?\d+°C$/.test(hilo[1]), t(`today's high and low, in the larger unit then the other (${hilo.join(' | ')})`));
-    const centred = await page.evaluate(() => { const p = document.querySelector('.panel').getBoundingClientRect(), mid = (e) => { const r = e.getBoundingClientRect(); return r.left + r.width / 2; };
+    // Centred on the page, or on its column when a wide window has two.
+    const centred = await page.evaluate(() => { const p = document.querySelector('.now').getBoundingClientRect(), mid = (e) => { const r = e.getBoundingClientRect(); return r.left + r.width / 2; };
       return ['.place h2', '.temps', '.cond', '.hilo'].every((s) => Math.abs(mid(document.querySelector(s)) - (p.left + p.width / 2)) < 2); });
     check(centred, t('the reading is centred on the page'));
 
@@ -226,11 +241,30 @@ async function setSize(page, size) {
     const card = await page.$eval('#hourly', (e) => { const cs = getComputedStyle(e), head = getComputedStyle(e.querySelector('.eyebrow'));
       return { filter: cs.backdropFilter || cs.webkitBackdropFilter || '', fill: cs.backgroundColor.replace(/\s/g, ''), radius: cs.borderRadius, caps: head.textTransform, size: head.fontSize };
     });
-    // The frost is the Mac's mix (white 0.23 at 0.55), blurred but not tinted: no added saturation.
-    check(card.filter === 'blur(24px)' && card.fill === 'rgba(59,59,59,0.55)' && card.radius === '16px' && card.caps === 'uppercase' && card.size === '12px', t(`cards are frosted, with small uppercase titles (${JSON.stringify(card)})`));
+    // The frost is the Mac's mix (white 0.23 at 0.55), blurred, with a little of the sky's colour drawn through (glass).
+    check(card.filter === 'blur(24px) saturate(1.4)' && card.fill === 'rgba(59,59,59,0.55)' && card.radius === '16px' && card.caps === 'uppercase' && card.size === '12px', t(`cards are frosted, with small uppercase titles (${JSON.stringify(card)})`));
     const map = await page.getAttribute('#mapLink', 'href');
     check(/^https:\/\/bradleycowdrey\.github\.io\/two-degrees\/radar\.html\?lat=40\.713&lon=-74\.006&z=7&units=F$/.test(map) && await page.getAttribute('#mapLink', 'target') === '_blank',
       t(`Rain map opens the map page at the city, in a new tab (${map})`));
+
+    // Temperature | Rain | Wind: one switch on the hourly card changes the hours and the days, and back.
+    const views = await page.$$eval('#viewSeg [data-view]', (els) => els.map((e) => `${e.getAttribute('aria-label')}:${e.getAttribute('aria-pressed')}`).join(','));
+    check(views === 'Temperature:true,Rain:false,Wind:false', t(`the hourly card has a Temperature | Rain | Wind switch, Temperature on (${views})`));
+    await page.click('#viewSeg [data-view="rain"]');
+    const rain = await page.evaluate(() => ({ cols: document.querySelectorAll('#hours .hour.rainv .pb').length, pct: [...document.querySelectorAll('#hours .hour .f')].every((e) => /^\d+%$/.test(e.textContent)),
+      days: [...document.querySelectorAll('#days .day .lo b')].every((e) => /^\d+%$/.test(e.textContent)), aside: document.querySelector('#daysAside').textContent, line: document.querySelector('#summary').textContent }));
+    check(rain.cols === 24 && rain.pct && rain.days && /^Chance · (in|mm)$/.test(rain.aside) && /rain|Rain|Snow|Storms/.test(rain.line), t(`Rain: each hour and day shows its chance, a bar and the amount (${rain.cols} hours, "${rain.line}")`));
+    check((await layoutProblems(page)).length === 0, t(`Rain: layout ${(await layoutProblems(page)).join('; ')}`));
+    await page.click('#viewSeg [data-view="wind"]');
+    const wind = await page.evaluate(() => ({ arrows: document.querySelectorAll('#hours .hour .wa svg').length, nums: [...document.querySelectorAll('#hours .hour .f')].every((e) => /^\d+$/.test(e.textContent)),
+      gusts: [...document.querySelectorAll('#days .day .hi span')].every((e) => /^gust \d+$/.test(e.textContent)), aside: document.querySelector('#daysAside').textContent, line: document.querySelector('#summary').textContent }));
+    check(wind.arrows === 24 && wind.nums && wind.gusts && /^(mph|km\/h|m\/s|kn)$/.test(wind.aside) && /^Wind \d/.test(wind.line), t(`Wind: each hour has an arrow and a speed, each day its top speed and gusts (${wind.arrows} arrows, "${wind.line}")`));
+    check((await layoutProblems(page)).length === 0, t(`Wind: layout ${(await layoutProblems(page)).join('; ')}`));
+    await page.click('#viewSeg [data-view="temp"]');
+    check(await page.$$eval('#hours .hour .ic svg', (e) => e.length) === 24 && await page.getAttribute('#viewSeg [data-view="temp"]', 'aria-pressed') === 'true', t('Temperature brings the icons and readings back'));
+    // Highlights: hidden or a few tappable lines, each opening its day.
+    const hl = await page.$$eval('#highlights:not([hidden]) .hl', (els) => els.map((e) => e.querySelector('b').textContent));
+    check(hl.length <= 3, t(`Highlights: at most three (${hl.join(' | ') || 'none today'})`));
 
     // Day detail: a day row opens it, with three charts; previous/next; Escape closes it and focus goes back.
     await page.click('#days [data-day="0"]');
@@ -444,6 +478,16 @@ async function setSize(page, size) {
         const reading = (await page.$eval('.temps', (e) => [...e.children].map((c) => c.textContent).join(' '))).trim(), problems = await layoutProblems(page);
         check(/^-\d\d°[FC] -\d\d°[FC]$/.test(reading) && problems.length === 0, `${vp}: ${size}, a deep freeze, °${unit} large (${reading}): layout${problems.length ? ' — ' + problems.join('; ') : ' clean'}`);
       }
+    }
+    // The normals behind "unusually cold" come from the slow archive service: wait for that line itself.
+    await page.waitForFunction(() => [...document.querySelectorAll('#highlights:not([hidden]) .hl b')].some((b) => /^Unusually cold/.test(b.textContent)), null, { timeout: 15000 }).catch(() => {});
+    const cold = await page.$$eval('#highlights:not([hidden]) .hl', (els) => els.map((e) => `${e.querySelector('b').textContent} ${e.querySelector('.m').textContent}`));
+    check(cold.some((x) => /^Unusually cold today High \d+° below normal/.test(x)), `${vp}: deep freeze, Highlights say it's unusually cold (${cold.join(' | ')})`);
+    if (cold.length) {
+      await page.click('#hlList .hl[data-day="0"]');
+      await page.waitForSelector('#sheet svg.chart');
+      check(/^Today, /.test(await page.textContent('#sheetTitle')), `${vp}: deep freeze, a highlight opens its day`);
+      await page.keyboard.press('Escape');
     }
     if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `web-${vp}-deep-freeze.png`), fullPage: true });
     await context.close();

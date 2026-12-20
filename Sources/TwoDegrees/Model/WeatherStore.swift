@@ -73,6 +73,8 @@ final class WeatherStore: ObservableObject {
     @Published private(set) var climate: [String: Climate] = [:]
     @Published private(set) var failed: Set<String> = []
     @Published private(set) var loading = false
+    /// What the next 24 hours and the 10 days show: temperature, rain or wind. Temperature on each launch.
+    @Published var forecastView: ForecastView = .temperature
 
     private let defaults: UserDefaults
     private var timer: Timer?

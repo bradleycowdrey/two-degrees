@@ -8,6 +8,16 @@ A **patch** (2.0.1) fixes things, a **minor** version (2.1.0) adds features, and
 (3.0.0) is a big redesign or a change that stops something working the way it did. The build number
 counts every change ever made, so each build is higher than the last.
 
+## [Unreleased]
+
+- **Highlights** (iPhone, iPad, Mac and web): a short card under the reading with what's worth knowing in the next five days —
+  rain on the way, a big change in temperature, frost, strong gusts, very high UV, a day far from normal.
+  Each opens its day. It only appears when there's something to say.
+- **Temperature | Rain | Wind** (iPhone, iPad, Mac and web): one small switch on the hourly card shows the next 24 hours and the
+  10 days as chances and amounts of rain, or as wind speed, direction and gusts.
+- **Two columns on wide windows** (web): the forecast on the left, the map and tiles on the right.
+- Cards and switches have a lighter, glassier finish.
+
 ## [2.3.8] - 2026-12-02
 
 - **Updated Terms of Use and Privacy** (December 1, 2026): they now also cover Cowdrey.PDF, Bearings, Golden Hour and

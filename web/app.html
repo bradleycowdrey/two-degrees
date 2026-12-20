@@ -42,7 +42,8 @@
   /* Cards: frosted, the same mix as the Mac's, matched to the iPhone's over the same skies. Only the sky is
      ever behind a card, so the fill looks the same where the browser can't blur. */
   .card { min-width: 0; padding: 14px; border-radius: 16px; background: var(--card);
-    -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); }
+    -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4);
+    box-shadow: inset 0 0.5px 0 rgba(255,255,255,.16), inset 0 0 0 0.5px rgba(255,255,255,.05); }
   .eyebrow { display: flex; align-items: center; gap: 6px; margin: 0 0 10px; font-size: 12px; font-weight: 600; line-height: 16px; letter-spacing: .01em;
     text-transform: uppercase; color: var(--t60); }
   .eyebrow > svg { width: 14px; height: 14px; flex: none; }
@@ -59,7 +60,7 @@
   .seg button { height: 26px; min-width: 44px; padding: 0 10px; border: 0; border-radius: 980px; background: none; color: var(--t85);
     font-size: 13px; font-weight: 500; cursor: pointer; transition: background .15s, color .15s; }
   .seg button:hover { background: var(--fill); color: var(--text); }
-  .seg button[aria-pressed="true"] { background: #fff; color: var(--ink); }
+  .seg button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,.22); }
   /* Add | Edit, icon-only so the city row stays on one line. */
   .seg.list { align-items: center; flex: none; padding: 2px; }
   .seg.list button { display: grid; place-items: center; width: 32px; min-width: 0; height: 28px; padding: 0; }
@@ -180,6 +181,53 @@
     .day .d { font-size: 14px; }
     .day .ic svg { width: 22px; height: 22px; }
     .day .lo span, .day .hi span { font-size: 10px; }
+  }
+
+  /* Temperature | Rain | Wind: one small switch on the hourly card, for the hours and the days below. */
+  .seg.view { padding: 2px; margin: -4px -4px -4px 0; text-transform: none; }
+  .seg.view button { display: grid; place-items: center; width: 34px; min-width: 0; height: 24px; padding: 0; color: var(--t70); }
+  .seg.view button svg { width: 13px; height: 13px; }
+  .seg.view button[aria-pressed="true"] { color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+  /* Rain: the hour's chance as a bar (a filled column), its amount below. */
+  .hour .pb { position: relative; width: 8px; height: 30px; border-radius: 4px; background: rgba(255,255,255,.12); overflow: hidden; margin: -2px 0; }
+  .hour .pb i { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 4px; background: var(--rain); }
+  .hour .pb i.snow { background: var(--snow); }
+  .hour.rainv .f { color: var(--rain); }
+  .hour.rainv .f.dry { color: var(--t60); }
+  /* Wind: an arrow the way the wind blows, the speed, the gusts. */
+  .hour .wa { display: grid; place-items: center; width: 30px; height: 26px; color: #9EDCC2; }
+  .hour .wa svg { width: 18px; height: 18px; transition: transform .3s; }
+  .day .lo.pct b { opacity: 1; color: var(--rain); }
+  .day .lo.pct.dry b { color: var(--t60); }
+  .day .wa { display: grid; place-items: center; width: 24px; height: 24px; color: #9EDCC2; }
+  .day .wa svg { width: 16px; height: 16px; }
+  .bar.rain i { background: var(--rain); }
+  .bar.wind i { background: #9EDCC2; z-index: 1; }
+  .bar.wind i.g { z-index: 0; background: color-mix(in srgb, #9EDCC2 35%, transparent); }
+
+  /* Highlights: what's worth knowing in the next few days, a line each; each opens that day. Shown only
+     when something is worth saying. */
+  .highlights .eyebrow { margin-bottom: 4px; }
+  .hl-list { display: flex; flex-direction: column; }
+  .hl { --acc: #fff; display: grid; grid-template-columns: 30px minmax(0, 1fr) 14px; align-items: center; gap: 12px; width: 100%; min-height: 52px;
+    margin: 0; padding: 8px 0; border: 0; border-top: 0.5px solid var(--hair); background: none; color: inherit; text-align: left; cursor: pointer; }
+  .hl:first-child { border-top: 0; }
+  .hl .gl { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: var(--acc);
+    background: color-mix(in srgb, var(--acc) 20%, transparent); }
+  .hl .gl svg { width: 16px; height: 16px; }
+  .hl b { display: block; font-size: 15px; font-weight: 600; line-height: 1.3; }
+  .hl .m { display: block; font-size: 13px; line-height: 1.35; color: var(--t70); font-variant-numeric: tabular-nums; }
+  .hl .go { width: 12px; height: 12px; opacity: .45; }
+  @media (hover: hover) { .hl:hover b { opacity: .8; } }
+
+  /* Wide windows (a laptop, an iPad on its side): the forecast on the left, the map and tiles beside it,
+     as the iPhone does in landscape. Narrower, the two columns are one, in the same order. */
+  .col-main, .col-side { display: contents; }
+  @media (min-width: 1000px) {
+    html:not(.embedded) .panel { max-width: 1160px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 10px; align-items: start; }
+    html:not(.embedded) .panel > :not(.col-main):not(.col-side) { grid-column: 1 / -1; }
+    html:not(.embedded) .col-main, html:not(.embedded) .col-side { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    html:not(.embedded) .col-side { padding-top: 26px; }
   }
 
   /* Footer: three quiet lines. */
@@ -490,9 +538,15 @@
     <div class="results" id="results" role="listbox" aria-label="Matching cities"></div>
   </section>
 
+  <div class="col-main">
   <section class="now" id="now" aria-live="polite"><div class="skeleton">Loading the forecast…</div></section>
 
   <section class="alerts" id="alerts" aria-label="Severe weather alerts" hidden></section>
+
+  <section class="card highlights" id="highlights" aria-labelledby="hlTitle" hidden>
+    <h3 class="eyebrow" id="hlTitle"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5c.5 4.6 2.9 7 7.5 7.5-4.6.5-7 2.9-7.5 7.5-.5-4.6-2.9-7-7.5-7.5 4.6-.5 7-2.9 7.5-7.5zM19 15.5c.25 2 1.25 3 3.25 3.25-2 .25-3 1.25-3.25 3.25-.25-2-1.25-3-3.25-3.25 2-.25 3-1.25 3.25-3.25z"/></svg><span>Highlights</span></h3>
+    <div class="hl-list" id="hlList"></div>
+  </section>
 
   <section class="card soon" id="soon" aria-labelledby="soonTitle" hidden>
     <h3 class="eyebrow" id="soonTitle"><span id="soonIcon"></span><span>Next 2 hours</span><span class="sp"></span><span class="aside" id="soonAside"></span></h3>
@@ -501,7 +555,12 @@
   </section>
 
   <section class="card hourly" id="hourly" aria-labelledby="hoursTitle" hidden>
-    <h3 class="eyebrow" id="hoursTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5h4"/></svg><span>Next 24 hours</span></h3>
+    <h3 class="eyebrow" id="hoursTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5h4"/></svg><span>Next 24 hours</span><span class="sp"></span>
+      <span class="seg view" role="group" aria-label="Show in the forecast" id="viewSeg">
+        <button type="button" data-view="temp" aria-pressed="true" aria-label="Temperature" title="Temperature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5a2 2 0 0 1 4 0v8.6a4 4 0 1 1-4 0z"/><path d="M12 16.5V10"/></svg></button>
+        <button type="button" data-view="rain" aria-pressed="false" aria-label="Rain" title="Rain"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8c3.6 4.3 6 7.7 6 11a6 6 0 0 1-12 0c0-3.3 2.4-6.7 6-11z"/></svg></button>
+        <button type="button" data-view="wind" aria-pressed="false" aria-label="Wind" title="Wind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h10a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3M3 19h6"/></svg></button>
+      </span></h3>
     <p class="summary" id="summary"></p>
     <hr class="rule" id="summaryRule">
     <div class="hours-scroll" tabindex="0" aria-label="Hourly forecast, scroll sideways">
@@ -510,9 +569,12 @@
   </section>
 
   <section class="card daily" id="daily" aria-labelledby="daysTitle" hidden>
-    <h3 class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span id="daysTitle">10-day forecast</span></h3>
+    <h3 class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span id="daysTitle">10-day forecast</span><span class="sp"></span><span class="aside" id="daysAside"></span></h3>
     <div class="days" id="days"></div>
   </section>
+  </div>
+
+  <div class="col-side">
 
   <a class="card mapcard" id="mapLink" href="https://bradleycowdrey.github.io/two-degrees/radar.html" target="_blank" rel="noopener">
     <svg class="map" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6.6 8.6 4v13.4L3 20zM10.2 4l3.6 2.6V20l-3.6-2.6zM15.4 6.6 21 4v13.4L15.4 20z"/></svg>
@@ -521,6 +583,7 @@
   </a>
 
   <section class="details" id="details" aria-label="More detail" hidden><div class="dgrid" id="dgrid"></div></section>
+  </div>
 
   <footer class="foot">
     <div class="status" id="status"><span id="footLead">Weather</span> <span aria-hidden="true">·</span> <a href="https://open-meteo.com/" target="_blank" rel="noopener" title="Weather data by Open-Meteo.com">Open-Meteo</a></div>
@@ -655,6 +718,7 @@
     rainUnit: store.get('rainUnit', 'auto'),       // auto | mm | in
     // Extras beside the forecast, by city key: air quality, the normals-and-records table, NWS alerts.
     aq: {}, normals: {}, alerts: {},
+    view: 'temp',   // what the hours and days show: temp | rain | wind (for this visit)
     sheet: null,   // what the open sheet shows: { kind: 'day', i } or { kind: 'alert', id }
   };
   const SIZES = [['extraSmall', 'Extra Small', 0.82], ['small', 'Small', 0.91], ['medium', 'Medium', 1], ['large', 'Large', 1.12], ['extraLarge', 'Extra Large', 1.26]];
@@ -747,7 +811,7 @@
     const url = 'https://api.open-meteo.com/v1/forecast?' + new URLSearchParams({
       latitude: city.lat.toFixed(4), longitude: city.lon.toFixed(4), timezone: 'auto', forecast_days: '11', wind_speed_unit: 'kmh',   // 10 days shown, as in the apps
       current: 'temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,is_day,pressure_msl,cloud_cover,wind_gusts_10m,visibility,precipitation',
-      hourly: 'temperature_2m,weather_code,precipitation_probability,is_day,precipitation,wind_speed_10m,wind_gusts_10m,cloud_cover_low,cloud_cover_mid,cloud_cover_high,visibility',
+      hourly: 'temperature_2m,weather_code,precipitation_probability,is_day,precipitation,wind_speed_10m,wind_gusts_10m,wind_direction_10m,cloud_cover_low,cloud_cover_mid,cloud_cover_high,visibility',
       daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,precipitation_sum,rain_sum,snowfall_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,uv_index_max',
       minutely_15: 'precipitation', forecast_minutely_15: '8',
     });
@@ -760,7 +824,7 @@
       current: { time: c.time, t: c.temperature_2m, feels: c.apparent_temperature, hum: c.relative_humidity_2m, wind: c.wind_speed_10m, code: c.weather_code, isDay: !!c.is_day,
         wdir: val(c, 'wind_direction_10m'), pres: val(c, 'pressure_msl'), cloud: val(c, 'cloud_cover'), gust: val(c, 'wind_gusts_10m'), vis: val(c, 'visibility'), precip: val(c, 'precipitation') },
       hourly: h.time.map((time, i) => ({ time, t: h.temperature_2m[i], code: h.weather_code[i], pop: h.precipitation_probability[i] ?? 0, isDay: !!h.is_day[i],
-        precip: at(h, 'precipitation', i), wind: at(h, 'wind_speed_10m', i), gust: at(h, 'wind_gusts_10m', i), vis: at(h, 'visibility', i),
+        precip: at(h, 'precipitation', i), wind: at(h, 'wind_speed_10m', i), gust: at(h, 'wind_gusts_10m', i), wdir: at(h, 'wind_direction_10m', i), vis: at(h, 'visibility', i),
         lo: at(h, 'cloud_cover_low', i), mi: at(h, 'cloud_cover_mid', i), hi: at(h, 'cloud_cover_high', i) })),
       daily: d.time.map((date, i) => ({ date, code: d.weather_code[i], max: d.temperature_2m_max[i], min: d.temperature_2m_min[i], pop: d.precipitation_probability_max[i] ?? 0, sunrise: d.sunrise[i], sunset: d.sunset[i],
         psum: at(d, 'precipitation_sum', i), rain: at(d, 'rain_sum', i), snow: at(d, 'snowfall_sum', i), wmax: at(d, 'wind_speed_10m_max', i), gmax: at(d, 'wind_gusts_10m_max', i),
@@ -813,7 +877,7 @@
       const wet = day.code >= 51 && hr >= 12 && hr <= 18;
       const wind = Math.max(2, day._wind * (0.75 + 0.4 * Math.sin((hr - 8) / 24 * 2 * Math.PI)) + (r2() - 0.5) * 4);
       hourly.push({ time: isoLocal(t), t: temp, code: wet ? day.code : (day.code >= 51 ? 3 : day.code), pop: wet ? day.pop : Math.round(rnd() * 12), isDay: hr >= day._rise && hr < day._set,
-        precip: wet ? Math.round((0.2 + r2() * 1.6) * 10) / 10 : 0, wind, gust: wind * 1.45 + 4 + r2() * 10,
+        precip: wet ? Math.round((0.2 + r2() * 1.6) * 10) / 10 : 0, wind, gust: wind * 1.45 + 4 + r2() * 10, wdir: (day.wdir + hr * 3) % 360,
         pres: p0 + slope * i + 1.2 * Math.sin(i / 7), vis: wet ? 6000 + r2() * 6000 : 24140,
         lo: wet ? 85 : day.code >= 3 ? 40 + r2() * 30 : r2() * 15, mi: day.code >= 2 ? 20 + r2() * 40 : r2() * 10, hi: day.code >= 1 ? 25 + r2() * 45 : r2() * 8 });
     }
@@ -1413,6 +1477,211 @@
     $('#mapText').textContent = navigator.onLine === false ? 'The map needs an internet connection.' : 'Radar for the last two hours';
   }
 
+  /* ---------- Next 24 hours and the days: temperature, rain or wind ---------- */
+  const VIEWS = { temp: 'Temperature', rain: 'Rain', wind: 'Wind' };
+  // The way the wind blows (from + 180°), as an arrow.
+  const windArrow = (from) => from == null ? '' : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(${Math.round(from + 180)}deg)" aria-hidden="true"><path d="M12 20V4M6 10l6-6 6 6"/></svg>`;
+  const windNum = (kmh) => String(Math.round(kmh * WIND[windUnit()][0]));
+  const windWord = () => WIND[windUnit()][1];
+  // An amount without its unit, for the columns ("0.12", "3.4"), the unit named once above them.
+  const rainNum = (mm, unit = rainUnit()) => (mm < 0.005 ? '0' : unit === 'in' ? (mm / 25.4 < 0.01 ? '<0.01' : (mm / 25.4).toFixed(2)) : mm < 10 ? mm.toFixed(1) : String(Math.round(mm)));
+  const kindWord = (code) => { const k = codeInfo(code)[1]; return k === 'snow' ? 'Snow' : k === 'storm' ? 'Storms' : 'Rain'; };
+
+  function viewSummary(data, hours) {
+    if (state.view === 'rain') {
+      const wet = hours.slice(0, 24).filter((h) => h.pop >= 30);
+      const total = hours.reduce((a, h) => a + (h.precip || 0), 0);
+      if (!wet.length) {
+        const steps = soonSteps(data), soon = steps && steps.some((x) => x.p >= 0.1);
+        return soon ? 'Some rain in the next two hours, then little chance.' : 'No rain expected in the next 24 hours.';
+      }
+      const peak = wet.reduce((a, b) => (b.pop > a.pop ? b : a));
+      return `${kindWord(peak.code)} most likely around ${hour12(peak.time)} (${peak.pop}%).${total >= 0.1 ? ` Total ${fmtRain(total)[0]}.` : ''}`;
+    }
+    if (state.view === 'wind') {
+      const w = hours.filter((h) => h.wind != null);
+      if (!w.length) return '';
+      const lo = Math.min(...w.map((h) => h.wind)), hi = Math.max(...w.map((h) => h.wind));
+      const gust = w.filter((h) => h.gust != null).reduce((a, b) => (!a || b.gust > a.gust ? b : a), null);
+      const range = Math.round(lo * WIND[windUnit()][0]) === Math.round(hi * WIND[windUnit()][0]) ? windIn(hi, windUnit()) : `${windNum(lo)} to ${windIn(hi, windUnit())}`;
+      return `Wind ${range}${gust && gust.gust - hi >= 10 ? `, gusts to ${windIn(gust.gust, windUnit())} around ${hour12(gust.time)}` : ''}.`;
+    }
+    return summaryLine(data, hours);
+  }
+
+  function renderHours(data, hours) {
+    const u = state.unit, o = other(u), cur = data.current, view = state.view;
+    for (const b of document.querySelectorAll('#viewSeg [data-view]')) b.setAttribute('aria-pressed', b.dataset.view === view);
+    const summary = viewSummary(data, hours);
+    $('#summary').textContent = summary;
+    $('#summary').hidden = $('#summaryRule').hidden = !summary;
+    const label = (h, i) => (i === 0 ? 'Now' : hour12(h.time));
+    let cols;
+    if (view === 'rain') {
+      const r = rainUnit();
+      cols = hours.map((h, i) => {
+        const snow = codeInfo(h.code)[1] === 'snow', amt = h.precip;
+        return `<div class="hour rainv" role="img" aria-label="${label(h, i)}: ${h.pop} percent chance of ${snow ? 'snow' : 'rain'}${amt ? ', ' + fmtRain(amt)[0] : ''}">
+          <div class="h">${label(h, i)}</div>
+          <div class="ic"><div class="pb"><i${snow ? ' class="snow"' : ''} style="height:${Math.max(0, Math.min(100, h.pop))}%"></i></div></div>
+          <div class="f${h.pop < 20 ? ' dry' : ''}">${h.pop}%</div>
+          <div class="c">${amt != null && amt >= 0.1 ? rainNum(amt, r) : ''}</div>
+        </div>`;
+      });
+    } else if (view === 'wind') {
+      cols = hours.map((h, i) => {
+        const dayDir = (data.daily.find((d) => d.date === h.time.slice(0, 10)) || {}).wdir;
+        const w = i === 0 ? cur.wind : h.wind, dir = i === 0 && cur.wdir != null ? cur.wdir : h.wdir != null ? h.wdir : dayDir, g = i === 0 && cur.gust != null ? cur.gust : h.gust;
+        return `<div class="hour windv" role="img" aria-label="${label(h, i)}: wind ${w == null ? 'unknown' : windIn(w, windUnit())}${dir != null ? ' ' + fromDir(dir).toLowerCase() : ''}${g != null ? ', gusts ' + windIn(g, windUnit()) : ''}">
+          <div class="h">${label(h, i)}</div>
+          <div class="wa">${windArrow(dir)}</div>
+          <div class="f">${w == null ? '–' : windNum(w)}</div>
+          <div class="c">${g == null ? '' : 'gust ' + windNum(g)}</div>
+        </div>`;
+      });
+    } else {
+      const chance = hours.some((h) => h.pop >= 20);
+      cols = hours.map((h, i) => {
+        const first = i === 0, t = first ? cur.t : h.t, code = first ? cur.code : h.code;
+        return `<div class="hour" role="img" aria-label="${label(h, i)}: ${esc(codeInfo(code)[0])}, ${speak(t)}${h.pop >= 20 ? ', ' + h.pop + ' percent chance of rain' : ''}">
+          <div class="h">${label(h, i)}</div>
+          <div class="sym"><div class="ic">${icon(code, first ? cur.isDay : h.isDay, '')}</div>${chance ? `<div class="p">${h.pop >= 20 ? h.pop + '%' : ''}</div>` : ''}</div>
+          <div class="f">${deg(t, u)}°</div>
+          <div class="c">${deg(t, o)}°${o}</div>
+        </div>`;
+      });
+    }
+    $('#hours').innerHTML = cols.join('');
+  }
+
+  function renderDays(data, days) {
+    const u = state.unit, o = other(u), cur = data.current, view = state.view;
+    // A re-draw (late data, a new view) replaces the rows: keep keyboard focus on the same day.
+    const focusedDay = document.activeElement && document.activeElement.closest && document.activeElement.closest('#days [data-day]');
+    const keepDay = focusedDay ? focusedDay.dataset.day : null;
+    queueMicrotask(() => { if (keepDay != null && (!document.activeElement || document.activeElement === document.body)) { const el = document.querySelector(`#days [data-day="${keepDay}"]`); if (el) el.focus({ preventScroll: true }); } });
+    $('#daysTitle').textContent = `${days.length}-day forecast`;
+    $('#daysAside').textContent = view === 'rain' ? `Chance · ${rainUnit()}` : view === 'wind' ? windWord() : '';
+    const name = (d, i) => (i === 0 ? 'Today' : weekday(d.date));
+    const dayIcon = (d, i) => icon(i === 0 && cur.isDay && d.code < 45 ? cur.code : d.code, true, '');
+    const open = (d, i, say, inner) => `<button type="button" class="day" data-day="${i}" aria-haspopup="dialog" aria-label="${name(d, i)}: ${say} Show details.">${inner}</button>`;
+    let rows;
+    if (view === 'rain') {
+      const r = rainUnit(), ro = r === 'in' ? 'mm' : 'in';
+      rows = days.map((d, i) => {
+        const amt = d.psum, word = d.snow > 0 && !(d.rain > 0) ? 'snow' : 'rain';
+        return open(d, i, `${d.pop} percent chance of ${word}.${amt != null ? ' ' + fmtRain(amt)[0] + ' expected.' : ''}`,
+          `<span class="d">${name(d, i)}</span><span class="ic">${dayIcon(d, i)}</span>
+          <span class="lo pct${d.pop < 20 ? ' dry' : ''}"><b>${d.pop}%</b></span>
+          <span class="bar rain"><i style="left:0;right:${(100 - Math.max(0, Math.min(100, d.pop))).toFixed(1)}%"></i></span>
+          <span class="hi">${amt != null && amt >= 0.1 ? `<b>${rainNum(amt, r)}</b><span>${rainNum(amt, ro)} ${ro}</span>` : ''}</span>`);
+      });
+    } else if (view === 'wind') {
+      const top = Math.max(1, ...days.map((d) => Math.max(d.wmax || 0, d.gmax || 0)));
+      rows = days.map((d, i) => {
+        const w = d.wmax, g = d.gmax;
+        return open(d, i, `Wind up to ${w == null ? 'unknown' : windIn(w, windUnit())}${g != null ? ', gusts ' + windIn(g, windUnit()) : ''}${d.wdir != null ? ', ' + fromDir(d.wdir).toLowerCase() : ''}.`,
+          `<span class="d">${name(d, i)}</span><span class="ic">${dayIcon(d, i)}</span>
+          <span class="lo"><span class="wa" title="${d.wdir != null ? fromDir(d.wdir) : ''}">${windArrow(d.wdir)}</span></span>
+          <span class="bar wind">${g != null ? `<i class="g" style="left:0;right:${(100 - g / top * 100).toFixed(1)}%"></i>` : ''}${w != null ? `<i style="left:0;right:${(100 - w / top * 100).toFixed(1)}%"></i>` : ''}</span>
+          <span class="hi"><b>${w == null ? '–' : windNum(w)}</b><span>${g == null ? '' : 'gust ' + windNum(g)}</span></span>`);
+      });
+    } else {
+      // Each low to high on one shared scale (which includes right now).
+      const lo = Math.min(cur.t, ...days.map((d) => d.min)), hi = Math.max(cur.t, ...days.map((d) => d.max)), range = Math.max(hi - lo, 1);
+      const pct = (t) => ((t - lo) / range * 100).toFixed(1);
+      rows = days.map((d, i) => {
+        // Today's icon is the sky now, in daylight, unless the day brings fog, rain, snow or storms: the daily code
+        // is the day's worst hour (as on the iPhone, Mac and Android).
+        const code = i === 0 && cur.isDay && d.code < 45 ? cur.code : d.code;
+        const dot = i === 0 ? `<u style="left:${dotAt(+pct(cur.t), 4)}" title="Now ${deg(cur.t, u)}°${u}"></u>` : '';
+        return open(d, i, `${esc(codeInfo(code)[0])}. Low ${speak(d.min)}. High ${speak(d.max)}.${d.pop >= 20 ? ' ' + d.pop + ' percent chance of rain.' : ''}`,
+          `<span class="d">${name(d, i)}</span>
+          <span class="ic">${icon(code, true, '')}${d.pop >= 20 ? `<span class="p">${d.pop}%</span>` : ''}</span>
+          <span class="lo"><b>${deg(d.min, u)}°</b><span>${deg(d.min, o)}°${o}</span></span>
+          <span class="bar"><i style="left:min(${pct(d.min)}%, calc(100% - 5px));right:${(100 - pct(d.max)).toFixed(1)}%;background:linear-gradient(90deg,${tempColor(d.min)},${tempColor(d.max)})"></i>${dot}</span>
+          <span class="hi"><b>${deg(d.max, u)}°</b><span>${deg(d.max, o)}°${o}</span></span>`);
+      });
+    }
+    $('#days').innerHTML = rows.join('');
+  }
+
+  /* ---------- Highlights: the few things worth knowing in the next five days ---------- */
+  // Each is one line and a reason, and opens its day. At most three, soonest first; none, and the card hides.
+  // Rain in the next 12 hours is left to the hourly card's line above, so nothing is said twice.
+  const partOfDay = (time, todayDate) => {
+    const h = parseLocal(time).getUTCHours(), same = time.slice(0, 10) === todayDate;
+    const part = h < 5 ? 'overnight' : h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening';
+    if (same) return part === 'evening' || part === 'overnight' ? 'tonight' : `this ${part}`;
+    const day = parseLocal(time).toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'long' });
+    const tomorrow = isoLocal(new Date(parseLocal(todayDate).getTime() + 864e5)).slice(0, 10) === time.slice(0, 10);
+    return `${tomorrow ? 'tomorrow' : day} ${part === 'overnight' ? 'night' : part}`;
+  };
+  const dayWord = (d, i) => (i === 0 ? 'today' : i === 1 ? 'tomorrow' : parseLocal(d.date).toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'long' }));
+  const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);
+  const HL_ICON = {
+    rain: TITLE.rain, snow: TITLE.snow, wind: TITLE.wind, uv: TITLE.sun, thermo: TITLE.thermo, chart: TITLE.chart,
+    freeze: line('<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="m9.5 4.5 2.5 2 2.5-2M9.5 19.5l2.5-2 2.5 2"/>'),
+  };
+  function highlightsOf(city, data, days, hours) {
+    const out = [], u = state.unit, o = other(u), today = data.daily[0].date, cur = data.current;
+    const span = (c) => `${deg(c, u)}°${u} · ${deg(c, o)}°${o}`;
+    const diffIn = (dc) => Math.round(Math.abs(u === 'F' ? dc * 9 / 5 : dc));
+    const dayIndex = (time) => Math.max(0, days.findIndex((d) => d.date === time.slice(0, 10)));
+    // Rain or snow on the way, after a dry spell of at least 12 hours.
+    const ni = nowIndex(data), ahead = data.hourly.slice(ni + 1, ni + 1 + 120);
+    const soonWet = ahead.slice(0, 12).some((h) => h.pop >= 50) || /rain|drizzle|snow|storm/.test(codeInfo(cur.code)[1]);
+    const wet = !soonWet && ahead.slice(12).find((h) => h.pop >= 50);
+    if (wet) {
+      const i = dayIndex(wet.time), d = days[i], word = kindWord(wet.code);
+      out.push({ day: i, rank: 1, icon: word === 'Snow' ? 'snow' : 'rain', acc: word === 'Snow' ? '#F4F7FB' : '#8DB4E2',
+        title: `${word} likely ${partOfDay(wet.time, today)}`,
+        sub: `${wet.pop}% chance${word !== 'Snow' && d && d.psum >= 0.1 ? ` · about ${fmtRain(d.psum)[0]} that day` : ''}`, at: wet.time });
+    }
+    // A big swing in the high from one day to the next: 6 °C (about 11 °F) or more.
+    for (let i = 1; i < Math.min(days.length, 6); i++) {
+      const dc = days[i].max - days[i - 1].max;
+      if (Math.abs(dc) >= 6) {
+        out.push({ day: i, rank: 2, icon: 'thermo', acc: dc > 0 ? '#F28B62' : '#8CC0F5',
+          title: `${dc > 0 ? 'Much warmer' : 'Much colder'} ${dayWord(days[i], i)}`,
+          sub: `High ${span(days[i].max)}, ${diffIn(dc)}° ${dc > 0 ? 'above' : 'below'} the day before`, at: days[i].date + 'T12:00' });
+        break;
+      }
+    }
+    // Frost: the first hour at or below freezing in the next 60, when it isn't freezing now, with the
+    // lowest reading of the 12 hours from then.
+    const k = cur.t > 1 ? ahead.slice(0, 60).findIndex((h) => h.t <= 0) : -1;
+    if (k >= 0) {
+      const low = Math.min(...ahead.slice(k, k + 12).map((h) => h.t));
+      out.push({ day: dayIndex(ahead[k].time), rank: 3, icon: 'freeze', acc: '#B4D2F0', title: `Freezing ${partOfDay(ahead[k].time, today)}`,
+        sub: `Low ${span(low)}`, at: ahead[k].time });
+    }
+    // Strong gusts: 55 km/h (about 35 mph) or more.
+    const gi = days.slice(0, 5).findIndex((d) => d.gmax != null && d.gmax >= 55);
+    if (gi >= 0) {
+      const d = days[gi], [gMain, gOther] = fmtWind(d.gmax);
+      out.push({ day: gi, rank: 4, icon: 'wind', acc: '#9EDCC2', title: `Strong gusts ${dayWord(d, gi)}`, sub: `Gusts to ${gMain}${gOther ? ' · ' + gOther : ''}`, at: d.date + 'T12:00' });
+    }
+    // Very high UV today, while the sun is still up.
+    const d0 = data.daily[0];
+    if (d0.uv != null && d0.uv >= 8 && cur.isDay && parseLocal(cur.time).getUTCHours() < 15)
+      out.push({ day: 0, rank: 5, icon: 'uv', acc: ACCENT.uv(d0.uv), title: `${uvLevel(d0.uv)} UV today`, sub: `UV ${Math.round(d0.uv)} around midday. Use sun protection.`, at: d0.date + 'T12:00' });
+    // Today far from normal for the date: 5 °C (9 °F) or more.
+    const n = normalsFor(city, d0.date);
+    if (n && Math.abs(days[0].max - n[0]) >= 5) {
+      const dc = days[0].max - n[0];
+      out.push({ day: 0, rank: 6, icon: 'chart', acc: ACCENT.versusNormal(dc), title: `Unusually ${dc > 0 ? 'warm' : 'cold'} today`,
+        sub: `High ${diffIn(dc)}° ${dc > 0 ? 'above' : 'below'} normal for the date`, at: d0.date + 'T12:00' });
+    }
+    return out.sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : a.rank - b.rank)).slice(0, 3);
+  }
+  function renderHighlights(city, data, days, hours) {
+    const list = highlightsOf(city, data, days, hours), el = $('#highlights');
+    el.hidden = !list.length;
+    $('#hlList').innerHTML = list.map((h) => `<button type="button" class="hl" data-day="${h.day}" style="--acc:${h.acc}" aria-haspopup="dialog" aria-label="${esc(h.title)}. ${esc(h.sub)}. Show ${esc(h.day === 0 ? 'today' : weekday(days[h.day].date))}.">
+      <span class="gl">${HL_ICON[h.icon]}</span><span><b>${esc(h.title)}</b><span class="m">${esc(h.sub)}</span></span>${GLYPH.go}</button>`).join('');
+  }
+
   // Up to ten days. Today's range always includes the reading right now, so no two numbers disagree.
   function tenDays(data) {
     const cur = data.current;
@@ -1436,7 +1705,7 @@
       $('#hours').innerHTML = '';
       $('#days').innerHTML = '';
       $('#statusText').textContent = 'Loading…';
-      for (const id of ['#alerts', '#soon', '#hourly', '#daily', '#details']) $(id).hidden = true;
+      for (const id of ['#alerts', '#highlights', '#soon', '#hourly', '#daily', '#details']) $(id).hidden = true;
       renderMap(city);
       return;
     }
@@ -1456,45 +1725,14 @@
       <p class="hilo other"><span>H:${deg(today.max, o)}°${o}</span><span>L:${deg(today.min, o)}°${o}</span></p>`;
 
     // Next 24 hours: what's coming, in a line, then a column an hour. "Now" is the reading above.
-    const summary = summaryLine(data, hours), chance = hours.some((h) => h.pop >= 20);
-    $('#summary').textContent = summary;
-    $('#summary').hidden = $('#summaryRule').hidden = !summary;
-    $('#hours').innerHTML = hours.map((h, i) => {
-      const first = i === 0, t = first ? cur.t : h.t, code = first ? cur.code : h.code;
-      return `<div class="hour" role="img" aria-label="${first ? 'Now' : hour12(h.time)}: ${esc(codeInfo(code)[0])}, ${speak(t)}${h.pop >= 20 ? ', ' + h.pop + ' percent chance of rain' : ''}">
-        <div class="h">${first ? 'Now' : hour12(h.time)}</div>
-        <div class="sym"><div class="ic">${icon(code, first ? cur.isDay : h.isDay, '')}</div>${chance ? `<div class="p">${h.pop >= 20 ? h.pop + '%' : ''}</div>` : ''}</div>
-        <div class="f">${deg(t, u)}°</div>
-        <div class="c">${deg(t, o)}°${o}</div>
-      </div>`;
-    }).join('');
+    renderHours(data, hours);
     $('#hourly').hidden = false;
 
-    // Up to 10 days, each low to high on one shared scale (which includes right now).
-    const lo = Math.min(cur.t, ...days.map((d) => d.min)), hi = Math.max(cur.t, ...days.map((d) => d.max)), range = Math.max(hi - lo, 1);
-    const pct = (t) => ((t - lo) / range * 100).toFixed(1);
-    // A re-draw (late data) replaces the rows: keep keyboard focus on the same day.
-    const focusedDay = document.activeElement && document.activeElement.closest && document.activeElement.closest('#days [data-day]');
-    const keepDay = focusedDay ? focusedDay.dataset.day : null;
-    queueMicrotask(() => { if (keepDay != null && (!document.activeElement || document.activeElement === document.body)) { const el = document.querySelector(`#days [data-day="${keepDay}"]`); if (el) el.focus({ preventScroll: true }); } });
-    $('#daysTitle').textContent = `${days.length}-day forecast`;
-    $('#days').innerHTML = days.map((d, i) => {
-      // Today's icon is the sky now, in daylight, unless the day brings fog, rain, snow or storms: the daily code
-      // is the day's worst hour (as on the iPhone, Mac and Android).
-      const code = i === 0 && cur.isDay && d.code < 45 ? cur.code : d.code;
-      const [name] = codeInfo(code);
-      const dot = i === 0 ? `<u style="left:${dotAt(+pct(cur.t), 4)}" title="Now ${deg(cur.t, u)}°${u}"></u>` : '';
-      return `<button type="button" class="day" data-day="${i}" aria-haspopup="dialog" aria-label="${i === 0 ? 'Today' : weekday(d.date)}: ${esc(name)}. Low ${speak(d.min)}. High ${speak(d.max)}.${d.pop >= 20 ? ' ' + d.pop + ' percent chance of rain.' : ''} Show details.">
-        <span class="d">${i === 0 ? 'Today' : weekday(d.date)}</span>
-        <span class="ic">${icon(code, true, '')}${d.pop >= 20 ? `<span class="p">${d.pop}%</span>` : ''}</span>
-        <span class="lo"><b>${deg(d.min, u)}°</b><span>${deg(d.min, o)}°${o}</span></span>
-        <span class="bar"><i style="left:min(${pct(d.min)}%, calc(100% - 5px));right:${(100 - pct(d.max)).toFixed(1)}%;background:linear-gradient(90deg,${tempColor(d.min)},${tempColor(d.max)})"></i>${dot}</span>
-        <span class="hi"><b>${deg(d.max, u)}°</b><span>${deg(d.max, o)}°${o}</span></span>
-      </button>`;
-    }).join('');
+    renderDays(data, days);
     $('#daily').hidden = false;
 
     renderAlerts(city, data);
+    renderHighlights(city, data, days, hours);
     renderSoon(data);
     renderDetails(city, data, today, hours);
     renderMap(city);
@@ -2063,6 +2301,12 @@
   });
   // The day rows open that day; the alert cards open the alert.
   $('#days').addEventListener('click', (e) => { const b = e.target.closest('[data-day]'); if (b) openSheet({ kind: 'day', i: +b.dataset.day }); });
+  $('#hlList').addEventListener('click', (e) => { const b = e.target.closest('[data-day]'); if (b) openSheet({ kind: 'day', i: +b.dataset.day }); });
+  $('#viewSeg').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-view]'); if (!b || b.dataset.view === state.view) return;
+    state.view = b.dataset.view; render();
+    const again = document.querySelector(`#viewSeg [data-view="${state.view}"]`); if (again) again.focus({ preventScroll: true });
+  });
   $('#alerts').addEventListener('click', (e) => { const b = e.target.closest('[data-alert]'); if (b) openSheet({ kind: 'alert', i: +b.dataset.alert }); });
   $('#sheetBack').addEventListener('click', (e) => {
     if (e.target === e.currentTarget && !EMBEDDED) return closeSheet();   // a click on the shade outside the sheet

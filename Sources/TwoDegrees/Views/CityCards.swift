@@ -142,13 +142,21 @@ struct Card<Content: View>: View {
     @Environment(\.metrics) private var ui
     let title: String
     let icon: String
+    /// A small control or note at the trailing end of the title row (the Temperature | Rain | Wind switch).
+    var trailing: AnyView? = nil
     @ViewBuilder var content: Content
 
     var body: some View {
         VStack(alignment: .leading, spacing: ui.pt(10)) {
-            Label(title.uppercased(), systemImage: icon)
-                .font(ui.font(12, .semibold))
-                .foregroundStyle(.white.opacity(0.6))
+            HStack(spacing: ui.pt(8)) {
+                Label(title.uppercased(), systemImage: icon)
+                    .font(ui.font(12, .semibold))
+                    .foregroundStyle(.white.opacity(0.6))
+                if let trailing {
+                    Spacer(minLength: 0)
+                    trailing
+                }
+            }
             content
         }
         .foregroundStyle(.white)
@@ -165,12 +173,13 @@ struct HourlyCard: View {
     let forecast: Forecast
 
     var body: some View {
-        let unit = store.unit, other = unit.other
+        let unit = store.unit, view = store.forecastView
         let hours = forecast.upcomingHours
-        // The chance line is kept or dropped for every column together, so they stay aligned.
+        let summary = view == .rain ? ForecastView.rainLine(forecast, rainUnit: store.rainUnit, unit: unit)
+            : view == .wind ? ForecastView.windLine(forecast, windUnit: store.windUnit, unit: unit)
+            : Summary.line(forecast, unit: unit)
         let showsChance = hours.contains { $0.rainChance >= 20 }
-        Card(title: "Next 24 hours", icon: "clock") {
-            let summary = Summary.line(forecast, unit: unit)
+        Card(title: "Next 24 hours", icon: "clock", trailing: AnyView(ForecastViewSwitch())) {
             if !summary.isEmpty {
                 Text(summary).font(ui.font(15)).fixedSize(horizontal: false, vertical: true)
                 Divider().overlay(Color.white.opacity(0.2))
@@ -178,31 +187,208 @@ struct HourlyCard: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(alignment: .top, spacing: 0) {
                     ForEach(Array(hours.enumerated()), id: \.element.id) { index, hour in
-                        let temperature = index == 0 ? forecast.now.temperature : hour.temperature
-                        VStack(spacing: ui.pt(8)) {
-                            Text(index == 0 ? "Now" : Forecast.format(hour.time, "j"))
-                                .font(ui.font(15, .semibold))
-                            VStack(spacing: ui.pt(1)) {
-                                WeatherSymbol(code: index == 0 ? forecast.now.code : hour.code, isDay: hour.isDay, size: ui.pt(22))
-                                    .frame(height: ui.pt(26))
-                                if showsChance {
-                                    Text(hour.rainChance >= 20 ? "\(hour.rainChance)%" : " ")
-                                        .font(ui.font(11, .semibold))
-                                        .foregroundStyle(Palette.rain)
-                                }
-                            }
-                            Text("\(unit.value(temperature))°").font(ui.font(18, .medium))
-                            Text("\(other.value(temperature))\(other.symbol)").font(ui.font(13)).opacity(0.6)
-                        }
-                        .monospacedDigit()
-                        .lineLimit(1)
-                        .frame(width: ui.pt(62))
-                        .accessibilityElement(children: .ignore)
-                        .accessibilityLabel("\(index == 0 ? "Now" : Forecast.format(hour.time, "j")): \(Condition.name(hour.code)), \(Speech.temperature(temperature))")
+                        column(hour, index: index, view: view, showsChance: showsChance)
+                            .monospacedDigit()
+                            .lineLimit(1)
+                            .frame(width: ui.pt(62))
                     }
                 }
             }
         }
+    }
+
+    @ViewBuilder
+    private func column(_ hour: Forecast.Hour, index: Int, view: ForecastView, showsChance: Bool) -> some View {
+        let unit = store.unit, other = unit.other
+        let label = index == 0 ? "Now" : Forecast.format(hour.time, "j")
+        switch view {
+        case .temperature:
+            let temperature = index == 0 ? forecast.now.temperature : hour.temperature
+            VStack(spacing: ui.pt(8)) {
+                Text(label).font(ui.font(15, .semibold))
+                VStack(spacing: ui.pt(1)) {
+                    WeatherSymbol(code: index == 0 ? forecast.now.code : hour.code, isDay: hour.isDay, size: ui.pt(22))
+                        .frame(height: ui.pt(26))
+                    // The chance line is kept or dropped for every column together, so they stay aligned.
+                    if showsChance {
+                        Text(hour.rainChance >= 20 ? "\(hour.rainChance)%" : " ")
+                            .font(ui.font(11, .semibold))
+                            .foregroundStyle(Palette.rain)
+                    }
+                }
+                Text("\(unit.value(temperature))°").font(ui.font(18, .medium))
+                Text("\(other.value(temperature))\(other.symbol)").font(ui.font(13)).opacity(0.6)
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("\(label): \(Condition.name(hour.code)), \(Speech.temperature(temperature))")
+        case .rain:
+            // The chance as a thin column filled to it, the chance, and the amount when there is one.
+            let snow = Condition.isSnow(hour.code)
+            let amount = hour.precipitation ?? 0
+            VStack(spacing: ui.pt(8)) {
+                Text(label).font(ui.font(15, .semibold))
+                ZStack(alignment: .bottom) {
+                    Capsule().fill(Color.white.opacity(0.12))
+                    Capsule().fill(snow ? Color.white : Palette.rain)
+                        .frame(height: ui.pt(28) * CGFloat(min(max(hour.rainChance, 0), 100)) / 100)
+                }
+                .frame(width: ui.pt(8), height: ui.pt(28))
+                Text("\(hour.rainChance)%").font(ui.font(18, .medium))
+                    .foregroundStyle(hour.rainChance >= 20 ? Palette.rain : Color.white.opacity(0.6))
+                Text(amount >= 0.1 ? ForecastView.rainNumber(amount, store.rainUnit.resolved(unit)) : " ").font(ui.font(13)).opacity(0.6)
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("\(label): \(hour.rainChance) percent chance of \(snow ? "snow" : "rain")\(amount >= 0.1 ? ", \(store.rainUnit.text(amount, temp: unit).main)" : "")")
+        case .wind:
+            let wind: Double? = index == 0 ? forecast.now.wind : hour.wind
+            let gust = index == 0 ? (forecast.now.gusts ?? hour.gusts) : hour.gusts
+            let dayFrom = forecast.days.first(where: { Forecast.localCalendar.isDate($0.date, inSameDayAs: hour.time) })?.windDirection
+            let from = (index == 0 ? forecast.now.windDirection : nil) ?? hour.windDirection ?? dayFrom
+            let w = store.windUnit.resolved(unit)
+            VStack(spacing: ui.pt(8)) {
+                Text(label).font(ui.font(15, .semibold))
+                WindArrow(from: from, size: ui.pt(16)).frame(height: ui.pt(28))
+                Text(wind.map { "\(w.value($0))" } ?? "–").font(ui.font(18, .medium))
+                Text(gust.map { "gust \(w.value($0))" } ?? " ").font(ui.font(13)).opacity(0.6)
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("\(label): wind \(wind.map { "\(w.value($0)) \(w.label)" } ?? "unknown")\(from.map { " from the \(Meteo.compassName($0))" } ?? "")\(gust.map { ", gusts \(w.value($0))" } ?? "")")
+        }
+    }
+}
+
+/// An arrow the way the wind blows (from + 180°), in the wind tile's mint.
+struct WindArrow: View {
+    let from: Double?
+    let size: CGFloat
+
+    var body: some View {
+        if let from {
+            Image(systemName: "arrow.up")
+                .font(.system(size: size, weight: .semibold))
+                .foregroundStyle(Color(hex: TileAccent.wind))
+                .rotationEffect(.degrees(from + 180))
+                .accessibilityHidden(true)
+        } else {
+            Color.clear.frame(width: size, height: size)
+        }
+    }
+}
+
+/// Temperature | Rain | Wind: one small switch on the hourly card, for the hours and the days below.
+struct ForecastViewSwitch: View {
+    @EnvironmentObject private var store: WeatherStore
+    @Environment(\.metrics) private var ui
+
+    var body: some View {
+        HStack(spacing: 0) {
+            ForEach(ForecastView.allCases) { view in
+                let on = store.forecastView == view
+                Button { withAnimation(.snappy) { store.forecastView = view } } label: {
+                    Image(systemName: view.symbol)
+                        .font(ui.font(12, .semibold))
+                        .foregroundStyle(on ? Color(hex: 0x15181E) : Color.white.opacity(0.7))
+                        .frame(width: ui.pt(34), height: ui.pt(24))
+                        .background {
+                            if on { Capsule().fill(Color.white).shadow(color: .black.opacity(0.25), radius: 1.5, y: 1) }
+                        }
+                        .contentShape(Capsule())
+                }
+                .buttonStyle(.plain)
+                #if os(macOS)
+                .help("Show \(view.label.lowercased())")
+                #endif
+                .accessibilityLabel(view.label)
+                .accessibilityAddTraits(on ? .isSelected : [])
+            }
+        }
+        .padding(ui.pt(2))
+        .background(Color.white.opacity(0.14), in: Capsule())
+        .padding(.vertical, -ui.pt(4))
+    }
+}
+
+// MARK: - Highlights
+
+/// What's worth knowing in the next five days, a line each; each opens its day (a sheet on iPhone, a
+/// popover on the Mac). Not shown at all when there's nothing to say.
+struct HighlightsCard: View {
+    @EnvironmentObject private var store: WeatherStore
+    @Environment(\.metrics) private var ui
+    let forecast: Forecast
+    let city: City
+    /// iPhone: the day the sheet shows. Mac: the highlight whose popover is open.
+    @State private var day: Date?
+    @State private var open: String?
+
+    var body: some View {
+        let items = Highlights.items(forecast, climate: store.climate[city.id], unit: store.unit, windUnit: store.windUnit, rainUnit: store.rainUnit)
+        if !items.isEmpty {
+            let card = Card(title: "Highlights", icon: "sparkles") {
+                VStack(spacing: 0) {
+                    ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
+                        if index > 0 { Divider().overlay(Color.white.opacity(0.2)) }
+                        row(item)
+                    }
+                }
+                .padding(.top, -ui.pt(6))
+            }
+            #if os(iOS)
+            card.sheet(isPresented: Binding(get: { day != nil }, set: { if !$0 { day = nil } })) {
+                DayDetailView(city: city, days: DailyCard.days(forecast), selection: $day)
+                    .environmentObject(store)
+                    .environment(\.metrics, ui)
+            }
+            #else
+            card
+            #endif
+        }
+    }
+
+    @ViewBuilder
+    private func row(_ item: Highlights.Item) -> some View {
+        let button = Button {
+            #if os(iOS)
+            day = item.day
+            #else
+            open = item.id
+            #endif
+        } label: {
+            HStack(spacing: ui.pt(12)) {
+                Image(systemName: item.symbol)
+                    .font(ui.font(14, .semibold))
+                    .foregroundStyle(Color(hex: item.accent))
+                    .frame(width: ui.pt(30), height: ui.pt(30))
+                    .background(Color(hex: item.accent).opacity(0.2), in: Circle())
+                VStack(alignment: .leading, spacing: ui.pt(1)) {
+                    Text(item.title).font(ui.font(15, .semibold))
+                    Text(item.reason).font(ui.font(13)).opacity(0.7).monospacedDigit()
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right").font(ui.font(12, .semibold)).opacity(0.45)
+            }
+            .foregroundStyle(.white)
+            .padding(.vertical, ui.pt(8))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("\(item.title). \(item.reason).")
+        .accessibilityHint("Shows the day in detail")
+        #if os(macOS)
+        let isToday = forecast.days.first.map { Forecast.localCalendar.isDate($0.date, inSameDayAs: item.day) } ?? false
+        button
+            .help("Show \(isToday ? "today" : Forecast.format(item.day, "EEEE")) in detail")
+            .popover(isPresented: Binding(get: { open == item.id }, set: { if !$0 { open = nil } }), arrowEdge: .leading) {
+                if let shown = DailyCard.days(forecast).first(where: { $0.date == item.day }) {
+                    DayDetailPopover(city: city, forecast: forecast, day: isToday ? shown.including(forecast.now.temperature) : shown, isToday: isToday)
+                        .environmentObject(store)
+                        .environment(\.metrics, ui)
+                }
+            }
+        #else
+        button
+        #endif
     }
 }
 
@@ -228,20 +414,33 @@ struct DailyCard: View {
         let days = Self.days(forecast)
         let now = forecast.now.temperature
         let scale = Self.scale(days, now: now)
-        Card(title: "\(days.count)-day forecast", icon: "calendar") {
+        let view = store.forecastView
+        let windTop = max(1, days.map { max($0.windMax ?? 0, $0.gustMax ?? 0) }.max() ?? 1)
+        Card(title: "\(days.count)-day forecast", icon: "calendar", trailing: aside(view)) {
             VStack(spacing: 0) {
                 ForEach(Array(days.enumerated()), id: \.element.id) { index, day in
                     Divider().overlay(Color.white.opacity(0.2))
-                    row(index == 0 ? day.including(now) : day, isToday: index == 0, scale: scale, now: index == 0 ? now : nil)
+                    row(index == 0 ? day.including(now) : day, isToday: index == 0, scale: scale, now: index == 0 ? now : nil, view: view, windTop: windTop)
                 }
             }
         }
     }
 
+    /// The unit the Rain and Wind views' numbers are in, named once in the title row. Not on the Mac,
+    /// whose title row is the line that folds the card away.
+    private func aside(_ view: ForecastView) -> AnyView? {
+        #if os(iOS)
+        let text: String? = view == .rain ? "Chance · \(store.rainUnit.resolved(store.unit).label)" : view == .wind ? store.windUnit.resolved(store.unit).label : nil
+        return text.map { AnyView(Text($0).font(ui.font(12, .medium)).foregroundStyle(.white.opacity(0.6)).monospacedDigit()) }
+        #else
+        return nil
+        #endif
+    }
+
     @ViewBuilder
-    private func row(_ day: Forecast.Day, isToday: Bool, scale: (low: Double, high: Double), now: Double?) -> some View {
+    private func row(_ day: Forecast.Day, isToday: Bool, scale: (low: Double, high: Double), now: Double?, view: ForecastView, windTop: Double) -> some View {
         let button = Button { selected = day.date } label: {
-            DailyRow(day: day, code: forecast.rowCode(day, isToday: isToday), isToday: isToday, scaleLow: scale.low, scaleHigh: scale.high, now: now)
+            DailyRow(day: day, code: forecast.rowCode(day, isToday: isToday), isToday: isToday, scaleLow: scale.low, scaleHigh: scale.high, now: now, view: view, windTop: windTop)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -270,9 +469,113 @@ struct DailyRow: View {
     let scaleLow: Double
     let scaleHigh: Double
     let now: Double?
+    /// Temperature, rain or wind (the switch on the hourly card).
+    var view: ForecastView = .temperature
+    /// The ten days' top wind or gust (km/h), the Wind view's shared scale.
+    var windTop: Double = 1
 
     var body: some View {
-        let name = isToday ? "Today" : Forecast.format(day.date, "EEE")
+        switch view {
+        case .temperature: temperatureRow
+        case .rain: rainRow
+        case .wind: windRow
+        }
+    }
+
+    private var name: String { isToday ? "Today" : Forecast.format(day.date, "EEE") }
+
+    /// The day's name and icon, the same in every view.
+    private var lead: some View {
+        Group {
+            Text(name)
+                .font(ui.font(18, .medium))
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+                .frame(width: ui.pt(52), alignment: .leading)
+            WeatherSymbol(code: code, isDay: true, size: ui.pt(20))
+                .frame(width: ui.pt(36))
+        }
+    }
+
+    /// Rain: the chance, a bar filled to it, and the day's total with the other system under it.
+    private var rainRow: some View {
+        let unit = store.rainUnit.resolved(store.unit), other: RainUnit = unit == .inch ? .mm : .inch
+        let amount = day.precipitation ?? 0
+        let snow = (day.snowfall ?? 0) > 0 && Condition.isSnow(day.code)
+        return HStack(spacing: ui.pt(10)) {
+            lead
+            Text("\(day.rainChance)%")
+                .font(ui.font(17, .medium))
+                .foregroundStyle(day.rainChance >= 20 ? Palette.rain : Color.white.opacity(0.6))
+                .lineLimit(1).minimumScaleFactor(0.8)
+                .frame(width: ui.pt(50), alignment: .trailing)
+            fillBar(fraction: Double(day.rainChance) / 100, color: Palette.rain)
+            VStack(alignment: .leading, spacing: 0) {
+                if amount >= 0.1 {
+                    Text(ForecastView.rainNumber(amount, unit)).font(ui.font(17, .medium))
+                    Text("\(ForecastView.rainNumber(amount, other)) \(other.label)").font(ui.font(11)).opacity(0.6)
+                }
+            }
+            .lineLimit(1).minimumScaleFactor(0.8)
+            .frame(width: ui.pt(50), alignment: .leading)
+        }
+        .monospacedDigit()
+        .frame(minHeight: ui.pt(48))
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(name): \(day.rainChance) percent chance of \(snow ? "snow" : "rain").\(amount >= 0.1 ? " \(store.rainUnit.text(amount, temp: store.unit).main) expected." : "")")
+    }
+
+    /// Wind: the dominant direction, a bar to the top speed with a fainter part to the top gust, the
+    /// top speed and the gusts.
+    private var windRow: some View {
+        let w = store.windUnit.resolved(store.unit)
+        return HStack(spacing: ui.pt(10)) {
+            lead
+            WindArrow(from: day.windDirection, size: ui.pt(14))
+                .frame(width: ui.pt(50), alignment: .trailing)
+            GeometryReader { proxy in
+                let h = ui.pt(5), width = proxy.size.width
+                ZStack(alignment: .leading) {
+                    Capsule().fill(Color.white.opacity(0.15))
+                    if let gust = day.gustMax {
+                        Capsule().fill(Color(hex: TileAccent.wind).opacity(0.35)).frame(width: max(h, width * CGFloat(min(gust / windTop, 1))))
+                    }
+                    if let wind = day.windMax {
+                        Capsule().fill(Color(hex: TileAccent.wind)).frame(width: max(h, width * CGFloat(min(wind / windTop, 1))))
+                    }
+                }
+                .frame(height: h)
+                .frame(maxHeight: .infinity)
+            }
+            .frame(height: ui.pt(20))
+            VStack(alignment: .leading, spacing: 0) {
+                Text(day.windMax.map { "\(w.value($0))" } ?? "–").font(ui.font(17, .medium))
+                if let gust = day.gustMax { Text("gust \(w.value(gust))").font(ui.font(11)).opacity(0.6) }
+            }
+            .lineLimit(1).minimumScaleFactor(0.8)
+            .frame(width: ui.pt(50), alignment: .leading)
+        }
+        .monospacedDigit()
+        .frame(minHeight: ui.pt(48))
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(name): wind up to \(day.windMax.map { "\(w.value($0)) \(w.label)" } ?? "unknown")\(day.gustMax.map { ", gusts \(w.value($0))" } ?? "")\(day.windDirection.map { ", from the \(Meteo.compassName($0))" } ?? "").")
+    }
+
+    /// A bar on a 0–1 scale, for the Rain view.
+    private func fillBar(fraction: Double, color: Color) -> some View {
+        GeometryReader { proxy in
+            let h = ui.pt(5)
+            ZStack(alignment: .leading) {
+                Capsule().fill(Color.white.opacity(0.15))
+                Capsule().fill(color).frame(width: max(h, proxy.size.width * CGFloat(min(max(fraction, 0), 1))))
+            }
+            .frame(height: h)
+            .frame(maxHeight: .infinity)
+        }
+        .frame(height: ui.pt(20))
+    }
+
+    private var temperatureRow: some View {
         HStack(spacing: ui.pt(10)) {
             Text(name)
                 .font(ui.font(18, .medium))

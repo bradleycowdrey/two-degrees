@@ -26,6 +26,7 @@ struct CityPage: View {
                         .onGeometryChange(for: CGFloat.self) { proxy in proxy.frame(in: .named("page")).minY } action: { offset = $0 }
                     if let forecast {
                         AlertCards(city: city)
+                        HighlightsCard(forecast: forecast, city: city)
                         NextHoursCard(forecast: forecast)
                         HourlyCard(forecast: forecast)
                         PhoneDailyCard(forecast: forecast, city: city).id("days")
