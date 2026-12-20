@@ -479,7 +479,8 @@ async function setSize(page, size) {
         check(/^-\d\d°[FC] -\d\d°[FC]$/.test(reading) && problems.length === 0, `${vp}: ${size}, a deep freeze, °${unit} large (${reading}): layout${problems.length ? ' — ' + problems.join('; ') : ' clean'}`);
       }
     }
-    await page.waitForSelector('#highlights:not([hidden]) .hl', { timeout: 8000 }).catch(() => {});
+    // The normals behind "unusually cold" come from the slow archive service: wait for that line itself.
+    await page.waitForFunction(() => [...document.querySelectorAll('#highlights:not([hidden]) .hl b')].some((b) => /^Unusually cold/.test(b.textContent)), null, { timeout: 15000 }).catch(() => {});
     const cold = await page.$$eval('#highlights:not([hidden]) .hl', (els) => els.map((e) => `${e.querySelector('b').textContent} ${e.querySelector('.m').textContent}`));
     check(cold.some((x) => /^Unusually cold today High \d+° below normal/.test(x)), `${vp}: deep freeze, Highlights say it's unusually cold (${cold.join(' | ')})`);
     if (cold.length) {
