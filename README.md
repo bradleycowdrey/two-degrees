@@ -30,6 +30,8 @@ Pick which unit is large; the other always sits right next to it.
 
 ## What's new
 
+- **2.4.0**: Highlights, a short card with what's worth knowing in the next five days, and one switch on the hourly
+  card for Temperature, Rain or Wind across the hours and the 10 days. Two columns on wide windows (web).
 - **2.3.8**: the updated Terms of Use and Privacy (December 1, 2026), asked once more.
 - **2.3.7**: new App Store pictures, and Android forecasts that read back exactly as saved on freezing days.
 - **2.3.6**: a new icon, widgets' "Now" matching the app, Today's icon showing the sky now, readings that never wrap away
