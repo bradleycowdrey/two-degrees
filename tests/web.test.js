@@ -353,14 +353,14 @@ async function setSize(page, size) {
     await page.click('[data-share="web"]');
     await page.waitForSelector('#toast:not([hidden])');
     const copied = await page.evaluate(() => navigator.clipboard.readText()).catch(() => '');
-    check(/two-degrees\?c=/.test(copied), t(`copied link carries the cities (${copied.slice(0, 60)}…)`));
+    check(/two-above\?c=/.test(copied), t(`copied link carries the cities (${copied.slice(0, 60)}…)`));
     await page.click('#shareBtn');
     await page.click('[data-share="mac"]');
     check(/releases\/latest\/download\/TwoDegrees\.dmg$/.test(await page.evaluate(() => navigator.clipboard.readText()).catch(() => '')), t('Copy Mac download link'));
     await page.click('#shareBtn');
     await page.click('[data-share="message"]');
     const message = await page.evaluate(() => navigator.clipboard.readText()).catch(() => '');
-    check(message.includes('°F and °C') && message.includes('two-degrees?c=') && message.includes('TwoDegrees.dmg'), t('Copy a message to send'));
+    check(message.includes('°F and °C') && message.includes('two-above?c=') && message.includes('TwoDegrees.dmg'), t('Copy a message to send'));
     await page.click('#shareBtn');
     await page.keyboard.press('Escape');
     check(await page.isHidden('#shareMenu'), t('Escape closes the Share menu'));
@@ -723,7 +723,7 @@ async function setSize(page, size) {
     await page.click('#shareBtn');
     await page.click('#shareMenu [data-share="web"]');
     const link = await page.evaluate(() => navigator.clipboard.readText()).catch(() => '');
-    check(/two-degrees\?c=New/.test(link) && !/39\.7/.test(link), 'a shared link leaves out where you are');
+    check(/two-above\?c=New/.test(link) && !/39\.7/.test(link), 'a shared link leaves out where you are');
     await page.click('#moreBtn');
     check(await page.getAttribute('#moreMenu [data-act="locate"]', 'aria-checked') === 'true', 'the ⋯ menu shows Use My Location on');
     await page.click('#moreMenu [data-act="locate"]');

@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Two Above: Weather in Fahrenheit and Celsius at Once · Free App</title>
 <meta name="description" content="Two Above shows the weather in Fahrenheit and Celsius at the same time, so you never convert again. A free weather app for iPhone, iPad, Mac and Android, with widgets, radar and alerts. Try it in your browser.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Two Above","alternateName":"Two Above Weather","description":"The weather in Fahrenheit and Celsius at the same time, with widgets, radar and alerts.","applicationCategory":"WeatherApplication","operatingSystem":"iOS, iPadOS, macOS, Android, Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Bradley Cowdrey","url":"https://bradcowdrey.com"},"url":"https://bradcowdrey.com/two-degrees","downloadUrl":"https://apps.apple.com/app/id6826694344","image":"https://raw.githubusercontent.com/bradleycowdrey/two-degrees/main/docs/icon.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Two Above","alternateName":"Two Above Weather","description":"The weather in Fahrenheit and Celsius at the same time, with widgets, radar and alerts.","applicationCategory":"WeatherApplication","operatingSystem":"iOS, iPadOS, macOS, Android, Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Bradley Cowdrey","url":"https://bradcowdrey.com"},"url":"https://bradcowdrey.com/two-above","downloadUrl":"https://apps.apple.com/app/id6826694344","image":"https://raw.githubusercontent.com/bradleycowdrey/two-degrees/main/docs/icon.png"}</script>
 <meta property="og:title" content="Two Above: Weather in Fahrenheit and Celsius at Once">
 <meta property="og:description" content="The weather in °F and °C at once. Free for Mac, iPhone, iPad and Android, and right here in your browser.">
-<meta property="og:url" content="https://bradcowdrey.com/two-degrees">
+<meta property="og:url" content="https://bradcowdrey.com/two-above">
 <meta property="og:image" content="https://raw.githubusercontent.com/bradleycowdrey/two-degrees/main/docs/icon.png">
-<link rel="canonical" href="https://bradcowdrey.com/two-degrees">
+<link rel="canonical" href="https://bradcowdrey.com/two-above">
 <link rel="icon" href="https://raw.githubusercontent.com/bradleycowdrey/two-degrees/main/docs/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -201,7 +201,7 @@
 
   <section class="demo" id="demo" aria-label="Two Above, live">
     <iframe id="app" title="Two Above weather app, live" allow="geolocation; clipboard-write; web-share" loading="eager"></iframe>
-    <p class="demo-cap">This is the real app, with live weather. Your cities stay in this browser. <a id="full" href="/two-degrees/app">Open it full screen ↗</a></p>
+    <p class="demo-cap">This is the real app, with live weather. Your cities stay in this browser. <a id="full" href="/two-above/app">Open it full screen ↗</a></p>
   </section>
 
   <h2 class="section-h" id="widgets">Right on your desktop.</h2>
@@ -279,11 +279,12 @@
 
 <script>
 (() => {
-  // The app: /two-degrees/app wherever this page is served at /two-degrees (bradcowdrey.com, its previews and
+  // The app: /two-above/app wherever this page is served at /two-above (bradcowdrey.com, its previews and
   // GitHub Pages), app.html next to this file anywhere else. Share links (?c=…) point at this page, so pass them through.
-  const onSite = /^\/two-degrees(\/|$)/.test(location.pathname);
-  // GitHub Pages (github.io) gets the file name; bradcowdrey.com serves the app at /two-degrees/app.
-  const src = (!onSite ? 'app.html' : location.hostname.endsWith('github.io') ? '/two-degrees/app.html' : '/two-degrees/app') + location.search;
+  const onSite = /^\/two-(above|degrees)(\/|$)/.test(location.pathname);
+  // GitHub Pages (github.io) gets the file name; bradcowdrey.com serves the app at /two-above/app
+  // (/two-degrees is its old address, and the repository's on GitHub Pages).
+  const src = (!onSite ? 'app.html' : location.hostname.endsWith('github.io') ? '/two-degrees/app.html' : '/two-above/app') + location.search;
   const frame = document.getElementById('app'), widgets = document.getElementById('widgetsFrame');
   frame.src = src;
   widgets.src = src + (src.includes('?') ? '&' : '?') + 'widgets';   // the same app, showing just its widgets
@@ -297,7 +298,7 @@
 
 
   // Share: the same menu as the app, Meridian and Cowdrey.MD.
-  const PAGE_URL = 'https://bradcowdrey.com/two-degrees';
+  const PAGE_URL = 'https://bradcowdrey.com/two-above';
   const MAC_URL = 'https://apps.apple.com/app/id6826694344?platform=mac';
   const ANDROID_URL = 'https://github.com/bradleycowdrey/two-degrees/releases/latest/download/TwoDegrees.apk';
   const SHARE_TEXT = 'Two Above: the weather in °F and °C at once, for Mac, iPhone, iPad and Android. Free and open source, by Bradley Cowdrey.';

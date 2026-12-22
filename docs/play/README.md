@@ -20,7 +20,7 @@ by hand. After that, the workflows do it.
    **Free**, and tick the declarations. It doesn't ask for a package name; the first bundle sets it
    (`com.bradcowdrey.twodegrees`).
 2. **Store settings** (Grow users, Store presence, Store settings): category **Weather**; email
-   **legal@bradcowdrey.com**; website https://bradcowdrey.com/two-degrees.
+   **legal@bradcowdrey.com**; website https://bradcowdrey.com/two-above.
 3. **App content** (Policy and programs, App content): the answers are below.
 4. **Closed test** (Test and release, Testing, Closed testing): use the default track (Closed testing, Alpha;
    the workflow releases to it). Testers: create an email list of at least 12 testers' Google accounts.

@@ -20,7 +20,7 @@ from appstore_upload import BUNDLE_ID, call, step
 
 GROUP = "Public"
 PRIVACY_URL = "https://bradcowdrey.com/legal"
-MARKETING_URL = "https://bradcowdrey.com/two-degrees"
+MARKETING_URL = "https://bradcowdrey.com/two-above"
 HERE = os.path.dirname(os.path.abspath(__file__))
 META = json.load(open(os.path.join(HERE, "..", "appstore", "metadata.json")))
 

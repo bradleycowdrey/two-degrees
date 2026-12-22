@@ -33,17 +33,17 @@ REPO = "bradleycowdrey/two-degrees"
 
 # The live pages. Each is fetched and every link on it is checked, one level deep.
 LIVE_PAGES = [
-    "https://bradcowdrey.com/two-degrees",
-    "https://bradcowdrey.com/two-degrees/app",
+    "https://bradcowdrey.com/two-above",
+    "https://bradcowdrey.com/two-above/app",
     "https://bradcowdrey.com/legal",
     "https://bradleycowdrey.github.io/two-degrees/",
 ]
 
 # Live addresses that serve a file in this repository, so offline mode can check fragments and files.
 LIVE_TO_LOCAL = {
-    "https://bradcowdrey.com/two-degrees": "docs/index.html",
-    "https://bradcowdrey.com/two-degrees/": "docs/index.html",
-    "https://bradcowdrey.com/two-degrees/app": "docs/app.html",
+    "https://bradcowdrey.com/two-above": "docs/index.html",
+    "https://bradcowdrey.com/two-above/": "docs/index.html",
+    "https://bradcowdrey.com/two-above/app": "docs/app.html",
     "https://bradleycowdrey.github.io/two-degrees": "docs/index.html",
     "https://bradleycowdrey.github.io/two-degrees/": "docs/index.html",
 }
@@ -183,9 +183,9 @@ def collect(local_failures):
                     local_failures.append((where, ref, f"no id \"{ref[1:]}\" in {rel}"))
                 continue
             target, _, fragment = ref.partition("#")
-            if target.startswith("/two-degrees/"):
-                # A site-root link; the site serves docs/ at /two-degrees/.
-                file = local_page(ROOT / "docs" / target[len("/two-degrees/"):])
+            if target.startswith("/two-above/"):
+                # A site-root link; the site serves docs/ at /two-above/.
+                file = local_page(ROOT / "docs" / target[len("/two-above/"):])
             elif target.startswith("/"):
                 continue
             else:
