@@ -16,7 +16,7 @@ final class Notifier {
         Task { _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) }
     }
 
-    /// True when the person has turned notifications off for Two Degrees in the system's settings.
+    /// True when the person has turned notifications off for Two Above in the system's settings.
     func isDenied() async -> Bool {
         guard available else { return false }
         return await UNUserNotificationCenter.current().notificationSettings().authorizationStatus == .denied

@@ -2,7 +2,7 @@ import Foundation
 
 /// Single source of truth for branding. Change these to rebrand the app.
 enum Brand {
-    static let appName = "Two Degrees"
+    static let appName = "Two Above"
     static let tagline = "The weather in °F and °C at once."
     static let author = "Bradley Cowdrey"
     static let websiteHost = "bradcowdrey.com"
@@ -11,8 +11,8 @@ enum Brand {
     /// Bump when the terms change materially, so everyone is asked to agree again.
     static let termsVersion = "2026-12-01"
     static let repository = URL(string: "https://github.com/bradleycowdrey/two-degrees")!
-    static let shareMessage = "Two Degrees: the weather in °F and °C at once, right in your Mac's Dock and menu bar. Free and open source, by Bradley Cowdrey."
-    static let phoneShareMessage = "Two Degrees: the weather in °F and °C at once, on your iPhone and its Home Screen and Lock Screen. Free and open source, by Bradley Cowdrey."
+    static let shareMessage = "Two Above: the weather in °F and °C at once, right in your Mac's Dock and menu bar. Free and open source, by Bradley Cowdrey."
+    static let phoneShareMessage = "Two Above: the weather in °F and °C at once, on your iPhone and its Home Screen and Lock Screen. Free and open source, by Bradley Cowdrey."
     static let productPage = URL(string: "https://bradcowdrey.com/two-degrees")!
     static let macDownload = URL(string: "https://apps.apple.com/app/id6826694344?platform=mac")!
     static let releasesAPI = URL(string: "https://api.github.com/repos/bradleycowdrey/two-degrees/releases/latest")!

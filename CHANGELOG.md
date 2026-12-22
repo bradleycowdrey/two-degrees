@@ -1,6 +1,6 @@
-# What's new in Two Degrees
+# What's new in Two Above
 
-Two Degrees updates itself: when a new version is out, the app shows a banner with an **Update** button
+Two Above updates itself: when a new version is out, the app shows a banner with an **Update** button
 (or use **Check for Updates** in the ⋯ menu). Every version is on [Releases](https://github.com/bradleycowdrey/two-degrees/releases).
 
 Version numbers follow [Semantic Versioning](https://semver.org) from 2.0.0 on: **major.minor.patch**.
@@ -8,12 +8,13 @@ A **patch** (2.0.1) fixes things, a **minor** version (2.1.0) adds features, and
 (3.0.0) is a big redesign or a change that stops something working the way it did. The build number
 counts every change ever made, so each build is higher than the last.
 
-## [Unreleased]
+## [2.4.0] - 2026-12-22
 
-- **Highlights** (iPhone, iPad, Mac and web): a short card under the reading with what's worth knowing in the next five days —
+- **Two Degrees is now Two Above.** Same app, same cities and settings, a new name everywhere.
+- **Highlights** (iPhone, iPad, Mac, Android and web): a short card under the reading with what's worth knowing in the next five days —
   rain on the way, a big change in temperature, frost, strong gusts, very high UV, a day far from normal.
   Each opens its day. It only appears when there's something to say.
-- **Temperature | Rain | Wind** (iPhone, iPad, Mac and web): one small switch on the hourly card shows the next 24 hours and the
+- **Temperature | Rain | Wind** (iPhone, iPad, Mac, Android and web): one small switch on the hourly card shows the next 24 hours and the
   10 days as chances and amounts of rain, or as wind speed, direction and gusts.
 - **Two columns on wide windows** (web): the forecast on the left, the map and tiles on the right.
 - Cards and switches have a lighter, glassier finish.
@@ -314,7 +315,7 @@ Also new on [bradcowdrey.com/two-degrees](https://bradcowdrey.com/two-degrees) s
 - First release: the weather in °F and °C at once, in the Dock (a live temperature on the icon) and the menu bar,
   with the next 24 hours, a 5-day forecast, up to five cities and a Share button. Data from Open-Meteo.
 
-[Unreleased]: https://github.com/bradleycowdrey/two-degrees/compare/v2.3.8...main
+[2.4.0]: https://github.com/bradleycowdrey/two-degrees/releases/tag/v2.4.0
 [2.3.8]: https://github.com/bradleycowdrey/two-degrees/releases/tag/v2.3.8
 [2.3.7]: https://github.com/bradleycowdrey/two-degrees/releases/tag/v2.3.7
 [2.3.6]: https://github.com/bradleycowdrey/two-degrees/releases/tag/v2.3.6

@@ -96,4 +96,4 @@ jobs:
             -exportOptionsPlist "$RUNNER_TEMP/export.plist" -exportPath "$RUNNER_TEMP/export" "${AUTH[@]}" > "$RUNNER_TEMP/export.log" 2>&1 \
             || { grep -iE "error" "$RUNNER_TEMP/export.log" | sort -u | head -25 | sed 's/^/::error::/'; tail -40 "$RUNNER_TEMP/export.log"; exit 1; }
           rm -f "$KEY"
-          echo "::notice::Uploaded Two Degrees for iPhone $VERSION (build $BUILD) to App Store Connect. It shows in TestFlight once Apple finishes processing it."
+          echo "::notice::Uploaded Two Above for iPhone $VERSION (build $BUILD) to App Store Connect. It shows in TestFlight once Apple finishes processing it."

@@ -151,16 +151,16 @@ def main():
     else:
         print("shared with the iPhone app and not editable right now; kept as they are")
 
-    step("Subtitle")
-    # The line under the name on the App Store, which search weighs heavily. Only the version being
+    step("Name and subtitle")
+    # The app's name, and the line under it on the App Store, which search weighs heavily. Only the version being
     # prepared can change it.
     if meta.get("subtitle") and info:
         info_locs = call("GET", f"/appInfos/{info['id']}/appInfoLocalizations")["data"]
         info_loc = next((l for l in info_locs if l["attributes"]["locale"] == meta["locale"]), None)
         if info_loc:
             if call("PATCH", f"/appInfoLocalizations/{info_loc['id']}", {"data": {"type": "appInfoLocalizations", "id": info_loc["id"],
-                    "attributes": {"subtitle": meta["subtitle"]}}}, soft=mac) is not None:
-                print(meta["subtitle"])
+                    "attributes": {"subtitle": meta["subtitle"], **({"name": meta["name"]} if meta.get("name") else {})}}}, soft=mac) is not None:
+                print(f"{meta['name']}: {meta['subtitle']}" if meta.get("name") else meta["subtitle"])
     elif not info:
         print("kept as it is")
 

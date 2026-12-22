@@ -18,7 +18,7 @@ struct TwoDegreesWidget: Widget {
             WidgetView(entry: entry)
                 .containerBackground(for: .widget) { WidgetBackground(sky: entry.unavailable ? nil : entry.forecast.sky) }
         }
-        .configurationDisplayName("Two Degrees")
+        .configurationDisplayName("Two Above")
         .description("The weather in °F and °C at once.")
         .supportedFamilies(Self.families)
     }
@@ -34,15 +34,15 @@ struct TwoDegreesWidget: Widget {
 // MARK: - Settings
 
 struct WidgetSettings: WidgetConfigurationIntent {
-    static var title: LocalizedStringResource = "Two Degrees"
+    static var title: LocalizedStringResource = "Two Above"
     static var description = IntentDescription("Choose a city and which unit is shown large.")
 
     /// On: show the app's cities (on the Mac, the menu bar and Dock), like Meridian's "Use Meridian's
     /// Cities". Off: a city of its own.
-    @Parameter(title: "Use Two Degrees' Cities", default: true)
+    @Parameter(title: "Use Two Above's Cities", default: true)
     var useAppCities: Bool
 
-    /// With the app's cities: which one (normally the one showing in Two Degrees).
+    /// With the app's cities: which one (normally the one showing in Two Above).
     @Parameter(title: "Showing")
     var appCity: AppCityEntity?
 
@@ -77,20 +77,20 @@ struct WidgetSettings: WidgetConfigurationIntent {
     }
 }
 
-/// What a widget using the app's cities shows: the city showing in Two Degrees (on the Mac it follows the
+/// What a widget using the app's cities shows: the city showing in Two Above (on the Mac it follows the
 /// menu bar and Dock), or one of the app's saved cities.
 struct AppCityEntity: AppEntity {
     let id: String
     let name: String
     let note: String
 
-    static var typeDisplayRepresentation: TypeDisplayRepresentation = "Two Degrees city"
+    static var typeDisplayRepresentation: TypeDisplayRepresentation = "Two Above city"
     static var defaultQuery = AppCityQuery()
 
-    /// "San Francisco — Change it in Two Degrees": whichever city the app is showing.
+    /// "San Francisco — Change it in Two Above": whichever city the app is showing.
     static func current(_ snapshot: SharedCities.Snapshot?) -> AppCityEntity {
-        let name = snapshot.flatMap { SharedCities.resolve(nil, in: $0)?.name } ?? "The city showing in Two Degrees"
-        return AppCityEntity(id: SharedCities.currentID, name: name, note: "Change it in Two Degrees")
+        let name = snapshot.flatMap { SharedCities.resolve(nil, in: $0)?.name } ?? "The city showing in Two Above"
+        return AppCityEntity(id: SharedCities.currentID, name: name, note: "Change it in Two Above")
     }
 
     var displayRepresentation: DisplayRepresentation {
@@ -104,7 +104,7 @@ struct AppCityQuery: EntityQuery {
         return identifiers.map { id in all.first { $0.id == id } ?? AppCityEntity.current(SharedCities.load()) }
     }
 
-    /// The city showing in Two Degrees first, then each saved city.
+    /// The city showing in Two Above first, then each saved city.
     func suggestedEntities() async throws -> [AppCityEntity] {
         let snapshot = SharedCities.load()
         var saved = (snapshot?.cities ?? []).map {

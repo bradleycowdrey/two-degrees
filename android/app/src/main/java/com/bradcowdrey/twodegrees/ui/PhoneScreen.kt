@@ -143,8 +143,8 @@ private fun BottomBar(state: WeatherStore.State, onList: () -> Unit, modifier: M
                 val send = Intent(Intent.ACTION_SEND).setType("text/plain")
                     .putExtra(Intent.EXTRA_SUBJECT, Brand.APP_NAME)
                     .putExtra(Intent.EXTRA_TEXT, "${Brand.SHARE_MESSAGE} ${Brand.PRODUCT_PAGE}")
-                context.startActivity(Intent.createChooser(send, "Share Two Degrees"))
-            }) { Icon(Icons.Filled.Share, "Share Two Degrees", tint = Color.White) }
+                context.startActivity(Intent.createChooser(send, "Share Two Above"))
+            }) { Icon(Icons.Filled.Share, "Share Two Above", tint = Color.White) }
             Row(
                 Modifier.weight(1f).semantics {
                     val i = state.cities.indexOfFirst { it.id == state.activeID } + 1

@@ -44,7 +44,7 @@ def whats_new(version):
     body = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", body)        # links keep their text
     body = re.sub(r"\n  +", " ", body).strip()                  # wrapped list items on one line
     version = title.split("]")[0].strip("[")
-    return f"Two Degrees {version}\n\n{body}\n\nEvery temperature in °F and °C at once. Tell us what you think with TestFlight's Send Beta Feedback."[:4000]
+    return f"Two Above {version}\n\n{body}\n\nEvery temperature in °F and °C at once. Tell us what you think with TestFlight's Send Beta Feedback."[:4000]
 
 
 def find_build(app, number, wait_minutes):
@@ -120,7 +120,7 @@ def main():
 
     step("Beta App Review contact and notes")
     detail = call("GET", f"/apps/{app['id']}/betaAppReviewDetail")["data"]
-    review = {"demoAccountRequired": False, "notes": re.sub(r"Two Degrees \d+(\.\d+)+ ", "Two Degrees ", META["reviewNotes"])[:4000]}
+    review = {"demoAccountRequired": False, "notes": re.sub(r"Two Above \d+(\.\d+)+ ", "Two Above ", META["reviewNotes"])[:4000]}
     for key, value in [("contactFirstName", first), ("contactLastName", last),
                        ("contactPhone", phone), ("contactEmail", email)]:
         if value:
@@ -196,7 +196,7 @@ def main():
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a", encoding="utf-8") as f:
-            f.write(f"## Two Degrees on TestFlight\n\nPublic link: {link}\n\nBuild {number}, Beta App Review: {state}.\n\n"
+            f.write(f"## Two Above on TestFlight\n\nPublic link: {link}\n\nBuild {number}, Beta App Review: {state}.\n\n"
                     "The workflow saves it as `docs/testflight.json`, which the download buttons read.\n")
 
 

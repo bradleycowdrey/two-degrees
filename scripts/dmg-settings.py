@@ -1,4 +1,4 @@
-# dmgbuild settings for Two Degrees's installer window.
+# dmgbuild settings for Two Above's installer window.
 # Invoked by scripts/make-dmg.sh with -D app=… -D background=… -D icon=…
 import os
 

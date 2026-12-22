@@ -1,7 +1,7 @@
 // The App Store screenshots for iPhone 6.9" (1320 x 2868) and iPad 13" (2064 x 2752), on the Cowdrey family
 // standard: the real app's screens as the Simulator captured them (dark, at the device's own size), framed with
 // the family template design/app-store/store-frame.mjs (a word-for-word copy of the master in
-// bradleycowdrey/cowdrey-one; see design/app-store/README.md there) in Two Degrees' sky blue, with a Fraunces
+// bradleycowdrey/cowdrey-one; see design/app-store/README.md there) in Two Above's sky blue, with a Fraunces
 // headline and an Instrument Sans sub-line.
 //
 // Run: npm install --no-save playwright@1.56.1 && npx playwright install chromium &&
@@ -57,7 +57,7 @@ try {
       // The screen must be the real capture at the device's own size: never stretched to fit.
       const [w, h] = [png.readUInt32BE(16), png.readUInt32BE(20)];
       if (w !== SIZE[kind][0] || h !== SIZE[kind][1]) throw new Error(`${file} is ${w} x ${h}, not ${SIZE[kind].join(' x ')}`);
-      const out = await compose(browser, kind, { ...story, png, title: 'Two Degrees', lines, file }, THEMES.twodegrees, FONTS);
+      const out = await compose(browser, kind, { ...story, png, title: 'Two Above', lines, file }, THEMES.twodegrees, FONTS);
       fs.writeFileSync(path.join(OUT, file), out);
       console.log(`wrote ${path.relative(process.cwd(), path.join(OUT, file))}`);
     }

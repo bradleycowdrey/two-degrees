@@ -133,7 +133,7 @@ def cut_rows(panel, top, bottom):
 
 
 def no_banner(panel):
-    """Takes out the 'Two Degrees 2.x is available' banner under the toolbar, keeping the usual gap."""
+    """Takes out the 'Two Above 2.x is available' banner under the toolbar, keeping the usual gap."""
     return cut_rows(panel, 91, 164)
 
 

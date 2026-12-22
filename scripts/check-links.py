@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks that every link in Two Degrees works.
+"""Checks that every link in Two Above works.
 
 It reads the README, the changelog, the web pages, the App Store metadata and the Mac, iPhone and
 Android apps' sources, then fetches every web address it finds. It also crawls the live product pages
@@ -460,7 +460,7 @@ def annotate(links, local_failures, live_failures):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Check every link in Two Degrees.")
+    parser = argparse.ArgumentParser(description="Check every link in Two Above.")
     parser.add_argument("--offline", action="store_true", help="check local files and fragments only")
     parser.add_argument("--summary", help="also write the table to this Markdown file (default: $GITHUB_STEP_SUMMARY)")
     args = parser.parse_args()

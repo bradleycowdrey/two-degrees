@@ -6,7 +6,7 @@ import CryptoKit
 // the App Store updates it, and the sandbox forbids the download, install script and processes below.
 #if !MAC_APP_STORE
 
-/// Checks GitHub Releases for a newer Two Degrees and installs it in place.
+/// Checks GitHub Releases for a newer Two Above and installs it in place.
 ///
 /// Flow: fetch the latest release → compare versions → download the versioned DMG →
 /// verify its SHA-256 against the published .sha256 → mount, copy the app out, unmount →
@@ -123,7 +123,7 @@ final class Updater: ObservableObject {
             } else {
                 latest = nil
                 phase = .upToDate
-                if announce { post("Two Degrees \(currentVersion) is up to date.") }
+                if announce { post("Two Above \(currentVersion) is up to date.") }
             }
         } catch {
             // A failed re-check never hides an update that was already found.
@@ -174,7 +174,7 @@ final class Updater: ObservableObject {
                 // Can't replace in place (e.g. read-only location): hand the DMG to Finder instead.
                 NSWorkspace.shared.open(dmg)
                 phase = .available
-                post("Finish in Finder: drag the new Two Degrees into Applications, replacing the old one.")
+                post("Finish in Finder: drag the new Two Above into Applications, replacing the old one.")
                 return
             }
             try relaunch(replacing: target, with: staged, scratch: work)
@@ -324,7 +324,7 @@ final class Updater: ObservableObject {
     }
 
     /// posix_spawn with POSIX_SPAWN_SETSID (0x0400): the child gets its own session and process
-    /// group, so it keeps running after Two Degrees exits.
+    /// group, so it keeps running after Two Above exits.
     private static func spawnDetached(_ tool: String, _ arguments: [String]) throws {
         var attributes: posix_spawnattr_t?
         posix_spawnattr_init(&attributes)
@@ -408,7 +408,7 @@ enum UpdateError: LocalizedError {
         case .noChecksum: return "The release has no checksum to verify the download against, so it wasn’t installed."
         case .checksum: return "The download didn’t match its published checksum, so it wasn’t installed."
         case .noDownload: return "The latest release has no Mac download yet."
-        case .noApp: return "The download didn’t contain Two Degrees."
+        case .noApp: return "The download didn’t contain Two Above."
         case .wrongVersion: return "The downloaded app isn’t the expected version."
         case .tool(let name, let status): return "\(name) failed (exit \(status))."
         }

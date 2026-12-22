@@ -30,7 +30,7 @@ object Notifier {
         context.getSystemService(NotificationManager::class.java)?.createNotificationChannel(channel)
     }
 
-    /** Whether Two Degrees may post notifications (Android 13 asks; earlier, they can be turned off in Settings). */
+    /** Whether Two Above may post notifications (Android 13 asks; earlier, they can be turned off in Settings). */
     fun allowed(context: Context): Boolean {
         if (Build.VERSION.SDK_INT >= 33 &&
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return false
@@ -41,7 +41,7 @@ object Notifier {
     fun needsPermission(context: Context): Boolean = Build.VERSION.SDK_INT >= 33 &&
         ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
 
-    /** Two Degrees' notification settings in the phone's Settings app. */
+    /** Two Above's notification settings in the phone's Settings app. */
     fun settingsIntent(context: Context): Intent =
         Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

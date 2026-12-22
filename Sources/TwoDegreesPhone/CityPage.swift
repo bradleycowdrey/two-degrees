@@ -2,7 +2,7 @@ import SwiftUI
 
 /// One city, laid out like Apple's Weather: a large centred reading that shrinks into a one-line bar as
 /// you scroll, then frosted cards for the next 24 hours and 10 days, then a grid of detail tiles.
-/// Two Degrees' difference throughout: every temperature in both units, the larger one first.
+/// Two Above's difference throughout: every temperature in both units, the larger one first.
 struct CityPage: View {
     @EnvironmentObject private var store: WeatherStore
     @Environment(\.metrics) private var ui

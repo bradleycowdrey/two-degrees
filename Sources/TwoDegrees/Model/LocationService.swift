@@ -5,7 +5,7 @@ import Foundation
 /// bundled city list when that can't (offline). Asks for permission the first time.
 enum LocationResult: Equatable {
     case found(City)
-    /// Location Services are off, or Two Degrees isn't allowed to use them.
+    /// Location Services are off, or Two Above isn't allowed to use them.
     case denied
     /// No fix in time (indoors, airplane mode).
     case unavailable

@@ -21,7 +21,7 @@ import kotlin.math.roundToLong
 /** What Use My Location found. */
 sealed interface LocationResult {
     data class Found(val city: City) : LocationResult
-    /** Location is off, or Two Degrees isn't allowed to use it. */
+    /** Location is off, or Two Above isn't allowed to use it. */
     data object Denied : LocationResult
     /** No fix in time. */
     data object Unavailable : LocationResult

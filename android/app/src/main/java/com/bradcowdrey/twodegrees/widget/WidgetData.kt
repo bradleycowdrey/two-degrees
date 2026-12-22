@@ -12,7 +12,7 @@ import kotlinx.coroutines.withContext
 import org.json.JSONObject
 
 /**
- * Each widget's city: Two Degrees' current city (the default, like the iPhone's "Use Two Degrees'
+ * Each widget's city: Two Above's current city (the default, like the iPhone's "Use Two Above'
  * Cities"), or one chosen for that widget. And what it shows: live numbers; else the last good ones,
  * marked offline; else a plain "couldn't load".
  */

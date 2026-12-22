@@ -1,6 +1,6 @@
 name: Release
 
-# Every push to main with an unreleased VERSION builds Two Degrees and releases it as v<VERSION>,
+# Every push to main with an unreleased VERSION builds Two Above and releases it as v<VERSION>,
 # plus a stable TwoDegrees.dmg so https://github.com/bradleycowdrey/two-degrees/releases/latest/download/TwoDegrees.dmg
 # always serves the newest build. Bump VERSION for a new release; a published version is never replaced.
 #

@@ -91,7 +91,7 @@ private struct UpdateSettings: View {
     var body: some View {
         Section("Updates") {
             LabeledContent("Version", value: version)
-            Text("The App Store keeps Two Degrees up to date.").font(.caption).foregroundStyle(.secondary)
+            Text("The App Store keeps Two Above up to date.").font(.caption).foregroundStyle(.secondary)
         }
     }
 }
@@ -115,7 +115,7 @@ private struct UpdateSettings: View {
         case .checking: return "Checking…"
         case .downloading: return "Downloading the update…"
         case .installing: return "Installing…"
-        case .available: return "Two Degrees \(updater.latest?.version ?? "") is available."
+        case .available: return "Two Above \(updater.latest?.version ?? "") is available."
         case .failed(let message): return message
         default:
             guard updater.canSelfUpdate else { return "Updates work in the installed app, not in a development build." }
@@ -147,7 +147,7 @@ private struct AboutView: View {
     }
 }
 
-/// Use My Location, with a note when macOS isn't letting Two Degrees use it.
+/// Use My Location, with a note when macOS isn't letting Two Above use it.
 private struct LocationSetting: View {
     @EnvironmentObject private var store: WeatherStore
 
@@ -166,7 +166,7 @@ private struct LocationSetting: View {
     private var note: String {
         guard store.useLocation else { return "Show the weather where you are, first in your cities." }
         switch store.locationStatus {
-        case .denied: return "Location Services are off for Two Degrees. Turn them on in System Settings."
+        case .denied: return "Location Services are off for Two Above. Turn them on in System Settings."
         case .unavailable: return "Couldn’t find where you are just now. It tries again when your Mac wakes."
         case .locating: return "Finding where you are…"
         default:
@@ -188,11 +188,11 @@ private struct NotificationSettings: View {
         }
         Toggle(isOn: $store.notifyRain) {
             Text("Notify me when rain is starting soon")
-            Text("At most once every three hours, while Two Degrees is running.")
+            Text("At most once every three hours, while Two Above is running.")
         }
         .task(id: store.notifySevere || store.notifyRain) { denied = await Notifier.shared.isDenied() }
         if denied && (store.notifySevere || store.notifyRain) {
-            Button("Notifications are off for Two Degrees. Open Notification Settings…") {
+            Button("Notifications are off for Two Above. Open Notification Settings…") {
                 NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.Notifications-Settings.extension")!)
             }
         }

@@ -107,7 +107,7 @@ struct WidgetView: View {
         // The city page's soft shadow, so small white text stays clear on the brightest skies (snow by day).
         .shadow(color: .black.opacity(0.18), radius: 4, y: 1)
         .redacted(reason: entry.isPlaceholder ? .placeholder : [])
-        // A tap opens Two Degrees on this widget's city.
+        // A tap opens Two Above on this widget's city.
         .widgetURL(entry.isPlaceholder ? nil : WidgetLink.url(for: entry.city))
     }
 }

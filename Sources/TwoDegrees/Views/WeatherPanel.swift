@@ -312,14 +312,14 @@ private struct WeatherPanelContent: View {
     private var shareButton: some View {
         ShareLink(
             item: Brand.repository,
-            subject: Text("Two Degrees for Mac"),
+            subject: Text("Two Above for Mac"),
             message: Text(Brand.shareMessage)
         ) {
             HeaderCircle(symbol: "square.and.arrow.up")
         }
         .buttonStyle(.plain)
-        .help("Share Two Degrees")
-        .accessibilityLabel("Share Two Degrees")
+        .help("Share Two Above")
+        .accessibilityLabel("Share Two Above")
     }
 }
 
@@ -335,7 +335,7 @@ private struct UpdateBanner: View {
             if let release = updater.latest {
                 row {
                     Circle().fill(Palette.pink).frame(width: ui.pt(7), height: ui.pt(7))
-                    Text("Two Degrees \(release.version) is available")
+                    Text("Two Above \(release.version) is available")
                         .font(ui.font(14, .semibold))
                         .foregroundStyle(.white)
                     Text("You have \(updater.currentVersion)")
@@ -348,7 +348,7 @@ private struct UpdateBanner: View {
                         message("Downloading…")
                     case .installing:
                         ProgressView().controlSize(.small)
-                        message("Installing. Two Degrees will restart…")
+                        message("Installing. Two Above will restart…")
                     default:
                         Button("Update") { Task { await updater.install() } }
                             .buttonStyle(PillButtonStyle(prominent: true))
@@ -479,7 +479,7 @@ private struct MoreMenu: View {
         Menu {
             #if !MAC_APP_STORE
             if let release = updater.latest {
-                Button("Install Two Degrees \(release.version)…") { Task { await updater.install() } }
+                Button("Install Two Above \(release.version)…") { Task { await updater.install() } }
                     .disabled(updater.isBusy)
                 Divider()
             }
@@ -533,7 +533,7 @@ private struct MoreMenu: View {
                 .disabled(updater.isBusy || !updater.canSelfUpdate)
             #endif
             Divider()
-            Button("Quit Two Degrees") { NSApp.terminate(nil) }
+            Button("Quit Two Above") { NSApp.terminate(nil) }
         } label: {
             Image(systemName: "ellipsis")
                 .font(ui.font(13, .semibold))

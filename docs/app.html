@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="https://raw.githubusercontent.com/bradleycowdrey/two-degrees/main/docs/icon.png"></head><body>
-<title>Two Degrees: Weather in °F and °C</title>
+<title>Two Above: Weather in °F and °C</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Two Degrees: weather in °F and °C at once, with the next 24 hours and a 10-day forecast. Free and open source, by Bradley Cowdrey.">
+<meta name="description" content="Two Above: weather in °F and °C at once, with the next 24 hours and a 10-day forecast. Free and open source, by Bradley Cowdrey.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
@@ -503,10 +503,10 @@
       <path d="M18.09 9.33A7.42 7.42 0 1 0 18.09 18.67" fill="none" stroke="#FFF" stroke-width="2.69" stroke-linecap="round"/>
       <circle cx="21.7" cy="13.02" r="2.38" fill="none" stroke="url(#markRing)" stroke-width="1.68"/>
     </svg>
-    <h1 id="appName">Two Degrees</h1>
+    <h1 id="appName">Two Above</h1>
     <span class="sp"></span>
     <div class="share-wrap">
-      <button type="button" class="circle" id="shareBtn" aria-haspopup="menu" aria-expanded="false" title="Share Two Degrees" aria-label="Share Two Degrees">
+      <button type="button" class="circle" id="shareBtn" aria-haspopup="menu" aria-expanded="false" title="Share Two Above" aria-label="Share Two Above">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
       </button>
       <div class="menu share" id="shareMenu" role="menu" hidden></div>
@@ -525,7 +525,7 @@
 
   <section class="card ask-loc" id="askLoc" hidden aria-labelledby="askLocTitle">
     <h2 id="askLocTitle">Show the weather where you are?</h2>
-    <p>Two Degrees can put the place you’re in first in your cities and keep it up to date. Recommended. Your location is rounded to about a kilometre and used only to get its weather. You can change this anytime in the ⋯ menu.</p>
+    <p>Two Above can put the place you’re in first in your cities and keep it up to date. Recommended. Your location is rounded to about a kilometre and used only to get its weather. You can change this anytime in the ⋯ menu.</p>
     <div class="ask-actions"><button type="button" class="ask-yes" id="askLocYes">Use My Location</button><button type="button" class="ask-no" id="askLocNo">Not Now</button></div>
   </section>
 
@@ -594,14 +594,14 @@
 </main>
 <div class="sheet-back" id="sheetBack" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1"></div></div>
 <div class="toast" id="toast" role="status" hidden></div>
-<section class="wdesk" id="widgets" aria-label="Two Degrees widgets" hidden></section>
+<section class="wdesk" id="widgets" aria-label="Two Above widgets" hidden></section>
 
 <script>
 (() => {
   'use strict';
   const APP_URL = 'https://bradcowdrey.com/two-degrees';
   const MAC_URL = 'https://github.com/bradleycowdrey/two-degrees/releases/latest/download/TwoDegrees.dmg';
-  const SHARE_TEXT = 'Two Degrees: the weather in °F and °C at once, with the next 24 hours and ten days ahead. Free and open source, by Bradley Cowdrey.';
+  const SHARE_TEXT = 'Two Above: the weather in °F and °C at once, with the next 24 hours and ten days ahead. Free and open source, by Bradley Cowdrey.';
   const MAX_CITIES = 20;   // of your own; where you are doesn't count
   const CACHE_MS = 10 * 60 * 1000;
   const inArtifact = () => !!(window.claude && typeof window.claude.use === 'function');
@@ -1744,7 +1744,7 @@
     $('#statusText').textContent = data.source === 'live'
       ? `${data.stale ? 'Offline · from' : 'Updated'} ${new Date(data.fetchedAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`
       : 'Sample forecast';
-    document.title = `${deg(cur.t, u)}°${u} ${city.name} · Two Degrees`;
+    document.title = `${deg(cur.t, u)}°${u} ${city.name} · Two Above`;
   }
 
   /* ---------- Sheets: a day's detail, an alert's full text ---------- */
@@ -2099,7 +2099,7 @@
     if (open === undefined) open = menu.hidden;
     if (open) {
       const canShare = typeof navigator.share === 'function' && !inArtifact();
-      menu.innerHTML = `<div class="mh">Share Two Degrees</div><p>${esc(SHARE_TEXT)}</p>
+      menu.innerHTML = `<div class="mh">Share Two Above</div><p>${esc(SHARE_TEXT)}</p>
         ${canShare ? `<button type="button" role="menuitem" data-share="native">${ICON.share}<span>Share…</span></button>` : ''}
         <button type="button" role="menuitem" data-share="web">${ICON.link}<span>Copy link with these cities</span></button>
         <button type="button" role="menuitem" data-share="mac">${ICON.mac}<span>Copy Mac download link</span></button>
@@ -2133,7 +2133,7 @@
   function copyReading() {
     const city = state.cities[state.active], d = state.data[keyOf(city)];
     if (!d) return;
-    copyText(`${city.name}: ${deg(d.current.t, 'F')}°F / ${deg(d.current.t, 'C')}°C, ${codeInfo(d.current.code)[0].toLowerCase()}. Via Two Degrees.`, 'Reading copied');
+    copyText(`${city.name}: ${deg(d.current.t, 'F')}°F / ${deg(d.current.t, 'C')}°C, ${codeInfo(d.current.code)[0].toLowerCase()}. Via Two Above.`, 'Reading copied');
   }
   /* ---------- Use My Location ---------- */
   // Where you are: first in the list, kept up to date, and never counted toward the 20. Named by
@@ -2291,7 +2291,7 @@
     const b = e.target.closest('[data-share]'); if (!b) return;
     toggleShare(false);
     const kind = b.dataset.share, link = shareLink();
-    if (kind === 'native') navigator.share({ title: 'Two Degrees', text: SHARE_TEXT, url: link }).catch(() => {});
+    if (kind === 'native') navigator.share({ title: 'Two Above', text: SHARE_TEXT, url: link }).catch(() => {});
     if (kind === 'web') copyText(link, 'Link copied, with your cities');
     if (kind === 'mac') copyText(MAC_URL, 'Mac download link copied');
     if (kind === 'message') copyText(`${SHARE_TEXT}\n\nIn your browser: ${link}\nFor Mac: ${MAC_URL}`, 'Message copied, ready to paste');

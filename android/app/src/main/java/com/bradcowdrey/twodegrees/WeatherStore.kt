@@ -422,7 +422,7 @@ class WeatherStore private constructor(context: Context) {
         val f = s.activeForecast ?: return null
         val t = f.now.temperature
         return "${s.active.name}: ${TempUnit.FAHRENHEIT.value(t)}°F / ${TempUnit.CELSIUS.value(t)}°C, " +
-            "${Condition.name(f.now.code).lowercase()}. Via Two Degrees."
+            "${Condition.name(f.now.code).lowercase()}. Via Two Above."
     }
 
     companion object {
@@ -446,7 +446,7 @@ class WeatherStore private constructor(context: Context) {
 
 /** Single source of truth for branding, as on the Mac and iPhone. */
 object Brand {
-    const val APP_NAME = "Two Degrees"
+    const val APP_NAME = "Two Above"
     const val AUTHOR = "Bradley Cowdrey"
     const val WEBSITE = "https://bradcowdrey.com"
     const val LEGAL = "https://bradcowdrey.com/legal"
@@ -454,6 +454,6 @@ object Brand {
     const val PRODUCT_PAGE = "https://bradcowdrey.com/two-degrees"
     const val ISSUES = "https://github.com/bradleycowdrey/two-degrees/issues"
     const val DATA_CREDIT = "https://open-meteo.com/"
-    const val SHARE_MESSAGE = "Two Degrees: the weather in °F and °C at once, on your Android phone and its Home Screen. Free and open source, by Bradley Cowdrey."
-    const val TERMS_SUMMARY = "Two Degrees is free and provided as is, without warranty. It is not a safety tool: for severe weather, follow official warnings. Your cities stay on your phone; only their locations go to the weather services, to get the weather and alerts. If you allow it, your location is used only to show the weather where you are."
+    const val SHARE_MESSAGE = "Two Above: the weather in °F and °C at once, on your Android phone and its Home Screen. Free and open source, by Bradley Cowdrey."
+    const val TERMS_SUMMARY = "Two Above is free and provided as is, without warranty. It is not a safety tool: for severe weather, follow official warnings. Your cities stay on your phone; only their locations go to the weather services, to get the weather and alerts. If you allow it, your location is used only to show the weather where you are."
 }
