@@ -576,7 +576,7 @@
 
   <div class="col-side">
 
-  <a class="card mapcard" id="mapLink" href="https://bradleycowdrey.github.io/two-degrees/radar.html" target="_blank" rel="noopener">
+  <a class="card mapcard" id="mapLink" href="https://bradcowdrey.com/two-above/radar" target="_blank" rel="noopener">
     <svg class="map" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6.6 8.6 4v13.4L3 20zM10.2 4l3.6 2.6V20l-3.6-2.6zM15.4 6.6 21 4v13.4L15.4 20z"/></svg>
     <span class="tx"><b>Rain Map</b><span id="mapText">Radar for the last two hours</span></span>
     <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
@@ -1470,7 +1470,7 @@
     $('#details').hidden = false;
   }
 
-  const RADAR_URL = 'https://bradleycowdrey.github.io/two-degrees/radar.html';
+  const RADAR_URL = 'https://bradcowdrey.com/two-above/radar';
   function renderMap(city) {
     $('#mapLink').href = `${RADAR_URL}?lat=${city.lat.toFixed(3)}&lon=${city.lon.toFixed(3)}&z=7&units=${state.unit}`;
     $('#mapLink').setAttribute('aria-label', `Open the rain map for ${city.name}, in a new tab`);
@@ -2137,7 +2137,7 @@
   /* ---------- Use My Location ---------- */
   // Where you are: first in the list, kept up to date, and never counted toward the 20. Named by
   // Open-Meteo, or else by the nearest place in the apps' city list (GeoNames), or else "My Location".
-  const CITIES_URL = 'https://bradleycowdrey.github.io/two-degrees/cities.tsv';
+  const CITIES_URL = 'https://bradcowdrey.com/two-above/cities.tsv';
   let cityList = null;
   async function nearestListed(lat, lon) {
     try {

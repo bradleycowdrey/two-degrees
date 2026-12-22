@@ -244,7 +244,7 @@ async function setSize(page, size) {
     // The frost is the Mac's mix (white 0.23 at 0.55), blurred, with a little of the sky's colour drawn through (glass).
     check(card.filter === 'blur(24px) saturate(1.4)' && card.fill === 'rgba(59,59,59,0.55)' && card.radius === '16px' && card.caps === 'uppercase' && card.size === '12px', t(`cards are frosted, with small uppercase titles (${JSON.stringify(card)})`));
     const map = await page.getAttribute('#mapLink', 'href');
-    check(/^https:\/\/bradleycowdrey\.github\.io\/two-degrees\/radar\.html\?lat=40\.713&lon=-74\.006&z=7&units=F$/.test(map) && await page.getAttribute('#mapLink', 'target') === '_blank',
+    check(/^https:\/\/bradcowdrey\.com\/two-above\/radar\?lat=40\.713&lon=-74\.006&z=7&units=F$/.test(map) && await page.getAttribute('#mapLink', 'target') === '_blank',
       t(`Rain map opens the map page at the city, in a new tab (${map})`));
 
     // Temperature | Rain | Wind: one switch on the hourly card changes the hours and the days, and back.

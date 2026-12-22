@@ -228,7 +228,7 @@ fun RainMapPage(city: City, unit: TempUnit, onClose: () -> Unit) {
         val caps = manager?.getNetworkCapabilities(manager.activeNetwork)
         mutableStateOf(caps?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) != true)
     }
-    val url = "https://bradleycowdrey.github.io/two-degrees/radar.html?lat=%.4f&lon=%.4f&z=7&units=%s"
+    val url = "https://bradcowdrey.com/two-above/radar?lat=%.4f&lon=%.4f&z=7&units=%s"
         .format(java.util.Locale.US, city.latitude, city.longitude, unit.letter)
     OverlayPage("Rain map · ${city.name}", onClose, Modifier.background(Color(0xFF111317))) {
         if (offline) {
