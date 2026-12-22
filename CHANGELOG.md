@@ -8,7 +8,7 @@ A **patch** (2.0.1) fixes things, a **minor** version (2.1.0) adds features, and
 (3.0.0) is a big redesign or a change that stops something working the way it did. The build number
 counts every change ever made, so each build is higher than the last.
 
-## [2.4.0] - 2026-12-21
+## [2.4.0] - 2026-12-22
 
 - **Highlights** (iPhone, iPad, Mac, Android and web): a short card under the reading with what's worth knowing in the next five days —
   rain on the way, a big change in temperature, frost, strong gusts, very high UV, a day far from normal.
