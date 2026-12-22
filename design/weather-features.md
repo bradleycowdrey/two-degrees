@@ -1,4 +1,4 @@
-# Two Degrees: weather features (0.5)
+# Two Above: weather features (0.5)
 
 One design for every platform (Mac, iPhone and iPad, Android, web), so they behave and read the same.
 The house rules still apply everywhere: every temperature in both units (the larger unit first, the
@@ -59,7 +59,7 @@ Apps show it in a web view; the web app links to it.
     the next two steps (≈ 30 minutes), for the same city. At most once every 3 hours. Title "Rain starting
     soon · Denver", body "Rain is expected around 3:15 PM." (Snow when the code says snow.)
   - Turning either on asks the system for notification permission. If denied, the setting shows
-    "Notifications are off for Two Degrees in Settings" with a button to open them.
+    "Notifications are off for Two Above in Settings" with a button to open them.
   - Checks run whenever the forecast refreshes: in the background on iPhone (background app refresh,
     best effort), on Android (the existing 30-minute WorkManager job), and on the Mac while the app runs.
 
@@ -190,7 +190,7 @@ on the right the rain map and the detail tiles. Narrower, it's one column in tha
 
 New services: the US National Weather Service (alerts; receives a city's rounded coordinates),
 RainViewer (radar images), OpenFreeMap, OpenMapTiles and OpenStreetMap (map tiles), MapLibre GL (open source), and Open-Meteo's
-air-quality and historical-weather services. Two Degrees is still not a safety tool; alerts are copies
+air-quality and historical-weather services. Two Above is still not a safety tool; alerts are copies
 of official warnings and can be late or missing.
 
 ## Sky colour (sunrise and sunset)

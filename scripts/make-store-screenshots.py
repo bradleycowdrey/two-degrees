@@ -1359,7 +1359,7 @@ def widget_shadow(panel, im, x, y):
     shadowed(panel, im, x, y, ((22, 10, 0.22), (4, 2, 0.12)), (10, 26, 70))
 
 
-def icon_cell(panel, x, y, label="Two Degrees", size=128):
+def icon_cell(panel, x, y, label="Two Above", size=128):
     """The app's own icon on a Home Screen grid with its label under it (size px across; the label 3/16 of it)."""
     ic = app_icon(size)
     widget_shadow(panel, ic, x, y)
@@ -1737,7 +1737,7 @@ def menu_bar(p, extra_open=False, s=1.0):
     x = 40 * s
     p.alpha_composite(apple_mark(round(30 * s)), (round(x), round(7 * s)))
     x += (30 + 44) * s
-    for i, item in enumerate(["Two Degrees", "File", "Edit", "View", "Window", "Help"]):
+    for i, item in enumerate(["Two Above", "File", "Edit", "View", "Window", "Help"]):
         ff = fb if i == 0 else f
         d.text((x, bar_h / 2), item, font=ff, fill=(255, 255, 255, 255), anchor="lm")
         x += ff.getlength(item) + 44 * s

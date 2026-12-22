@@ -67,11 +67,11 @@ struct PhoneView: View {
     /// Share · page dots · city list, on a thin frosted bar.
     private func bottomBar(_ ui: Metrics) -> some View {
         HStack {
-            ShareLink(item: Brand.productPage, subject: Text("Two Degrees"), message: Text(Brand.phoneShareMessage)) {
+            ShareLink(item: Brand.productPage, subject: Text("Two Above"), message: Text(Brand.phoneShareMessage)) {
                 Image(systemName: "square.and.arrow.up")
                     .frame(width: 44, height: 44)
             }
-            .accessibilityLabel("Share Two Degrees")
+            .accessibilityLabel("Share Two Above")
             Spacer()
             HStack(spacing: 8) {
                 ForEach(store.cities) { city in

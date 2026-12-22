@@ -1,6 +1,6 @@
 name: Diagnose release widget
 
-# Installs the published Two Degrees release the way a person does, opens it, and reports what macOS
+# Installs the published Two Above release the way a person does, opens it, and reports what macOS
 # thinks of its widget: signature, entitlements, Gatekeeper, registration and the widget's own log.
 on:
   workflow_dispatch:

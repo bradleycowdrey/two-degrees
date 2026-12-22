@@ -1,9 +1,9 @@
-# Two Degrees on Google Play
+# Two Above on Google Play
 
 This folder is the Google Play store listing. `play-listing.yml` sends it to Play Console whenever it changes on
 `main` (or when you run it), and `android.yml` sends new builds to the closed test.
 
-- `listing.json`: the title (Two Degrees Weather), short and full description, contact email and website.
+- `listing.json`: the title (Two Above Weather), short and full description, contact email and website.
 - `icon.png`: 512 x 512, from the C° icon (Google rounds the corners).
 - `feature-graphic.png`: 1024 x 500.
 - `phone-1.png` to `phone-5.png`: the Android app in the emulator, from the self-test's screenshots
@@ -16,7 +16,7 @@ This folder is the Google Play store listing. `play-listing.yml` sends it to Pla
 Play Console gives a new app its package name from the first App Bundle you upload, so the first one goes up
 by hand. After that, the workflows do it.
 
-1. **Create app**: app name **Two Degrees Weather**, default language **English (United States)**, **App**,
+1. **Create app**: app name **Two Above Weather**, default language **English (United States)**, **App**,
    **Free**, and tick the declarations. It doesn't ask for a package name; the first bundle sets it
    (`com.bradcowdrey.twodegrees`).
 2. **Store settings** (Grow users, Store presence, Store settings): category **Weather**; email
@@ -33,7 +33,7 @@ by hand. After that, the workflows do it.
    Then Save, review and roll out to the closed test. Play reviews a new app's first release.
 6. **Service account** (lets the workflows in): in Google Cloud, enable the Google Play Android Developer API,
    create a service account and a JSON key for it. In Play Console, Users and permissions, invite its email with
-   permission for Two Degrees to release to testing tracks and to edit the store listing. Save the whole JSON
+   permission for Two Above to release to testing tracks and to edit the store listing. Save the whole JSON
    as the repository secret `PLAY_SERVICE_ACCOUNT_JSON`. Then run **Google Play listing** once (Actions).
 
 Play phones get Google's app signing key, not the GitHub APK's key, so a phone with the GitHub APK has to

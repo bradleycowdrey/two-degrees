@@ -43,7 +43,7 @@ struct CityList: View {
             .listStyle(.plain)
             .scrollContentBackground(.hidden)
             .background(Color.black.ignoresSafeArea())
-            .navigationTitle("Two Degrees")
+            .navigationTitle("Two Above")
             .navigationBarTitleDisplayMode(.large)
             .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search for a city")
             .autocorrectionDisabled()
@@ -132,7 +132,7 @@ struct CityList: View {
                 Toggle(isOn: $store.notifyRain) { Label("Rain Starting Soon", systemImage: "cloud.rain") }
                 if notificationsDenied && (store.notifySevere || store.notifyRain) {
                     Button { UIApplication.shared.open(URL(string: UIApplication.openSettingsURLString)!) } label: {
-                        Label("Notifications are off for Two Degrees in Settings", systemImage: "bell.slash")
+                        Label("Notifications are off for Two Above in Settings", systemImage: "bell.slash")
                     }
                 }
                 Text("For My Location, or your first city. Severe weather alerts: United States only, from the National Weather Service.")
@@ -146,10 +146,10 @@ struct CityList: View {
             } label: { Label("Font", systemImage: "textformat") }
                 .pickerStyle(.menu)
             Divider()
-            ShareLink(item: Brand.productPage, subject: Text("Two Degrees"), message: Text(Brand.phoneShareMessage)) {
-                Label("Share Two Degrees", systemImage: "square.and.arrow.up")
+            ShareLink(item: Brand.productPage, subject: Text("Two Above"), message: Text(Brand.phoneShareMessage)) {
+                Label("Share Two Above", systemImage: "square.and.arrow.up")
             }
-            Link(destination: Brand.macDownload) { Label("Get Two Degrees for Mac", systemImage: "laptopcomputer") }
+            Link(destination: Brand.macDownload) { Label("Get Two Above for Mac", systemImage: "laptopcomputer") }
             Link(destination: Brand.legal) { Label("Terms & Privacy", systemImage: "doc.text") }
             Link(destination: Brand.issues) { Label("Report an Issue", systemImage: "exclamationmark.bubble") }
         } label: {

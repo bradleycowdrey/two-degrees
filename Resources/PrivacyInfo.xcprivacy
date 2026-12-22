@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- Two Degrees' privacy manifest (Mac app and its widget). No tracking. With Use My Location, an
+<!-- Two Above's privacy manifest (Mac app and its widget). No tracking. With Use My Location, an
      approximate location (rounded to about a kilometre) is sent to the weather services to get the
      weather there: not linked to the person, not used for tracking. UserDefaults holds the app's own
      settings and cities, and the App Group shares them with the widget. -->

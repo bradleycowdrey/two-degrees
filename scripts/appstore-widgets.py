@@ -198,7 +198,7 @@ def app_icon(px):
     return tile
 
 
-def icon_cell(panel, x, y, label="Two Degrees", size=128):
+def icon_cell(panel, x, y, label="Two Above", size=128):
     """The app's icon on a Home Screen grid with its label under it."""
     shadowed(panel, app_icon(size), x, y, ((22, 10, 0.22), (4, 2, 0.12)), (10, 26, 70))
     f = ImageFont.truetype(os.path.join(FONTS, "Inter-Medium.ttf"), round(size * 0.19))

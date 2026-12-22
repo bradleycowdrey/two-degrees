@@ -16,7 +16,7 @@ final class UpdaterTests: XCTestCase {
     /// The real GitHub API response for the v0.2.2 release.
     func testParsesRealRelease() throws {
         let json = #"""
-{"assets":[{"browser_download_url":"https://github.com/bradleycowdrey/two-degrees/releases/download/v0.2.2/TwoDegrees-0.2.2.dmg","name":"TwoDegrees-0.2.2.dmg"},{"browser_download_url":"https://github.com/bradleycowdrey/two-degrees/releases/download/v0.2.2/TwoDegrees-0.2.2.dmg.sha256","name":"TwoDegrees-0.2.2.dmg.sha256"},{"browser_download_url":"https://github.com/bradleycowdrey/two-degrees/releases/download/v0.2.2/TwoDegrees.dmg","name":"TwoDegrees.dmg"}],"body":"Download the DMG, open it and drag Two Degrees into Applications. First launch: right-click Two Degrees, then Open. Made by Bradley Cowdrey · bradcowdrey.com","draft":false,"html_url":"https://github.com/bradleycowdrey/two-degrees/releases/tag/v0.2.2","prerelease":false,"tag_name":"v0.2.2"}
+{"assets":[{"browser_download_url":"https://github.com/bradleycowdrey/two-degrees/releases/download/v0.2.2/TwoDegrees-0.2.2.dmg","name":"TwoDegrees-0.2.2.dmg"},{"browser_download_url":"https://github.com/bradleycowdrey/two-degrees/releases/download/v0.2.2/TwoDegrees-0.2.2.dmg.sha256","name":"TwoDegrees-0.2.2.dmg.sha256"},{"browser_download_url":"https://github.com/bradleycowdrey/two-degrees/releases/download/v0.2.2/TwoDegrees.dmg","name":"TwoDegrees.dmg"}],"body":"Download the DMG, open it and drag Two Above into Applications. First launch: right-click Two Above, then Open. Made by Bradley Cowdrey · bradcowdrey.com","draft":false,"html_url":"https://github.com/bradleycowdrey/two-degrees/releases/tag/v0.2.2","prerelease":false,"tag_name":"v0.2.2"}
 """#
         let release = try Updater.parse(Data(json.utf8))
         XCTAssertEqual(release.version, "0.2.2")
@@ -319,7 +319,7 @@ final class MoreLogicTests: XCTestCase {
         let ny = City(name: "New York", region: "", latitude: 40.71, longitude: -74.01)
         let sf = City(name: "San Francisco", region: "", latitude: 37.77, longitude: -122.42)
         let snapshot = SharedCities.Snapshot(cities: [ny, sf], activeID: sf.id)
-        // "The city showing in Two Degrees" follows the app; a saved city stays put.
+        // "The city showing in Two Above" follows the app; a saved city stays put.
         XCTAssertEqual(SharedCities.resolve(SharedCities.currentID, in: snapshot), sf)
         XCTAssertEqual(SharedCities.resolve(nil, in: snapshot), sf)
         XCTAssertEqual(SharedCities.resolve(ny.id, in: snapshot), ny)

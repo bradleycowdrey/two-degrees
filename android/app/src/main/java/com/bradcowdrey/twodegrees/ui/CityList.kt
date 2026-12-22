@@ -259,7 +259,7 @@ private fun SettingsMenu(store: WeatherStore, state: WeatherStore.State, onEdit:
                         MenuNote("For ${if (state.isHere(state.notifyCity)) "My Location" else state.notifyCity.name}. ${Alerts.SETTINGS_NOTE}")
                         if ((state.notifySevere || state.notifyRain) && !notificationsAllowed) {
                             HorizontalDivider()
-                            MenuNote("Notifications are off for Two Degrees in Settings")
+                            MenuNote("Notifications are off for Two Above in Settings")
                             DropdownMenuItem(text = { Text("Open Settings…") }, onClick = { open = false; context.startActivity(Notifier.settingsIntent(context)) })
                         }
                     }
@@ -311,11 +311,11 @@ private fun SettingsMenu(store: WeatherStore, state: WeatherStore.State, onEdit:
                                 trailingIcon = { if (state.font == font) Icon(Icons.Filled.Check, "Selected") })
                         }
                         HorizontalDivider()
-                        DropdownMenuItem(text = { Text("Share Two Degrees") }, onClick = {
+                        DropdownMenuItem(text = { Text("Share Two Above") }, onClick = {
                             open = false
                             val send = android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain")
                                 .putExtra(android.content.Intent.EXTRA_TEXT, "${Brand.SHARE_MESSAGE} ${Brand.PRODUCT_PAGE}")
-                            context.startActivity(android.content.Intent.createChooser(send, "Share Two Degrees"))
+                            context.startActivity(android.content.Intent.createChooser(send, "Share Two Above"))
                         })
                         DropdownMenuItem(text = { Text("Mac and iPhone Apps") }, onClick = { open = false; uri.openUri(Brand.PRODUCT_PAGE) })
                         DropdownMenuItem(text = { Text("Terms & Privacy") }, onClick = { open = false; uri.openUri(Brand.LEGAL) })

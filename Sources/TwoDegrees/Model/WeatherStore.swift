@@ -362,7 +362,7 @@ final class WeatherStore: ObservableObject {
 
     // MARK: Widgets
 
-    /// Widgets using Two Degrees' cities show these: publish them, and redraw the widgets when they change.
+    /// Widgets using Two Above's cities show these: publish them, and redraw the widgets when they change.
     func shareWithWidgets() {
         #if os(macOS)
         guard !SelfTest.isActive else { return }   // the self-test's ad-hoc build isn't in the App Group
@@ -399,7 +399,7 @@ final class WeatherStore: ObservableObject {
     var readingText: String? {
         guard let forecast = activeForecast else { return nil }
         let f = TempUnit.fahrenheit.value(forecast.now.temperature), c = TempUnit.celsius.value(forecast.now.temperature)
-        return "\(active.name): \(f)\(TempUnit.fahrenheit.label) / \(c)\(TempUnit.celsius.label), \(Condition.name(forecast.now.code).lowercased()). Via Two Degrees."
+        return "\(active.name): \(f)\(TempUnit.fahrenheit.label) / \(c)\(TempUnit.celsius.label), \(Condition.name(forecast.now.code).lowercased()). Via Two Above."
     }
 
     /// Copies the reading to the clipboard.

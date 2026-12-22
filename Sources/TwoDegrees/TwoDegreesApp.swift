@@ -163,7 +163,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NSApp.activate(ignoringOtherApps: true)
         let alert = NSAlert()
         alert.messageText = "Show the weather where you are?"
-        alert.informativeText = "Two Degrees can put the place you’re in first in your cities and keep it up to date. Recommended.\n\nYour location is rounded to about a kilometre and used only to get its weather. You can change this anytime in Settings."
+        alert.informativeText = "Two Above can put the place you’re in first in your cities and keep it up to date. Recommended.\n\nYour location is rounded to about a kilometre and used only to get its weather. You can change this anytime in Settings."
         alert.icon = NSImage(systemSymbolName: "location.circle.fill", accessibilityDescription: nil)
         alert.addButton(withTitle: "Use My Location")
         alert.addButton(withTitle: "Not Now")

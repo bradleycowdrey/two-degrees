@@ -13,15 +13,15 @@ CHANGES="$(awk -v v="## [${TAG##*v}]" 'index($0, v) == 1 {on=1; next} on && /^##
 if [[ "$SIGNED" == "signed" ]]; then
   OPEN=" It's signed and notarized by Apple, so it opens like any other app."
 else
-  OPEN=" First launch: right-click Two Degrees, then Open."
+  OPEN=" First launch: right-click Two Above, then Open."
 fi
 printf '%s\n\n%s\n' "${CHANGES:-See CHANGELOG.md for what changed.}" \
-  "**Install:** download the DMG, open it and drag Two Degrees into Applications.$OPEN For a widget: right-click the desktop, choose Edit Widgets and search for Two Degrees. Made by Bradley Cowdrey · bradcowdrey.com" > "$RUNNER_TEMP/notes.md"
+  "**Install:** download the DMG, open it and drag Two Above into Applications.$OPEN For a widget: right-click the desktop, choose Edit Widgets and search for Two Above. Made by Bradley Cowdrey · bradcowdrey.com" > "$RUNNER_TEMP/notes.md"
 ls -l dist/*.dmg dist/*.sha256
 create() {
   gh release create "$TAG" dist/*.dmg dist/*.sha256 \
     --repo "$GITHUB_REPOSITORY" --target "$1" --latest \
-    --title "Two Degrees ${TAG##*v}" \
+    --title "Two Above ${TAG##*v}" \
     --notes-file "$RUNNER_TEMP/notes.md" 2>&1
 }
 # GitHub won't let the workflow token create a tag whose .github/workflows differ from the default

@@ -65,7 +65,7 @@ import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 
 /**
- * A widget's settings, as on the iPhone: "Use Two Degrees' City" (on: it shows the app's current city;
+ * A widget's settings, as on the iPhone: "Use Two Above's City" (on: it shows the app's current city;
  * off: choose any city, saved or searched).
  */
 class WidgetConfigActivity : ComponentActivity() {
@@ -149,9 +149,9 @@ private fun Settings(state: WeatherStore.State, chosen: City?, onDone: (City?) -
         Text("Widget", color = Color.White, fontSize = 28.sp, fontWeight = FontWeight.SemiBold)
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text("Use Two Degrees' City", color = Color.White, fontSize = 17.sp)
+                Text("Use Two Above's City", color = Color.White, fontSize = 17.sp)
                 Text(
-                    if (useApp) "Showing ${state.active.name}. Change it in Two Degrees." else "Choose a city for this widget.",
+                    if (useApp) "Showing ${state.active.name}. Change it in Two Above." else "Choose a city for this widget.",
                     color = Palette.textMuted, fontSize = 14.sp,
                 )
             }

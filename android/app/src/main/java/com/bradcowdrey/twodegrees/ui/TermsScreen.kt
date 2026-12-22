@@ -72,7 +72,7 @@ fun LocationPromptScreen(onAnswer: (Boolean) -> Unit) {
             Spacer(Modifier.weight(1f))
             androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Filled.NearMe, null, tint = Palette.cream, modifier = Modifier.size(52.dp))
             Text("Show the weather where you are?", style = ui.text(28f, FontWeight.SemiBold))
-            Text("Two Degrees can put the place you’re in first in your cities and keep it up to date as you move. Recommended.",
+            Text("Two Above can put the place you’re in first in your cities and keep it up to date as you move. Recommended.",
                 style = ui.text(17f).copy(color = Palette.textSecondary))
             Text("Your location is rounded to about a kilometre and used only to get its weather. You can change this anytime in the ⋮ menu.",
                 style = ui.text(15f).copy(color = Palette.textMuted))

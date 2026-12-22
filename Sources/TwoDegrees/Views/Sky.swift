@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// The sky behind a city: a vertical gradient for its weather and time of day, as in Apple's
-/// Weather, in Two Degrees' warmer, quieter tones.
+/// Weather, in Two Above's warmer, quieter tones.
 enum Sky {
     static func colors(code: Int, isDay: Bool) -> (top: Color, bottom: Color) {
         switch (code, isDay) {

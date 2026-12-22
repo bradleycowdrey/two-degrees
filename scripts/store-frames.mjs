@@ -1,7 +1,7 @@
-// Two Degrees' Mac App Store pictures, made exactly as every Cowdrey app's: the family template
+// Two Above's Mac App Store pictures, made exactly as every Cowdrey app's: the family template
 // (design/app-store/store-frame.mjs, a word-for-word copy of the master in bradleycowdrey/cowdrey-one) draws the
 // desktop (desktop(): wallpaper, menu bar, the app's real windows and widgets) and shows it on its MacBook
-// (compose(..., { device: 'macbook' })), in Two Degrees' sky blue (THEMES.twodegrees), under the family's Mac copy.
+// (compose(..., { device: 'macbook' })), in Two Above's sky blue (THEMES.twodegrees), under the family's Mac copy.
 // The iPhone and iPad sets are framed by scripts/app-store-screens.mjs with the same template.
 //
 //   python3 scripts/make-store-screenshots.py <raw> --mac <rawmac> --screens <dir> --only mac
@@ -51,7 +51,7 @@ const piece = (name) => fs.readFileSync(path.join(SCREENS, `${name}.png`));
 const size = (buf) => [buf.readUInt32BE(16) / 2, buf.readUInt32BE(20) / 2]; // 2x pixels -> points
 const meta = JSON.parse(fs.readFileSync(path.join(SCREENS, 'mac.json'), 'utf8'));
 const [DW, DH] = MACBOOK.desktop, BAR = MACBOOK.menuBar;
-const base = { theme: THEME, app: 'Two Degrees', menuExtra: { text: meta.reading, icon: 'sun' }, clock: meta.clock, fonts: FONTS };
+const base = { theme: THEME, app: 'Two Above', menuExtra: { text: meta.reading, icon: 'sun' }, clock: meta.clock, fonts: FONTS };
 const WIDGET_R = 28; // the widget renders' own continuous corners, in points
 
 // One app window, as the app draws it (its own title bar, so macOS's traffic lights over it), centred. The window is

@@ -1,6 +1,6 @@
-<p align="center"><img src="docs/icon.png" width="128" alt="Two Degrees icon"></p>
+<p align="center"><img src="docs/icon.png" width="128" alt="Two Above icon"></p>
 
-<h1 align="center">Two Degrees</h1>
+<h1 align="center">Two Above</h1>
 <p align="center"><b>The weather in °F and °C at once.</b><br>
 A free, open-source weather app for Mac, iPhone, iPad and Android, with widgets on each, and on the web.<br>
 Made by <a href="https://bradcowdrey.com">Bradley Cowdrey · bradcowdrey.com</a></p>
@@ -18,26 +18,26 @@ Made by <a href="https://bradcowdrey.com">Bradley Cowdrey · bradcowdrey.com</a>
 </p>
 
 <p align="center">
-  <img src="docs/screenshot-mac.png" width="380" alt="Two Degrees on the Mac: the menu bar panel with Share, Add and Edit cities, °F | °C, Refresh and More in its header, the city chips, New York at 48°F with 9°C beside it on the night sky, the next 24 hours, and the 10-day forecast folded to one line.">
-  <a href="https://bradcowdrey.com/two-degrees"><img src="docs/screenshot-app.png" width="300" alt="Two Degrees in the browser: New York with the temperature in °F and °C side by side on the city's sky, the next 2 and 24 hours, a 10-day forecast and twelve detail tiles. Click to try it in your browser."></a><br>
+  <img src="docs/screenshot-mac.png" width="380" alt="Two Above on the Mac: the menu bar panel with Share, Add and Edit cities, °F | °C, Refresh and More in its header, the city chips, New York at 48°F with 9°C beside it on the night sky, the next 24 hours, and the 10-day forecast folded to one line.">
+  <a href="https://bradcowdrey.com/two-degrees"><img src="docs/screenshot-app.png" width="300" alt="Two Above in the browser: New York with the temperature in °F and °C side by side on the city's sky, the next 2 and 24 hours, a 10-day forecast and twelve detail tiles. Click to try it in your browser."></a><br>
   <sub>Left: the Mac app's menu bar panel. Right: the web app; click it to try it live at <a href="https://bradcowdrey.com/two-degrees">bradcowdrey.com/two-degrees</a> (also on <a href="https://bradleycowdrey.github.io/two-degrees/">GitHub Pages</a>).</sub>
 </p>
 
 ---
 
-Two Degrees shows every temperature twice, °F and °C side by side, so nobody has to do the math.
+Two Above shows every temperature twice, °F and °C side by side, so nobody has to do the math.
 Pick which unit is large; the other always sits right next to it.
 
 ## What's new
 
-- **2.4.0**: Highlights, a short card with what's worth knowing in the next five days, and one switch on the hourly
+- **2.4.0**: Two Degrees is now Two Above. Highlights, a short card with what's worth knowing in the next five days, and one switch on the hourly
   card for Temperature, Rain or Wind across the hours and the 10 days. Two columns on wide windows (web).
 - **2.3.8**: the updated Terms of Use and Privacy (December 1, 2026), asked once more.
 - **2.3.7**: new App Store pictures, and Android forecasts that read back exactly as saved on freezing days.
 - **2.3.6**: a new icon, widgets' "Now" matching the app, Today's icon showing the sky now, readings that never wrap away
   from their unit. The Android APK is now signed with the Google Play upload key: a copy installed before
   26 November 2026 must be uninstalled first, as Android won't update over a different key.
-- **2.3.5**: Two Degrees for Mac is on the Mac App Store, and the iPhone app links to it.
+- **2.3.5**: Two Above for Mac is on the Mac App Store, and the iPhone app links to it.
 - **2.3.4**: Android widgets like the iPhone's, and iPhone and iPad through TestFlight.
 - **2.3.3**: the app's name back in the Mac header, beside the icon.
 - **2.3.2**: Add and Edit cities from the Mac header, beside Share and °F | °C.
@@ -57,7 +57,7 @@ version is on [Releases](https://github.com/bradleycowdrey/two-degrees/releases)
 - **Lives in the Dock**: the Dock icon shows the live reading (`57°` over `14°C`) and the sky. Right-click it for every saved city.
 - **And the menu bar**: `☁ 57° · 14°`, with the full panel one click away. Larger unit only, or icon only, if you prefer.
 - **A compact panel**: the reading and the next 24 hours up front; the 10-day forecast and the twelve detail tiles fold away behind one line each, and the window sizes itself to what's open.
-- **Widgets**: small, medium and large desktop / Notification Center widgets. Each picks its own city (search any place) and which unit is large. Right-click the desktop → **Edit Widgets** → search **Two Degrees**.
+- **Widgets**: small, medium and large desktop / Notification Center widgets. Each picks its own city (search any place) and which unit is large. Right-click the desktop → **Edit Widgets** → search **Two Above**.
 - **Borrowed from Meridian**: drag the menu bar panel to tear it off into a window, window position (left, centre, right), keep on top, five sizes (⌘+ / ⌘−) and SF Pro or Inter.
 - **Next 24 hours**: a scrolling strip with the sky and temperature for each hour, and rain chance when it's 20% or more.
 - **Next 2 hours**: rain by the quarter hour when it's on the way, plus severe weather alerts (US) and a live rain map.
@@ -93,22 +93,22 @@ of which unit is large: New York in °F next to London in °C, if you like. Each
 that city in the app. The medium one adds the next five hours; the large one the next six hours and six days.
 
 <p align="center">
-  <a href="https://bradcowdrey.com/two-degrees#widgets"><img src="docs/screenshot-widgets.png" width="760" alt="The large, medium and small Two Degrees widgets on a desktop: New York in °F and London with °C large."></a><br>
+  <a href="https://bradcowdrey.com/two-degrees#widgets"><img src="docs/screenshot-widgets.png" width="760" alt="The large, medium and small Two Above widgets on a desktop: New York in °F and London with °C large."></a><br>
   <sub>The widgets. See them live at <a href="https://bradcowdrey.com/two-degrees#widgets">bradcowdrey.com/two-degrees</a>.</sub>
 </p>
 
-**Add one:** open Two Degrees once, then right-click the desktop (or open Notification Center), choose **Edit Widgets**,
-search for **Two Degrees**, and drag in a size. To change a widget's city or unit, right-click it and choose
-**Edit "Two Degrees"**.
+**Add one:** open Two Above once, then right-click the desktop (or open Notification Center), choose **Edit Widgets**,
+search for **Two Above**, and drag in a size. To change a widget's city or unit, right-click it and choose
+**Edit "Two Above"**.
 
 ## Install on a Mac
 
-Get Two Degrees from the [Mac App Store](https://apps.apple.com/app/id6826694344?platform=mac). It installs and updates like any other app.
+Get Two Above from the [Mac App Store](https://apps.apple.com/app/id6826694344?platform=mac). It installs and updates like any other app.
 
 Or download it directly:
 
 1. Download [TwoDegrees.dmg](https://github.com/bradleycowdrey/two-degrees/releases/latest/download/TwoDegrees.dmg) (all versions are on [Releases](https://github.com/bradleycowdrey/two-degrees/releases)).
-2. Open the DMG and drag **Two Degrees** to **Applications**.
+2. Open the DMG and drag **Two Above** to **Applications**.
 3. Open it. It's signed with a Developer ID and notarized by Apple, so it opens with a double-click, and it updates itself.
    The first time, it asks you to agree to the [Terms of Use and Privacy](https://bradcowdrey.com/legal).
 4. Add your cities with the **+** button.
@@ -117,7 +117,7 @@ The two are the same app; use one or the other. The App Store version keeps its 
 
 ## iPhone and iPad
 
-Two Degrees is free on the [App Store](https://apps.apple.com/app/id6826694344) for iPhone and iPad, with Home Screen and
+Two Above is free on the [App Store](https://apps.apple.com/app/id6826694344) for iPhone and iPad, with Home Screen and
 Lock Screen widgets. It needs iOS or iPadOS 17 or later.
 
 Its App Store screenshots follow the Cowdrey family standard ([`design/app-store/README.md` in
@@ -175,7 +175,7 @@ Bump the number in `VERSION` and push to `main`. GitHub Actions builds a univers
 
 ## Terms and privacy
 
-Using Two Degrees means agreeing to the [Terms of Use and Privacy](TERMS.md) (also at [bradcowdrey.com/legal](https://bradcowdrey.com/legal)), which cover every app, AI skill, book and page Bradley Cowdrey publishes. In short: it's free and provided as is, you use it at your own risk, and your cities stay on your Mac. The app asks you to agree the first time it opens, and ⋯ → **Terms & Privacy** opens them any time.
+Using Two Above means agreeing to the [Terms of Use and Privacy](TERMS.md) (also at [bradcowdrey.com/legal](https://bradcowdrey.com/legal)), which cover every app, AI skill, book and page Bradley Cowdrey publishes. In short: it's free and provided as is, you use it at your own risk, and your cities stay on your Mac. The app asks you to agree the first time it opens, and ⋯ → **Terms & Privacy** opens them any time.
 
 ## License
 

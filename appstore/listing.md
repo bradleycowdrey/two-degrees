@@ -1,4 +1,4 @@
-# Two Degrees Weather: App Store listing
+# Two Above Weather: App Store listing
 
 Everything App Store Connect asks for, ready to paste. Character limits are Apple's.
 
@@ -6,7 +6,7 @@ Everything App Store Connect asks for, ready to paste. Character limits are Appl
 
 | Field | Value |
 |---|---|
-| Name (30) | Two Degrees Weather |
+| Name (30) | Two Above Weather |
 | Subtitle (30) | °F and °C, always side by side |
 | Category | Primary: **Weather**. Secondary: Utilities |
 | Content rights | Does not contain, show or access third-party content |
@@ -19,7 +19,7 @@ Everything App Store Connect asks for, ready to paste. Character limits are Appl
 Every temperature in °F and °C at once. Swipe between your cities, see the next 24 hours and 10 days, and keep the weather on your Home Screen and Lock Screen.
 
 **Description (4,000)**
-Two Degrees shows the weather in Fahrenheit and Celsius at the same time, so you never have to convert again. Pick which unit is large; the other is always right beside it.
+Two Above shows the weather in Fahrenheit and Celsius at the same time, so you never have to convert again. Pick which unit is large; the other is always right beside it.
 
 YOUR CITIES
 • Swipe between up to five cities, each on its own sky
@@ -35,7 +35,7 @@ THE FORECAST
 WIDGETS
 • Small, medium and large Home Screen widgets
 • Lock Screen widgets: a line above the clock, a circle, and a rectangle
-• Use your Two Degrees cities, or give each widget a city of its own
+• Use your Two Above cities, or give each widget a city of its own
 
 MADE TO BE READ
 • Follows your iPhone's text size, with its own size and font options too
@@ -68,9 +68,9 @@ fahrenheit,celsius,temperature,forecast,widget,lock screen,hourly,10 day,rain,uv
 - **Sign-in required**: No
 - **Contact**: Bradley Cowdrey, with your phone and email
 - **Notes**:
-  Two Degrees shows every temperature in Fahrenheit and Celsius at once. No account or permissions
+  Two Above shows every temperature in Fahrenheit and Celsius at once. No account or permissions
   are needed. Weather comes from the free Open-Meteo API. To try the widgets: long-press the Home
-  Screen → Edit → Add Widget → Two Degrees; long-press the Lock Screen → Customize. To add a city, tap
+  Screen → Edit → Add Widget → Two Above; long-press the Lock Screen → Customize. To add a city, tap
   the list button (bottom right), then search.
 
 ## Pricing and Availability
@@ -84,7 +84,7 @@ fahrenheit,celsius,temperature,forecast,widget,lock screen,hourly,10 day,rain,uv
 
 On the Cowdrey family standard (fonts, sizes and rules in `design/app-store/README.md` in
 [bradleycowdrey/cowdrey-one](https://github.com/bradleycowdrey/cowdrey-one/blob/main/design/app-store/README.md)):
-the real app, framed in Two Degrees' sky blue (`THEMES.twodegrees`).
+the real app, framed in Two Above's sky blue (`THEMES.twodegrees`).
 `.github/workflows/appstore-screenshots.yml` photographs the app in the Simulator (one frozen forecast for every
 launch) and publishes the captures to the `appstore-screenshots` branch, with a quick framing of them in `framed/`.
 The shipped set is made from those captures in two steps:

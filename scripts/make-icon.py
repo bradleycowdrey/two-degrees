@@ -1,4 +1,4 @@
-"""Draws the Two Degrees app icon and writes every size the apps use.
+"""Draws the Two Above app icon and writes every size the apps use.
 
 The mark: "C°", the Cowdrey family's white C (open on the right, round caps) with a coral degree ring in
 its opening, on a diagonal sky-blue gradient (#72AAE9 top left to #204294 bottom right), with one faint

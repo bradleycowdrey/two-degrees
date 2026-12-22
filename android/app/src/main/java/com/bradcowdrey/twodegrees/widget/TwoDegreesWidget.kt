@@ -80,7 +80,7 @@ data class WidgetEntry(val city: City, val forecast: Forecast?, val unit: TempUn
 
 /**
  * The Home Screen widget, in the iPhone's three sizes: small (the reading), medium (plus the next
- * hours) and large (plus the hours and six days). Each shows Two Degrees' current city, or a city of
+ * hours) and large (plus the hours and six days). Each shows Two Above's current city, or a city of
  * its own (long-press › Settings). Each size has a snug and a roomy layout, for the launchers' cells,
  * and the medium and large have one in between, so a common 4×2 still shows five hours and a
  * narrow 4×4 still shows six days.

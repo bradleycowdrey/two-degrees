@@ -1,7 +1,7 @@
 # Terms of Use and Privacy
 
 **bradcowdrey.com and everything Bradley Cowdrey publishes: apps, AI skills, books, lessons and more**
-Last updated: December 1, 2026 · Applies to: bradcowdrey.com, Cowdrey.MD, Cowdrey.PDF, Meridian, Two Degrees, Bearings, Golden Hour, Cowdrey One, AI skills, books, lessons, articles, and anything I publish in the future
+Last updated: December 1, 2026 · Applies to: bradcowdrey.com, Cowdrey.MD, Cowdrey.PDF, Meridian, Two Above, Bearings, Golden Hour, Cowdrey One, AI skills, books, lessons, articles, and anything I publish in the future
 
 ---
 
@@ -16,14 +16,14 @@ This summary is for convenience only. The full terms below are what count.
 - **If your misuse, your content or your breach of these terms causes a claim against me, you cover it** (Section 13).
 - **I collect very little about you:** basic website statistics; your email address if you give it to download an app or join my list; and your name and email if a store like Gumroad shares them when you buy. No accounts, no ads, no tracking. I never sell your personal information. You can unsubscribe at any time.
 - **I can freely use feedback you send me.** Your personal information is different: I use it only as Sections 15 and 16 say.
-- **Two Degrees is not a safety tool.** Follow official weather warnings.
+- **Two Above is not a safety tool.** Follow official weather warnings.
 - **Bearings is not a navigation or safety instrument.** Carry a map and a real compass where it matters.
 - **Golden Hour is not a safety tool.** Sunset forecasts, travel times and places can be wrong. Getting there and home safely, including after dark, is up to you.
 - **Meridian's times can be wrong.** Confirm meetings and travel.
 - **Cowdrey One checks which of my apps are on your device.** That stays on your device.
 - **Cowdrey.MD documents saved in a browser or in the Mac, phone or tablet app can be erased.** Keep your own copies.
 - **Check what Cowdrey.PDF makes before you rely on it.** Redaction, text recognition, signatures and saved PDFs can be wrong or incomplete.
-- **Location is optional.** Meridian and Two Degrees use where you are only if you choose "Use My Location", Bearings only if you allow it, and Golden Hour only if you choose "Use my location" or "Pin my location". It never reaches me.
+- **Location is optional.** Meridian and Two Above use where you are only if you choose "Use My Location", Bearings only if you allow it, and Golden Hour only if you choose "Use my location" or "Pin my location". It never reaches me.
 - **When these terms change,** the apps ask you to agree again, no more than once a month (Section 18). Golden Hour and Cowdrey.PDF don't ask; using them means you agree.
 - **Your local law may give you rights these terms can't remove.** Where it does, these terms apply as far as that law allows.
 - **Each app's disclosures are in one place:** what stays on your device, what leaves it and where it goes, and what each app asks permission for (Section 25).
@@ -36,14 +36,14 @@ This summary is for convenience only. The full terms below are what count.
 
 These terms cover the "Services":
 - the website **bradcowdrey.com** and every page on it;
-- the apps **Cowdrey.MD**, **Cowdrey.PDF**, **Meridian**, **Two Degrees**, **Bearings**, **Golden Hour** and **Cowdrey One**, in every form: Mac, iPhone and Android apps, widgets, menu-bar items, and web versions;
+- the apps **Cowdrey.MD**, **Cowdrey.PDF**, **Meridian**, **Two Above**, **Bearings**, **Golden Hour** and **Cowdrey One**, in every form: Mac, iPhone and Android apps, widgets, menu-bar items, and web versions;
 - **all content and products on or linked from bradcowdrey.com**, including:
   - AI skills, prompts, templates, workflows and checklists;
   - lessons, articles, guides and videos;
   - books such as the *AI Skills Bible*, and any courses, downloads, newsletters or other materials;
 - **every app, website, skill, book or other product I publish in the future**, unless it comes with its own terms.
 
-"The apps" means Cowdrey.MD, Cowdrey.PDF, Meridian, Two Degrees, Bearings, Golden Hour, Cowdrey One and every app I publish later.
+"The apps" means Cowdrey.MD, Cowdrey.PDF, Meridian, Two Above, Bearings, Golden Hour, Cowdrey One and every app I publish later.
 
 Notices for each app and for AI content are in Section 6, what each app does with your information is in Section 15, and a summary of every app's disclosures is in Section 25. Before I release a new app, I add it to those three sections, and to Sections 9, 22 and 26 if it uses new services, open-source software or data. Until an app has its own entries, everything else in these terms applies to it in full. Where an app's own notice and a general section differ, the app's notice governs for that app. Sections 19 to 26 cover your licence to use the apps, app stores (including terms Apple requires), pre-release versions, open-source software, export controls, security, each app's disclosures, and data credits.
 
@@ -97,7 +97,7 @@ You accept every risk of using the Services. That includes losing data or work, 
 
 **Meridian** shows times using your device's clock and time-zone data, which can be wrong or out of date, especially around daylight-saving changes. Always confirm meeting and travel times with the people involved and with official sources.
 
-**Two Degrees** shows weather from Open-Meteo, an independent service, and converts between °F and °C. Forecasts are often wrong. **Two Degrees is not a safety tool.** Never use it to make decisions that affect anyone's health, safety or property. For severe weather, follow official warnings from your national weather service (in the US, the National Weather Service at weather.gov) and local authorities. Two Degrees shows severe weather alerts for places in the United States, copied from the US National Weather Service. Alerts can be late, incomplete or missing, a notification can arrive late or not at all (your device decides when the app may check), and there are no alerts for places outside the United States: never rely on Two Degrees for them. The rain map, the next-two-hours rain forecast, air quality, pollen, normals and records come from the services in Section 9 and can be wrong, late or missing too. Widgets refresh on a schedule your device controls, and the app and widgets keep showing the last forecast they received when they can't reach Open-Meteo, so what you see can be hours old; the app marks it "Offline". With "Use My Location" on, the place shown is approximate and can be the wrong town, especially near borders or when your device's location is poor.
+**Two Above** shows weather from Open-Meteo, an independent service, and converts between °F and °C. Forecasts are often wrong. **Two Above is not a safety tool.** Never use it to make decisions that affect anyone's health, safety or property. For severe weather, follow official warnings from your national weather service (in the US, the National Weather Service at weather.gov) and local authorities. Two Above shows severe weather alerts for places in the United States, copied from the US National Weather Service. Alerts can be late, incomplete or missing, a notification can arrive late or not at all (your device decides when the app may check), and there are no alerts for places outside the United States: never rely on Two Above for them. The rain map, the next-two-hours rain forecast, air quality, pollen, normals and records come from the services in Section 9 and can be wrong, late or missing too. Widgets refresh on a schedule your device controls, and the app and widgets keep showing the last forecast they received when they can't reach Open-Meteo, so what you see can be hours old; the app marks it "Offline". With "Use My Location" on, the place shown is approximate and can be the wrong town, especially near borders or when your device's location is poor.
 
 **Bearings** shows a compass heading, your coordinates, your elevation, the sun and moon, and a map, using your device's sensors and location services, Open-Meteo's terrain data and map services run by others. Phone and tablet compasses are thrown off by metal, magnets, cases, cars and electronics, and need calibrating; GPS positions and elevations can be off by many metres, or much more indoors and near buildings, cliffs and trees; the terrain data is an average over about 90 metres; and maps can be wrong or out of date. True north, and the positions of the sun and moon, depend on models that can be off in places, and the place names Bearings shows can be wrong or out of date. Widgets refresh on a schedule your device controls, so what they show can be old. **Bearings is not a navigation or safety instrument.** Never rely on it alone where getting lost, or a wrong position or elevation, could put anyone's health, safety or property at risk: in the backcountry, at sea, in the air, in an emergency, or for surveying, legal boundaries or construction. Carry a paper map and a real compass, check your readings, and follow official guidance. On a Mac, which has no compass, the dial does not show a heading.
 
@@ -141,9 +141,9 @@ The Services rely on services and code I don't control. These include:
 - **Supabase**, which stores the email addresses people give on bradcowdrey.com;
 - **GitHub**, for downloads, updates, the terms check, the versions and release notes Cowdrey One shows, and GitHub Pages, which serves the web versions of the apps (and the pages Golden Hour's iPhone and Android apps show);
 - **Open-Meteo**, for weather, air quality and pollen, past weather (for normals and records), place search, and ground elevation in Bearings; and in Golden Hour for cloud forecasts, usual evening temperatures and time zones;
-- **the US National Weather Service**, for severe weather alerts in Two Degrees;
-- **RainViewer**, for the radar images on Two Degrees' rain map, shown on free map tiles from **OpenFreeMap** made from **OpenStreetMap** data;
-- **GeoNames**, whose list of world cities is built into Two Degrees, Bearings and Golden Hour for searching and naming places without the internet;
+- **the US National Weather Service**, for severe weather alerts in Two Above;
+- **RainViewer**, for the radar images on Two Above's rain map, shown on free map tiles from **OpenFreeMap** made from **OpenStreetMap** data;
+- **GeoNames**, whose list of world cities is built into Two Above, Bearings and Golden Hour for searching and naming places without the internet;
 - **Overpass API servers** (overpass-api.de, and overpass.private.coffee when the first doesn't answer), which search OpenStreetMap data, for the places Golden Hour suggests and the parking and toilets near them;
 - **Photon** (photon.komoot.io), run by Komoot, for Golden Hour's venue search;
 - **OpenFreeMap**, for the maps in Golden Hour, and in Bearings for Android and on the web, made from **OpenStreetMap** data;
@@ -242,13 +242,13 @@ What each Service does:
   - If you choose "Use My Location", Meridian uses your device's location to name the city you're in. Your device's own location service turns it into a city name (Apple's on Mac and iPhone, your phone's on Android); Meridian keeps only that name, on your device. Turn it off any time in Settings → Show My Location.
   - When a city on your list has no built-in photo, Meridian downloads one once from Wikimedia (Wikipedia and Wikimedia Commons). The request contains only the city's name. Wikimedia receives your device's IP address, as with any web request, under its own [privacy policy](https://foundation.wikimedia.org/wiki/Policy:Privacy_policy). The photos stay on your device. Turn it off any time in Settings → Download City Photos. The built-in and downloaded photos are by their credited photographers, under their own free licences, listed in Settings → Photo Credits.
   - The web version doesn't use your location. It marks your city using your browser's time zone, and sends nothing anywhere.
-- **Two Degrees:**
+- **Two Above:**
   - Your cities stay on your device.
   - To get the weather, the app and its widgets send the coordinates of your cities to Open-Meteo, along with any place names you search for. The same coordinates go to Open-Meteo for air quality and pollen, and, for a city you view, for its past weather (to work out normals and records).
   - For cities in the United States, the app sends the city's coordinates, rounded to about a kilometre, to the US National Weather Service, to get its severe weather alerts.
   - The rain map loads from GitHub Pages, its map code from cdnjs (Cloudflare), its radar images from RainViewer and its map from OpenFreeMap. They receive the area of the map you're looking at, as any online map does.
   - Notifications are off unless you turn them on. When they're on, the app checks the forecast and alerts for My Location (or your first city) in the background, as often as your device allows, and decides on your device whether to notify you. Nothing about the notifications is sent to me.
-  - If you choose "Use My Location" (Two Degrees asks once, after you agree to these terms), it shows the weather where you are, first in your cities. Your device asks your permission first; on the web, your browser does. Your location is rounded to about a kilometre and sent only to the weather services described above (Open-Meteo, and the US National Weather Service for places in the United States), to get its weather and alerts, and to name the city you're in, to your device's own location service (Apple's on Mac, iPhone and iPad, your phone's on Android; on the web, Open-Meteo). When those can't name it, the app uses its built-in GeoNames city list, on your device. The place it finds is kept on your device with your cities and removed when you turn Use My Location off. It is never sent to me. Turn it off any time in Two Degrees' settings.
+  - If you choose "Use My Location" (Two Above asks once, after you agree to these terms), it shows the weather where you are, first in your cities. Your device asks your permission first; on the web, your browser does. Your location is rounded to about a kilometre and sent only to the weather services described above (Open-Meteo, and the US National Weather Service for places in the United States), to get its weather and alerts, and to name the city you're in, to your device's own location service (Apple's on Mac, iPhone and iPad, your phone's on Android; on the web, Open-Meteo). When those can't name it, the app uses its built-in GeoNames city list, on your device. The place it finds is kept on your device with your cities and removed when you turn Use My Location off. It is never sent to me. Turn it off any time in Two Above's settings.
   - The web version, at bradcowdrey.com/two-degrees, loads from GitHub Pages, along with the GeoNames city list it uses to name places.
 - **Bearings:**
   - Bearings shows where you are, so its apps ask your permission to use your location once you've agreed to these terms; the web version asks when you choose to use it. Your device or browser asks first. Your position, heading, marked spot and settings stay on your device and are never sent to me.
@@ -276,7 +276,7 @@ What each Service does:
   - To show which of my apps you have, Cowdrey One checks your device, only for my apps, and keeps what it finds on your device:
     - The Mac app looks in your Applications folders for each of my apps by name, and reads its identifier, its version and whether it came from the Mac App Store.
     - The Android app asks Android whether each of my apps is installed, by its package name, with its version and the store that installed it. It can see only my apps, never the other apps on your phone.
-    - The iPhone and iPad app can only ask iOS whether one of my apps' own links opens, for apps that have one (today, Two Degrees). It can't see versions.
+    - The iPhone and iPad app can only ask iOS whether one of my apps' own links opens, for apps that have one (today, Two Above). It can't see versions.
     - In a browser, it checks nothing.
   - Cowdrey One also keeps the versions and release notes it last read, your settings (such as which device to show downloads for, and light or dark) and that you agreed to these terms, in the app's own storage (on the web, your browser's storage). Deleting the app, or clearing its data or the site's data in your browser, erases them. None of it is ever sent to me or anyone else.
   - The one request Cowdrey One makes on its own is to GitHub's public releases API (api.github.com): at most every six hours, when you tap Check in Settings (the versions from the App Store and Google Play have no Check), and for one app when you open its page and its notes are more than an hour old. It reads each app's latest version and release notes. The request sends nothing about you or the apps on your device.
@@ -294,8 +294,8 @@ What each Service does:
   - Apps from Google Play are updated by Google Play.
 - **Terms checks:**
   - Cowdrey.MD (every version, including the web) and the Meridian apps read these terms from GitHub at most once a day, to know when they change. The request sends nothing about you, your documents or your cities.
-  - Two Degrees and Bearings don't check online; each new version of their apps carries the current terms. Cowdrey One doesn't check online either: it links to these terms at bradcowdrey.com/legal, and its next version after they change, the web version included, asks you to agree again.
-  - The web versions of Meridian, Two Degrees and Bearings don't ask you to agree in the app; using them means you agree (Section 2).
+  - Two Above and Bearings don't check online; each new version of their apps carries the current terms. Cowdrey One doesn't check online either: it links to these terms at bradcowdrey.com/legal, and its next version after they change, the web version included, asks you to agree again.
+  - The web versions of Meridian, Two Above and Bearings don't ask you to agree in the app; using them means you agree (Section 2).
   - Golden Hour and Cowdrey.PDF don't check the terms and don't ask you to agree, in any version; using them means you agree (Section 2).
 - **Book and product purchases:**
   - The store you buy from handles your payment and personal details under its own privacy policy.
@@ -368,7 +368,7 @@ To the fullest extent permitted by law:
 
 ## 18. General
 
-- **Changes.** I may update these terms by posting a new version at bradcowdrey.com/legal and changing the "Last updated" date. For a significant change, I will also note it in the apps' release notes. When the terms change, the apps ask you to agree to the new version, no more than once a month: Cowdrey.MD and the Meridian apps once they see the change online, the Two Degrees and Bearings apps and Cowdrey One in their next version (Section 15, Terms checks). Golden Hour and Cowdrey.PDF don't ask; using them after a change means you accept it. A change applies from the date it is posted, and continuing to use the Services after that means you accept it. Changes don't apply to a dispute that arose before they were posted.
+- **Changes.** I may update these terms by posting a new version at bradcowdrey.com/legal and changing the "Last updated" date. For a significant change, I will also note it in the apps' release notes. When the terms change, the apps ask you to agree to the new version, no more than once a month: Cowdrey.MD and the Meridian apps once they see the change online, the Two Above and Bearings apps and Cowdrey One in their next version (Section 15, Terms checks). Golden Hour and Cowdrey.PDF don't ask; using them after a change means you accept it. A change applies from the date it is posted, and continuing to use the Services after that means you accept it. Changes don't apply to a dispute that arose before they were posted.
 - **Whole agreement.** These terms, together with the MIT License for the source code, are the entire agreement between us about the Services.
 - **Severability.** If any part of these terms can't be enforced, it will be enforced as far as possible, and the rest stays in full effect.
 - **No waiver.** If I don't enforce a term, that doesn't waive it.
@@ -413,7 +413,7 @@ The apps include open-source software from other people, each used under its own
 - in Cowdrey.MD: CodeMirror, markdown-it, MathJax, Mermaid, highlight.js, DOMPurify and Lucide;
 - on Android: Kotlin and Google's AndroidX and Jetpack Compose libraries, under the Apache License 2.0;
 - in Cowdrey.PDF: pdf.js and Tesseract.js, under the Apache License 2.0; pdf-lib (@cantoo/pdf-lib), fontkit and fflate, under the MIT License; PKI.js, asn1js and node-forge, under the BSD 3-Clause License; and Lucide, under the ISC License;
-- in Two Degrees' rain map: MapLibre GL JS, under the BSD 3-Clause License;
+- in Two Above's rain map: MapLibre GL JS, under the BSD 3-Clause License;
 - in Bearings: sun and moon code adapted from SunCalc by Vladimir Agafonkin, under the BSD 2-Clause License, and, for Android and on the web, MapLibre, under the BSD 2-Clause and 3-Clause licences;
 - in Golden Hour: MapLibre GL JS, under the BSD 3-Clause License, and sun and moon code adapted from SunCalc by Vladimir Agafonkin, under the BSD 2-Clause License;
 - in Cowdrey One: qrcode-generator by Kazuhiko Arase, under the MIT License;
@@ -434,7 +434,7 @@ If you find a security problem in any of the Services, please email legal@bradco
 
 This table summarizes Sections 6, 9, 15 and 20 for each app. Where it and those sections differ, those sections govern.
 
-| | Cowdrey.MD | Cowdrey.PDF | Meridian | Two Degrees | Bearings | Golden Hour | Cowdrey One |
+| | Cowdrey.MD | Cowdrey.PDF | Meridian | Two Above | Bearings | Golden Hour | Cowdrey One |
 |---|---|---|---|---|---|---|---|
 | **What it is** | Markdown text editor | PDF reader and editor: mark up, edit, sign, fill forms, recognize text | World clock and time-zone planner | Weather in °F and °C at once | Compass with where you are, coordinates, elevation, the sun and moon, and a map | Sunset forecast and evening planner | All my free apps in one place, with the right download for your device |
 | **Platforms** | Mac, iPhone and iPad, Android, web | Mac, iPhone and iPad, Android, web | Mac, iPhone, Android, web (time zones only) | Mac, iPhone and iPad, Android, web, with widgets | iPhone and iPad, Android, Mac (no compass), web, with widgets | Web (add it to your Home Screen), iPhone, Android | Mac, iPhone and iPad, Android, web |
@@ -456,14 +456,14 @@ This table summarizes Sections 6, 9, 15 and 20 for each app. Where it and those 
 
 ## 26. Data and credits
 
-- **Weather data** in Two Degrees and Golden Hour is from [Open-Meteo](https://open-meteo.com), under the Creative Commons Attribution 4.0 licence (CC BY 4.0).
-- **Air quality, pollen and past weather** in Two Degrees, and air quality and past weather in Golden Hour, are from Open-Meteo's air-quality and historical-weather services (data from CAMS and ERA5), under CC BY 4.0.
-- **Severe weather alerts** in Two Degrees are from the [US National Weather Service](https://www.weather.gov), a US government work in the public domain. They're shown as issued, and the National Weather Service doesn't endorse Two Degrees.
-- **Radar images** on Two Degrees' rain map are from [RainViewer](https://www.rainviewer.com). **Map tiles** on the rain map, in Golden Hour, and in Bearings for Android and on the web are from [OpenFreeMap](https://openfreemap.org), © [OpenMapTiles](https://www.openmaptiles.org), with data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (Open Database License). On Apple devices, Bearings' maps are from Apple Maps.
+- **Weather data** in Two Above and Golden Hour is from [Open-Meteo](https://open-meteo.com), under the Creative Commons Attribution 4.0 licence (CC BY 4.0).
+- **Air quality, pollen and past weather** in Two Above, and air quality and past weather in Golden Hour, are from Open-Meteo's air-quality and historical-weather services (data from CAMS and ERA5), under CC BY 4.0.
+- **Severe weather alerts** in Two Above are from the [US National Weather Service](https://www.weather.gov), a US government work in the public domain. They're shown as issued, and the National Weather Service doesn't endorse Two Above.
+- **Radar images** on Two Above's rain map are from [RainViewer](https://www.rainviewer.com). **Map tiles** on the rain map, in Golden Hour, and in Bearings for Android and on the web are from [OpenFreeMap](https://openfreemap.org), © [OpenMapTiles](https://www.openmaptiles.org), with data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (Open Database License). On Apple devices, Bearings' maps are from Apple Maps.
 - **Places to watch from, and parking and toilets near them,** in Golden Hour are from [OpenStreetMap](https://www.openstreetmap.org/copyright), © OpenStreetMap contributors, under the Open Database License, found through the Overpass API. **Venue search** in Golden Hour is by [Photon](https://photon.komoot.io), from Komoot, using the same OpenStreetMap data. I haven't checked any of them.
 - **Ground elevation** in Bearings (from Open-Meteo's elevation service) and in Golden Hour (with Open-Meteo's forecast) is from [Open-Meteo](https://open-meteo.com) (CC BY 4.0), using the Copernicus DEM GLO-90: © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA.
 - **Sun and moon** positions and times in Bearings and Golden Hour follow the SunCalc method by Vladimir Agafonkin (BSD 2-Clause License). **Magnetic declination** in Bearings' web version comes from the World Magnetic Model 2025 by NOAA and the British Geological Survey (public domain); the apps use the model built into your device.
-- **The city list** built into Two Degrees, Bearings and Golden Hour is from [GeoNames](https://www.geonames.org), under CC BY 4.0. I've reduced it to places with at least 15,000 people.
+- **The city list** built into Two Above, Bearings and Golden Hour is from [GeoNames](https://www.geonames.org), under CC BY 4.0. I've reduced it to places with at least 15,000 people.
 - **Place names** where you are come from your device's own location service (Apple's or your phone's) or, on the web, from Open-Meteo; when those can't name a place, from the GeoNames list. Golden Hour names places from the GeoNames list alone, as does Bearings' web version.
 - **Text-recognition language data** in Cowdrey.PDF is Tesseract's trained data, under the Apache License 2.0. **Fonts** Cowdrey.PDF writes into your PDFs (Noto, and Arimo, Tinos and Cousine for PDF/A) are under the SIL Open Font License. **The CMYK printing profile** for PDF/X and PDF/A print colours is FOGRA39L Coated from the colord project, under CC0 1.0.
 - **Apple, iPhone, iPad, Mac, App Store and TestFlight** are trademarks of Apple Inc. **Android, Google Play and Google Maps** are trademarks of Google LLC. Other names belong to their owners. Their mention doesn't mean they endorse me or the Services.

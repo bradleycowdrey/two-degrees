@@ -1,6 +1,6 @@
-# What's new in Two Degrees
+# What's new in Two Above
 
-Two Degrees updates itself: when a new version is out, the app shows a banner with an **Update** button
+Two Above updates itself: when a new version is out, the app shows a banner with an **Update** button
 (or use **Check for Updates** in the ⋯ menu). Every version is on [Releases](https://github.com/bradleycowdrey/two-degrees/releases).
 
 Version numbers follow [Semantic Versioning](https://semver.org) from 2.0.0 on: **major.minor.patch**.
@@ -10,6 +10,7 @@ counts every change ever made, so each build is higher than the last.
 
 ## [2.4.0] - 2026-12-22
 
+- **Two Degrees is now Two Above.** Same app, same cities and settings, a new name everywhere.
 - **Highlights** (iPhone, iPad, Mac, Android and web): a short card under the reading with what's worth knowing in the next five days —
   rain on the way, a big change in temperature, frost, strong gusts, very high UV, a day far from normal.
   Each opens its day. It only appears when there's something to say.

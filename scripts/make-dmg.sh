@@ -54,7 +54,7 @@ styled() {
     -D app=dist/TwoDegrees.app \
     -D background="$WORK/background.tiff" \
     -D icon=dist/TwoDegrees.app/Contents/Resources/AppIcon.icns \
-    "Two Degrees" "$DMG"
+    "Two Above" "$DMG"
 }
 
 # Plain fallback so a release still ships if the styled build ever fails.
@@ -62,7 +62,7 @@ plain() {
   mkdir -p "$WORK/stage"
   cp -R dist/TwoDegrees.app "$WORK/stage/"
   ln -s /Applications "$WORK/stage/Applications"
-  hdiutil create -volname "Two Degrees" -srcfolder "$WORK/stage" -ov -format UDZO "$DMG"
+  hdiutil create -volname "Two Above" -srcfolder "$WORK/stage" -ov -format UDZO "$DMG"
 }
 
 if ! styled; then

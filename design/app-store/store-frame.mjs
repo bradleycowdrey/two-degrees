@@ -37,7 +37,7 @@ export const THEMES = {
     ink: '#F5F8FC', sub: '#C3D3E7', base: '#050B14',
     desk: ['#0C2B31', '#1E5560', '#5E9297'],
   },
-  twodegrees: { // Two Degrees sky blue
+  twodegrees: { // Two Above sky blue
     ground: ['#0C2A4E', '#081C37', '#040E1E'], glow: 'rgba(114, 170, 233, .26)', floor: 'rgba(32, 66, 148, .34)',
     ink: '#F5F9FF', sub: '#C6DBF5', base: '#040E1E',
     desk: ['#2C5EAE', '#72AAE9', '#F6B48E'],

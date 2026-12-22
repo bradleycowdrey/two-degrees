@@ -59,7 +59,7 @@ enum WidgetData {
 }
 
 /// The app's saved cities, shared with its widgets through an App Group, so a widget can follow the app
-/// ("Use Two Degrees' Cities") instead of keeping a city of its own. Mac and iPhone alike.
+/// ("Use Two Above's Cities") instead of keeping a city of its own. Mac and iPhone alike.
 enum SharedCities {
     /// App Group. On the Mac, the team ID prefix lets a Developer ID app and its widget share it without
     /// a provisioning profile; on iPhone it's a registered group, in both App IDs' profiles.
@@ -69,7 +69,7 @@ enum SharedCities {
     static let suiteName = "group.com.bradcowdrey.twodegrees"
     #endif
     static let key = "shared.cities"
-    /// "Follow whichever city is showing in Two Degrees."
+    /// "Follow whichever city is showing in Two Above."
     static let currentID = "current"
     /// Off for the CI self-test, whose ad-hoc signed build isn't in the team's group.
     nonisolated(unsafe) static var enabled = true
@@ -93,7 +93,7 @@ enum SharedCities {
         return try? JSONDecoder().decode(Snapshot.self, from: data)
     }
 
-    /// The city a widget following the app shows: the one showing in Two Degrees, or a saved city by
+    /// The city a widget following the app shows: the one showing in Two Above, or a saved city by
     /// ID. A saved city that has since been removed falls back to the one showing.
     static func resolve(_ choice: String?, in snapshot: Snapshot) -> City? {
         let active = snapshot.cities.first { $0.id == snapshot.activeID } ?? snapshot.cities.first
@@ -106,7 +106,7 @@ enum SharedCities {
     }
 }
 
-/// A tap on a widget opens Two Degrees on that widget's city:
+/// A tap on a widget opens Two Above on that widget's city:
 /// twodegrees://city?name=..&region=..&lat=..&lon=..&here=0|1. The whole city travels in the link, since
 /// a widget's own city may not be saved in the app.
 enum WidgetLink {

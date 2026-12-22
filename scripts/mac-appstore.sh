@@ -52,7 +52,7 @@ case "$ARCHIVE_SIGNING" in
   *)
     echo "::error::ARCHIVE_SIGNING must be development or local, not $ARCHIVE_SIGNING."; exit 1 ;;
 esac
-echo "Archiving Two Degrees for Mac $VERSION (build $BUILD), archive signed for $ARCHIVE_SIGNING"
+echo "Archiving Two Above for Mac $VERSION (build $BUILD), archive signed for $ARCHIVE_SIGNING"
 
 LOG="$TMP/mac-archive.log"
 xcodebuild -project TwoDegrees.xcodeproj -scheme TwoDegrees -configuration Release \
@@ -93,4 +93,4 @@ LOG="$TMP/mac-export.log"
 xcodebuild -exportArchive -archivePath "$ARCHIVE" -exportOptionsPlist "$TMP/mac-export.plist" \
   -exportPath "$TMP/mac-export" "${AUTH[@]}" > "$LOG" 2>&1 || fail_with_log "$LOG" "[Ee]rror"
 
-echo "::notice::Uploaded Two Degrees for Mac $VERSION (build $BUILD) to App Store Connect. It shows under the macOS platform once Apple finishes processing it."
+echo "::notice::Uploaded Two Above for Mac $VERSION (build $BUILD) to App Store Connect. It shows under the macOS platform once Apple finishes processing it."
