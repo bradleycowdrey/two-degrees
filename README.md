@@ -11,7 +11,7 @@ Made by <a href="https://bradcowdrey.com">Bradley Cowdrey · bradcowdrey.com</a>
   <a href="https://github.com/bradleycowdrey/two-degrees/releases/latest/download/TwoDegrees.apk"><b>Android APK</b></a> ·
   Google Play (closed test, coming soon) ·
   <a href="https://apps.apple.com/app/id6826694344"><b>iPhone and iPad (App Store)</b></a> ·
-  <a href="https://bradcowdrey.com/two-degrees">Try it in your browser</a> ·
+  <a href="https://bradcowdrey.com/two-above">Try it in your browser</a> ·
   <a href="#widgets">Widgets</a> ·
   <a href="CHANGELOG.md">What's new</a> ·
   <a href="https://github.com/bradleycowdrey/two-degrees/issues">Report an issue</a>
@@ -19,8 +19,8 @@ Made by <a href="https://bradcowdrey.com">Bradley Cowdrey · bradcowdrey.com</a>
 
 <p align="center">
   <img src="docs/screenshot-mac.png" width="380" alt="Two Above on the Mac: the menu bar panel with Share, Add and Edit cities, °F | °C, Refresh and More in its header, the city chips, New York at 48°F with 9°C beside it on the night sky, the next 24 hours, and the 10-day forecast folded to one line.">
-  <a href="https://bradcowdrey.com/two-degrees"><img src="docs/screenshot-app.png" width="300" alt="Two Above in the browser: New York with the temperature in °F and °C side by side on the city's sky, the next 2 and 24 hours, a 10-day forecast and twelve detail tiles. Click to try it in your browser."></a><br>
-  <sub>Left: the Mac app's menu bar panel. Right: the web app; click it to try it live at <a href="https://bradcowdrey.com/two-degrees">bradcowdrey.com/two-degrees</a> (also on <a href="https://bradleycowdrey.github.io/two-degrees/">GitHub Pages</a>).</sub>
+  <a href="https://bradcowdrey.com/two-above"><img src="docs/screenshot-app.png" width="300" alt="Two Above in the browser: New York with the temperature in °F and °C side by side on the city's sky, the next 2 and 24 hours, a 10-day forecast and twelve detail tiles. Click to try it in your browser."></a><br>
+  <sub>Left: the Mac app's menu bar panel. Right: the web app; click it to try it live at <a href="https://bradcowdrey.com/two-above">bradcowdrey.com/two-above</a> (also on <a href="https://bradleycowdrey.github.io/two-degrees/">GitHub Pages</a>).</sub>
 </p>
 
 ---
@@ -74,11 +74,11 @@ Native SwiftUI, universal binary (Apple silicon + Intel), macOS 14 Sonoma or lat
 
 ## Web app
 
-[bradcowdrey.com/two-degrees](https://bradcowdrey.com/two-degrees) is the product page with the real app embedded in it.
+[bradcowdrey.com/two-above](https://bradcowdrey.com/two-above) is the product page with the real app embedded in it.
 Both come from this repo through GitHub Pages (`main` → `/docs`), so a push here updates the site:
 
 - [`docs/index.html`](docs/index.html): the product page, copied from [`web/site.html`](web/site.html).
-- [`docs/app.html`](docs/app.html): the app on its own (bradcowdrey.com/two-degrees/app), built from
+- [`docs/app.html`](docs/app.html): the app on its own (bradcowdrey.com/two-above/app), built from
   [`web/app.html`](web/app.html). Live Open-Meteo data, saved cities, and a share link that carries your cities
   (`?c=Denver~39.739~-104.990|London~51.507~-0.128`). Where it can't reach Open-Meteo (offline, or a sandboxed
   preview), it says so and shows a labelled sample forecast.
@@ -93,8 +93,8 @@ of which unit is large: New York in °F next to London in °C, if you like. Each
 that city in the app. The medium one adds the next five hours; the large one the next six hours and six days.
 
 <p align="center">
-  <a href="https://bradcowdrey.com/two-degrees#widgets"><img src="docs/screenshot-widgets.png" width="760" alt="The large, medium and small Two Above widgets on a desktop: New York in °F and London with °C large."></a><br>
-  <sub>The widgets. See them live at <a href="https://bradcowdrey.com/two-degrees#widgets">bradcowdrey.com/two-degrees</a>.</sub>
+  <a href="https://bradcowdrey.com/two-above#widgets"><img src="docs/screenshot-widgets.png" width="760" alt="The large, medium and small Two Above widgets on a desktop: New York in °F and London with °C large."></a><br>
+  <sub>The widgets. See them live at <a href="https://bradcowdrey.com/two-above#widgets">bradcowdrey.com/two-above</a>.</sub>
 </p>
 
 **Add one:** open Two Above once, then right-click the desktop (or open Notification Center), choose **Edit Widgets**,

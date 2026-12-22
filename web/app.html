@@ -598,7 +598,7 @@
 <script>
 (() => {
   'use strict';
-  const APP_URL = 'https://bradcowdrey.com/two-degrees';
+  const APP_URL = 'https://bradcowdrey.com/two-above';
   const MAC_URL = 'https://github.com/bradleycowdrey/two-degrees/releases/latest/download/TwoDegrees.dmg';
   const SHARE_TEXT = 'Two Above: the weather in °F and °C at once, with the next 24 hours and ten days ahead. Free and open source, by Bradley Cowdrey.';
   const MAX_CITIES = 20;   // of your own; where you are doesn't count
@@ -2349,7 +2349,7 @@
   });
 
   setInterval(() => { state.cities.forEach((c) => { const d = state.data[keyOf(c)]; if (d && d.source === 'live' && Date.now() - d.fetchedAt > CACHE_MS) delete state.data[keyOf(c)]; }); refreshAll(); }, 15 * 60 * 1000);
-  // Embedded in the product page (bradcowdrey.com/two-degrees): tell it how tall to be.
+  // Embedded in the product page (bradcowdrey.com/two-above): tell it how tall to be.
   if (window.parent !== window && typeof ResizeObserver === 'function') {
     document.documentElement.classList.add('embedded');
     const post = () => window.parent.postMessage({ twoDegreesHeight: Math.ceil(document.body.getBoundingClientRect().height) }, '*');

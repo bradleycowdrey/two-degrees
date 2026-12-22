@@ -451,7 +451,7 @@ object Brand {
     const val WEBSITE = "https://bradcowdrey.com"
     const val LEGAL = "https://bradcowdrey.com/legal"
     const val TERMS_VERSION = "2026-12-01"
-    const val PRODUCT_PAGE = "https://bradcowdrey.com/two-degrees"
+    const val PRODUCT_PAGE = "https://bradcowdrey.com/two-above"
     const val ISSUES = "https://github.com/bradleycowdrey/two-degrees/issues"
     const val DATA_CREDIT = "https://open-meteo.com/"
     const val SHARE_MESSAGE = "Two Above: the weather in °F and °C at once, on your Android phone and its Home Screen. Free and open source, by Bradley Cowdrey."

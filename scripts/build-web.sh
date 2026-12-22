@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds the docs/ folder that GitHub Pages serves, and that bradcowdrey.com/two-degrees shows:
+# Builds the docs/ folder that GitHub Pages serves, and that bradcowdrey.com/two-above shows:
 #   docs/index.html  the product page (web/site.html), which embeds the app
 #   docs/app.html    the app: web/app.html (the panel, written without <html>/<head> so it can also be
 #                    published as a claude.ai Artifact) wrapped into a standalone page
