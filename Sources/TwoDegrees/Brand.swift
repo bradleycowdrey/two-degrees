@@ -3,6 +3,8 @@ import Foundation
 /// Single source of truth for branding. Change these to rebrand the app.
 enum Brand {
     static let appName = "Two Above"
+    /// The name as it shows beside the logo, with its trademark sign.
+    static let wordmark = "Two Above™"
     static let tagline = "The weather in °F and °C at once."
     static let author = "Bradley Cowdrey"
     static let websiteHost = "bradcowdrey.com"

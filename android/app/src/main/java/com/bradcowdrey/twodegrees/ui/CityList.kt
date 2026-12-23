@@ -118,7 +118,7 @@ fun CityList(store: WeatherStore, onDismiss: () -> Unit, onLocationSetting: () -
                 if (editing) TextButton(onClick = { editing = false }) { Text("Done", style = ui.text(16f, FontWeight.SemiBold)) }
                 SettingsMenu(store, state, onEdit = { editing = true }, onLocationSetting = onLocationSetting, openMenu = openMenu)
             }
-            Text(Brand.APP_NAME, style = ui.text(32f, FontWeight.SemiBold), modifier = Modifier.padding(horizontal = 16.dp))
+            Text(Brand.WORDMARK, style = ui.text(32f, FontWeight.SemiBold), modifier = Modifier.padding(horizontal = 16.dp))
             OutlinedTextField(
                 value = query,
                 onValueChange = { query = it },

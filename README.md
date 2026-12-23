@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/icon.png" width="128" alt="Two Above icon"></p>
 
-<h1 align="center">Two Above</h1>
+<h1 align="center">Two Above™</h1>
 <p align="center"><b>The weather in °F and °C at once.</b><br>
 A free, open-source weather app for Mac, iPhone, iPad and Android, with widgets on each, and on the web.<br>
 Made by <a href="https://bradcowdrey.com">Bradley Cowdrey · bradcowdrey.com</a></p>

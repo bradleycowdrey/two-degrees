@@ -447,6 +447,8 @@ class WeatherStore private constructor(context: Context) {
 /** Single source of truth for branding, as on the Mac and iPhone. */
 object Brand {
     const val APP_NAME = "Two Above"
+    /** The name as it shows beside the logo, with its trademark sign. */
+    const val WORDMARK = "Two Above™"
     const val AUTHOR = "Bradley Cowdrey"
     const val WEBSITE = "https://bradcowdrey.com"
     const val LEGAL = "https://bradcowdrey.com/legal"

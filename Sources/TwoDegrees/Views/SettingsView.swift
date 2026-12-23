@@ -130,7 +130,7 @@ private struct AboutView: View {
     var body: some View {
         VStack(spacing: 10) {
             AppMark(size: 72)
-            Text(Brand.appName).font(.title.bold())
+            Text(Brand.wordmark).font(.title.bold())
             Text(Brand.tagline).foregroundStyle(.secondary)
             Text("Version \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "dev")")
                 .font(.caption).foregroundStyle(.tertiary)
