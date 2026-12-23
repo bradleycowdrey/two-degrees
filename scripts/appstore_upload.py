@@ -137,19 +137,16 @@ def main():
 
     step("Categories")
     infos = call("GET", f"/apps/{app['id']}/appInfos")["data"]
-    if mac:
-        # Shared with the iPhone app. Only change them while they are being prepared, never while the
-        # iPhone version that carries them waits for review or is in review.
-        info = next((i for i in infos if (i["attributes"].get("state") or i["attributes"].get("appStoreState")) in INFO_EDITABLE), None)
-    else:
-        info = next(i for i in infos if i["attributes"].get("appStoreState") not in ("READY_FOR_SALE", "REPLACED_WITH_NEW_INFO"))
+    # Shared by the iPhone and Mac apps. Only change them while they are being prepared, never while the
+    # version that carries them, on either platform, waits for review or is in review: Apple refuses that (409).
+    info = next((i for i in infos if (i["attributes"].get("state") or i["attributes"].get("appStoreState")) in INFO_EDITABLE), None)
     if info:
         done = call("PATCH", f"/appInfos/{info['id']}", {"data": {"type": "appInfos", "id": info["id"], "relationships": {
                     "primaryCategory": {"data": {"type": "appCategories", "id": meta["primaryCategory"]}},
                     "secondaryCategory": {"data": {"type": "appCategories", "id": meta["secondaryCategory"]}}}}}, soft=mac)
         print(f"{meta['primaryCategory']}, {meta['secondaryCategory']}" if done is not None else "kept as they are")
     else:
-        print("shared with the iPhone app and not editable right now; kept as they are")
+        print("shared by the iPhone and Mac apps and not editable right now; kept as they are")
 
     step("Name and subtitle")
     # The app's name, and the line under it on the App Store, which search weighs heavily. Only the version being
