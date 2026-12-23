@@ -247,7 +247,7 @@ private struct WeatherPanelContent: View {
     private var header: some View {
         HStack(spacing: ui.s) {
             AppMark(size: ui.pt(28))
-            Text(Brand.appName)
+            Text(Brand.wordmark)
                 .font(ui.title)
                 .tracking(-0.2)
                 .foregroundStyle(.white)

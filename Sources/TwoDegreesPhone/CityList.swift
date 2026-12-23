@@ -43,7 +43,7 @@ struct CityList: View {
             .listStyle(.plain)
             .scrollContentBackground(.hidden)
             .background(Color.black.ignoresSafeArea())
-            .navigationTitle("Two Above")
+            .navigationTitle(Brand.wordmark)
             .navigationBarTitleDisplayMode(.large)
             .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search for a city")
             .autocorrectionDisabled()
