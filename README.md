@@ -30,6 +30,7 @@ Pick which unit is large; the other always sits right next to it.
 
 ## What's new
 
+- **2.4.2**: the Two Above™ name carries its trademark sign beside the logo.
 - **2.4.1**: the rain map opens from bradcowdrey.com, ready for the GitHub rename.
 - **2.4.0**: Two Degrees is now Two Above. Highlights, a short card with what's worth knowing in the next five days, and one switch on the hourly
   card for Temperature, Rain or Wind across the hours and the 10 days. Two columns on wide windows (web).
