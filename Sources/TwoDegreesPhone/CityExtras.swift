@@ -42,7 +42,7 @@ struct RadarScreen: View {
     }
 
     static func url(for city: City, unit: TempUnit) -> URL {
-        URL(string: String(format: "https://bradleycowdrey.github.io/two-degrees/radar.html?lat=%.2f&lon=%.2f&z=7&units=%@", city.latitude, city.longitude, unit.rawValue))!
+        URL(string: String(format: "https://bradcowdrey.com/two-above/radar?lat=%.2f&lon=%.2f&z=7&units=%@", city.latitude, city.longitude, unit.rawValue))!
     }
 }
 

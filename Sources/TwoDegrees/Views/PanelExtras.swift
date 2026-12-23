@@ -32,7 +32,7 @@ struct DayDetailPopover: View {
 enum RainMap {
     /// Opens the shared rain map page at a city in the browser.
     static func open(_ city: City, unit: TempUnit) {
-        let url = String(format: "https://bradleycowdrey.github.io/two-degrees/radar.html?lat=%.2f&lon=%.2f&z=7&units=%@", city.latitude, city.longitude, unit.rawValue)
+        let url = String(format: "https://bradcowdrey.com/two-above/radar?lat=%.2f&lon=%.2f&z=7&units=%@", city.latitude, city.longitude, unit.rawValue)
         NSWorkspace.shared.open(URL(string: url)!)
     }
 }
