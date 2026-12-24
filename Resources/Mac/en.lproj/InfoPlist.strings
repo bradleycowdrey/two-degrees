@@ -1,0 +1,3 @@
+/* The name macOS shows for TwoDegrees.app: Finder, Spotlight, the Dock and Launchpad. See Resources/Info.plist. */
+"CFBundleDisplayName" = "Two Above";
+"CFBundleName" = "Two Above";

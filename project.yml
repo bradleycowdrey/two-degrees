@@ -38,6 +38,8 @@ targets:
         buildPhase: resources
       # The App Store takes the Mac icon from an asset catalog; the DMG build also writes AppIcon.icns.
       - path: Resources/Assets.xcassets
+      # en.lproj/InfoPlist.strings: the name macOS shows for TwoDegrees.app, "Two Above".
+      - path: Resources/Mac
       - path: Resources/PrivacyInfo.xcprivacy
         buildPhase: resources
     settings:

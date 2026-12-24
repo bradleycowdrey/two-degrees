@@ -4,8 +4,14 @@
 <dict>
     <key>CFBundleName</key>
     <string>Two Above</string>
+    <!-- People see "Two Above", from Mac/en.lproj/InfoPlist.strings. macOS only uses that name when this one
+         matches the file's name, and the file stays TwoDegrees.app because installed copies' updaters look for it. -->
     <key>CFBundleDisplayName</key>
-    <string>Two Above</string>
+    <string>TwoDegrees</string>
+    <key>LSHasLocalizedDisplayName</key>
+    <true/>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>en</string>
     <key>CFBundleExecutable</key>
     <string>TwoDegrees</string>
     <key>CFBundleIdentifier</key>

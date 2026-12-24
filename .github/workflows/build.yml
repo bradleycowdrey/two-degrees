@@ -15,6 +15,8 @@ jobs:
         run: swift test
       - name: Build app
         run: scripts/build-app.sh 0.0.0-dev
+      - name: Check the name macOS shows
+        run: scripts/check-app-name.sh
       - name: Package DMG
         run: scripts/make-dmg.sh 0.0.0-dev
       - uses: actions/upload-artifact@v4
