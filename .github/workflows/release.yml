@@ -9,6 +9,7 @@ name: Release
 # the build as a "pending-release-<tag>" artifact. finish-release.yml checks Apple every 30 minutes
 # and, once Apple accepts, staples the ticket, builds the DMG, checks Gatekeeper and publishes.
 # Without the secrets the app is ad-hoc signed and published right away, as before.
+# Either way finish-release.yml, which also runs after this workflow, adds the Android app if it's missing.
 on:
   push:
     branches: [main]
