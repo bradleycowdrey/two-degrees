@@ -149,11 +149,11 @@ cd android
 ```
 
 It shares the offline city list (`Resources/Cities.tsv`) with the Mac and iPhone apps. Each build on `main` attaches
-`TwoDegrees.apk` to the current release. With the `ANDROID_KEYSTORE_B64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`
-and `ANDROID_KEY_PASSWORD` secrets set, release builds are signed with that key (the same key is needed for updates to
-install over each other, and for Google Play); without them, they're signed with a throwaway debug key. The key is
-pinned in `android/signing-sha256.txt` (the Google Play upload key since 2.3.6): on `main`, an APK signed with any other
-key is not attached to the release.
+`TwoDegrees.apk` to the current release, or `finish-release.yml` does once that release is published. With the
+`ANDROID_KEYSTORE_B64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD` secrets set,
+release builds are signed with that key (the same key is needed for updates to install over each other, and for Google
+Play); without them, they're signed with a throwaway debug key. The key is pinned in `android/signing-sha256.txt` (the
+Google Play upload key since 2.3.6): on `main`, an APK signed with any other key is not attached to the release.
 Release builds (a push to `main` that changes `VERSION`) and builds run by hand on `main` also go to Google Play's
 closed test; the store listing is in [`docs/play`](docs/play/README.md).
 

@@ -5,6 +5,10 @@ name: Finish release
 # Apple about it. Still in review: try again next time. Rejected: print Apple's log and stop. Accepted:
 # staple the ticket, build and sign the DMG, check Gatekeeper, publish the release, and remove the
 # pending build so it's handled once.
+#
+# Last, on every run: if the latest release has no TwoDegrees.apk, attach the Android build of that
+# version (scripts/attach-apk.sh). android.yml only attaches it to a release that already exists. This
+# also covers releases that release.yml publishes itself (unsigned), since it runs after each Release run.
 on:
   schedule:
     - cron: "7,37 * * * *"
@@ -129,3 +133,19 @@ jobs:
           scripts/publish-release.sh "$TAG" "$SHA" signed
           gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID"
           echo "::notice::Published $TAG, signed and notarized."
+
+  android-apk:
+    needs: [find, finish]
+    # Also when nothing was waiting on Apple (finish is skipped) or one of the builds failed.
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The whole history: the script reads VERSION at each Android build's commit.
+          fetch-depth: 0
+      - name: Attach the Android app to the latest release if it's missing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/attach-apk.sh
