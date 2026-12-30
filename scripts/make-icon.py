@@ -1,8 +1,8 @@
 """Draws the Two Above app icon and writes every size the apps use.
 
-The mark: two peaks above the clouds. A far, tall peak and a near, lower one (each with a lit side) stand on a
-sunset sky (#FFD166 at the top through #FF8A4C to #F0506E) over a cream bank of cloud that runs off both sides
-and the bottom. All geometry is in fractions of the icon width; the same shapes are drawn in Swift (AppMark in
+The mark: the Cowdrey family's white C (open on the right, round caps) behind two plum peaks (a far, tall one and a
+near, lower one, each with a lit side) that rise from a cream bank of cloud running off both sides and the bottom, on
+a sunset sky (#FFB84D at the top through #FF7A45 to #E8436B). One faint shadow under the C. All geometry is in fractions of the icon width; the same shapes are drawn in Swift (AppMark in
 Sources/TwoDegrees/Views/PanelParts.swift) and in the web app's header (web/app.html), so change them together.
 Run from the repository root: python3 scripts/make-icon.py  (needs Pillow and numpy). Writes:
   Resources/iOS/Assets.xcassets/AppIcon.appiconset/AppIcon.png  1024, full-bleed, opaque RGB, square corners
@@ -11,8 +11,7 @@ Run from the repository root: python3 scripts/make-icon.py  (needs Pillow and nu
   docs/play/icon.png                                             512, full-bleed (Google rounds the corners)
   Resources/Assets.xcassets/AppIcon.appiconset/icon_*.png        the macOS tile at all 10 Mac sizes, 16 to 1024
   android/app/src/main/res/mipmap-*/ic_launcher(_round).png      legacy launcher sizes
-  android/app/src/main/res/drawable-nodpi/ic_launcher_foreground.png  the peaks and clouds for the adaptive
-                                                                 icon, on transparency
+  android/app/src/main/res/drawable-nodpi/ic_launcher_foreground.png  the mark for the adaptive icon, on transparency
   android/app/src/main/res/drawable-nodpi/ic_launcher_background.png, app_mark.png
   android/app/src/main/res/drawable/ic_launcher_monochrome.xml   the same shapes as a one-colour vector, for
                                                                  Android 13 themed icons
@@ -25,23 +24,29 @@ from PIL import Image, ImageDraw, ImageFilter
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 S = 4  # supersampling
 
-SKY = ((0.0, (0xFF, 0xD1, 0x66)), (0.5, (0xFF, 0x8A, 0x4C)), (1.0, (0xF0, 0x50, 0x6E)))   # top to bottom
+SKY = ((0.0, (0xFF, 0xB8, 0x4D)), (0.5, (0xFF, 0x7A, 0x45)), (1.0, (0xE8, 0x43, 0x6B)))   # top to bottom
 CLOUD = (0xFF, 0xF3, 0xE4)
 # A peak: its tip before rounding (x, y), half its width at BASE, the tip's radius, its shaded and lit colours.
 BASE = 0.90
-FAR = (0.625, 0.140, 0.385, 0.036, (0x7A, 0x2E, 0x5E), (0x9C, 0x3F, 0x6C))
-NEAR = (0.335, 0.300, 0.315, 0.036, (0x45, 0x1C, 0x4B), (0x5E, 0x2A, 0x5C))
+FAR = (0.565, 0.405, 0.251, 0.0187, (0x7A, 0x2E, 0x5E), (0x9C, 0x3F, 0x6C))
+NEAR = (0.414, 0.488, 0.216, 0.0187, (0x45, 0x1C, 0x4B), (0x5E, 0x2A, 0x5C))
+# The C, in the family's proportions: its centre, outer radius and stroke, and the angle either side of 3 o'clock
+# where it ends, with round caps.
+C = (0.485, 0.420, 0.335, 0.103)
+C_END = 39.0
+C_COLOR = (255, 255, 255)
+C_SHADOW = ((60, 16, 50), 0.30, 0.008, 0.014)   # colour, opacity, y offset, blur (fractions of the width)
 # The top edge of the clouds: a start point, then cubic curves (two control points and an end). It runs past
 # both sides so the Android launcher can shift and crop it.
-CLOUD_START = (-0.560, 0.735)
-CLOUD_TOP = [((-0.500, 0.660), (-0.370, 0.650), (-0.300, 0.730)),
-             ((-0.250, 0.670), (-0.090, 0.660), (-0.020, 0.742)),
-             ((0.059, 0.644), (0.186, 0.644), (0.244, 0.722)),
-             ((0.303, 0.615), (0.488, 0.596), (0.566, 0.713)),
-             ((0.625, 0.644), (0.762, 0.644), (0.811, 0.732)),
-             ((0.879, 0.674), (0.977, 0.684), (1.040, 0.742)),
-             ((1.100, 0.660), (1.260, 0.660), (1.310, 0.735)),
-             ((1.370, 0.670), (1.500, 0.670), (1.560, 0.735))]
+CLOUD_START = (-0.560, 0.835)
+CLOUD_TOP = [((-0.500, 0.760), (-0.370, 0.750), (-0.300, 0.830)),
+             ((-0.250, 0.770), (-0.090, 0.760), (-0.020, 0.842)),
+             ((0.059, 0.744), (0.186, 0.744), (0.244, 0.822)),
+             ((0.303, 0.715), (0.488, 0.696), (0.566, 0.813)),
+             ((0.625, 0.744), (0.762, 0.744), (0.811, 0.832)),
+             ((0.879, 0.774), (0.977, 0.784), (1.040, 0.842)),
+             ((1.100, 0.760), (1.260, 0.760), (1.310, 0.835)),
+             ((1.370, 0.770), (1.500, 0.770), (1.560, 0.835))]
 CLOUD_BOTTOM = 1.560
 
 
@@ -75,15 +80,32 @@ def cloud_points(steps=40):
 
 
 def mark(n, scale=1.0):
-    """The peaks and the clouds on transparency, scaled about the centre."""
-    layer = Image.new("RGBA", (n, n), (0, 0, 0, 0))
-    d = ImageDraw.Draw(layer)
+    """The C and its shadow, the peaks and the clouds on transparency, scaled about the centre."""
     at = lambda pts: [(n * (0.5 + (x - 0.5) * scale), n * (0.5 + (y - 0.5) * scale)) for x, y in pts]
+    ink = Image.new("L", (n, n), 0)
+    d = ImageDraw.Draw(ink)
+    (cx, cy), (left, top), (right, bottom) = at([C[:2], (C[0] - C[2], C[1] - C[2]), (C[0] + C[2], C[1] + C[2])])
+    stroke = n * C[3] * scale
+    d.arc([left, top, right, bottom], C_END, 360 - C_END, fill=255, width=max(1, round(stroke)))
+    middle = (right - left - stroke) / 2
+    for a in (math.radians(C_END), -math.radians(C_END)):
+        x, y = cx + middle * math.cos(a), cy + middle * math.sin(a)
+        d.ellipse([x - stroke / 2, y - stroke / 2, x + stroke / 2, y + stroke / 2], fill=255)
+    colour, alpha, dy, blur = C_SHADOW
+    soft = ink.filter(ImageFilter.GaussianBlur(blur * n * scale)).point(lambda v: round(v * alpha))
+    shadow = Image.new("L", (n, n), 0)
+    shadow.paste(soft, (0, round(dy * n * scale)))
+    layer = Image.new("RGBA", (n, n), colour + (0,))
+    layer.putalpha(shadow)
+    white = Image.new("RGBA", (n, n), C_COLOR + (0,))
+    white.putalpha(ink)
+    layer.alpha_composite(white)
+    d = ImageDraw.Draw(layer)
     for peak in (FAR, NEAR):
         pts, top = peak_points(peak)
         d.polygon(at(pts), fill=peak[4] + (255,))
         # The lit side: right of a ridge that falls from the tip.
-        ridge = [(peak[0] + 0.050, peak[1] + 0.300), (peak[0] - 0.010, BASE)]
+        ridge = [(peak[0] + 0.026, peak[1] + 0.156), (peak[0] - 0.005, BASE)]
         d.polygon(at(pts[top:] + ridge[::-1]), fill=peak[5] + (255,))
     d.polygon(at(cloud_points()), fill=CLOUD + (255,))
     return layer
@@ -147,7 +169,7 @@ def masked(size, shape, radius=0.0):
 
 def monochrome_xml(scale):
     """The mark as a 108 dp vector, placed exactly like the adaptive foreground (themed icons). One colour, so
-    the peaks are told apart by strength."""
+    the C is fainter than the peaks in front of it."""
     u = 108
     f = lambda v: ("%.2f" % v).rstrip("0").rstrip(".")
     at = lambda p: "%s,%s" % tuple(f(u * (0.5 + (v - 0.5) * scale)) for v in p)
@@ -155,11 +177,15 @@ def monochrome_xml(scale):
     cloud = "M" + at(CLOUD_START) + "".join(" C%s %s %s" % tuple(at(p) for p in c) for c in CLOUD_TOP)
     cloud += " L%s L%sz" % (at((CLOUD_TOP[-1][2][0], CLOUD_BOTTOM)), at((CLOUD_START[0], CLOUD_BOTTOM)))
     path = '    <path android:fillColor="#FFFFFFFF" android:fillAlpha="%s"\n        android:pathData="%s" />\n'
+    r = C[2] - C[3] / 2
+    ends = [(C[0] + r * math.cos(a), C[1] + r * math.sin(a)) for a in (math.radians(C_END), -math.radians(C_END))]
+    arc = ('    <path android:strokeColor="#FFFFFFFF" android:strokeAlpha="0.55" android:strokeWidth="%s" android:strokeLineCap="round"\n'
+           '        android:pathData="M%s A%s,%s 0 1 1 %s" />\n') % (f(u * C[3] * scale), at(ends[0]), f(u * r * scale), f(u * r * scale), at(ends[1]))
     return ('<?xml version="1.0" encoding="utf-8"?>\n'
-            '<!-- Written by scripts/make-icon.py: two peaks above the clouds, for Android 13 themed icons. -->\n'
+            '<!-- Written by scripts/make-icon.py: the C and two peaks above the clouds, for Android 13 themed icons. -->\n'
             '<vector xmlns:android="http://schemas.android.com/apk/res/android"\n'
             '    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">\n'
-            + path % ("0.45", line(peak_points(FAR, 8)[0])) + path % ("0.7", line(peak_points(NEAR, 8)[0]))
+            + arc + path % ("0.6", line(peak_points(FAR, 8)[0])) + path % ("0.8", line(peak_points(NEAR, 8)[0]))
             + path % ("1", cloud) + '</vector>\n')
 
 

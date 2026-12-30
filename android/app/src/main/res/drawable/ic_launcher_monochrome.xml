@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Written by scripts/make-icon.py: two peaks above the clouds, for Android 13 themed icons. -->
+<!-- Written by scripts/make-icon.py: the C and two peaks above the clouds, for Android 13 themed icons. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#FFFFFFFF" android:fillAlpha="0.45"
-        android:pathData="M34.91,83.38 L60.82,32.22 L61.24,31.62 L61.8,31.16 L62.46,30.87 L63.18,30.77 L63.9,30.87 L64.56,31.16 L65.12,31.62 L65.54,32.22 L91.45,83.38z" />
-    <path android:fillColor="#FFFFFFFF" android:fillAlpha="0.7"
-        android:pathData="M18.75,83.38 L39.54,43.77 L39.96,43.19 L40.51,42.74 L41.17,42.45 L41.88,42.36 L42.59,42.45 L43.25,42.74 L43.81,43.19 L44.22,43.77 L65.02,83.38z" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeAlpha="0.55" android:strokeWidth="7.56" android:strokeLineCap="round"
+        android:pathData="M69.08,61.23 A20.82,20.82 0 1 1 69.08,35.02" />
+    <path android:fillColor="#FFFFFFFF" android:fillAlpha="0.6"
+        android:pathData="M40.34,83.38 L57.55,49.44 L57.76,49.13 L58.05,48.89 L58.4,48.74 L58.77,48.69 L59.15,48.74 L59.49,48.89 L59.78,49.13 L60,49.44 L77.21,83.38z" />
+    <path android:fillColor="#FFFFFFFF" android:fillAlpha="0.8"
+        android:pathData="M31.82,83.38 L46.47,55.44 L46.68,55.14 L46.97,54.9 L47.32,54.75 L47.68,54.7 L48.05,54.75 L48.39,54.9 L48.68,55.14 L48.9,55.44 L63.55,83.38z" />
     <path android:fillColor="#FFFFFFFF" android:fillAlpha="1"
-        android:pathData="M-23.85,71.26 C-19.44,65.75 -9.89,65.02 -4.75,70.89 C-1.08,66.48 10.67,65.75 15.81,71.77 C21.61,64.58 30.94,64.58 35.2,70.3 C39.53,62.45 53.12,61.05 58.85,69.64 C63.18,64.58 73.24,64.58 76.84,71.04 C81.83,66.78 89.03,67.51 93.66,71.77 C98.06,65.75 109.81,65.75 113.49,71.26 C117.89,66.48 127.44,66.48 131.85,71.26 L131.85,131.85 L-23.85,131.85z" />
+        android:pathData="M-23.85,78.6 C-19.44,73.09 -9.89,72.36 -4.75,78.24 C-1.08,73.83 10.67,73.09 15.81,79.12 C21.61,71.92 30.94,71.92 35.2,77.65 C39.53,69.79 53.12,68.39 58.85,76.99 C63.18,71.92 73.24,71.92 76.84,78.38 C81.83,74.12 89.03,74.86 93.66,79.12 C98.06,73.09 109.81,73.09 113.49,78.6 C117.89,73.83 127.44,73.83 131.85,78.6 L131.85,131.85 L-23.85,131.85z" />
 </vector>

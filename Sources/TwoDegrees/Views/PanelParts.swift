@@ -327,19 +327,21 @@ struct CitySearchField: View {
 
 // MARK: - Shared bits
 
-/// Small in-app mark, as the app icon (scripts/make-icon.py): two peaks above the clouds at sunset.
+/// Small in-app mark, as the app icon (scripts/make-icon.py): the family's white C behind
+/// two peaks above the clouds, at sunset.
 /// Geometry in fractions of `size`.
 struct AppMark: View {
     var size: CGFloat = 28
 
     var body: some View {
         ZStack {
-            LinearGradient(colors: [Color(hex: 0xFFD166), Color(hex: 0xFF8A4C), Color(hex: 0xF0506E)],
+            LinearGradient(colors: [Color(hex: 0xFFB84D), Color(hex: 0xFF7A45), Color(hex: 0xE8436B)],
                            startPoint: .top, endPoint: .bottom)
-            PeakShape(x: 0.625, top: 0.140, half: 0.385).fill(Color(hex: 0x7A2E5E))
-            PeakShape(x: 0.625, top: 0.140, half: 0.385, litSide: true).fill(Color(hex: 0x9C3F6C))
-            PeakShape(x: 0.335, top: 0.300, half: 0.315).fill(Color(hex: 0x451C4B))
-            PeakShape(x: 0.335, top: 0.300, half: 0.315, litSide: true).fill(Color(hex: 0x5E2A5C))
+            LetterC().stroke(.white, style: StrokeStyle(lineWidth: size * 0.103, lineCap: .round))
+            PeakShape(x: 0.565, top: 0.405, half: 0.251).fill(Color(hex: 0x7A2E5E))
+            PeakShape(x: 0.565, top: 0.405, half: 0.251, litSide: true).fill(Color(hex: 0x9C3F6C))
+            PeakShape(x: 0.414, top: 0.488, half: 0.216).fill(Color(hex: 0x451C4B))
+            PeakShape(x: 0.414, top: 0.488, half: 0.216, litSide: true).fill(Color(hex: 0x5E2A5C))
             CloudBank().fill(Color(hex: 0xFFF3E4))
         }
         .frame(width: size, height: size)
@@ -354,7 +356,7 @@ private struct PeakShape: Shape {
     var litSide = false
 
     func path(in rect: CGRect) -> Path {
-        let base: CGFloat = 0.90, radius: CGFloat = 0.036
+        let base: CGFloat = 0.90, radius: CGFloat = 0.0187
         func at(_ px: CGFloat, _ py: CGFloat) -> CGPoint {
             CGPoint(x: rect.minX + px * rect.width, y: rect.minY + py * rect.height)
         }
@@ -366,8 +368,8 @@ private struct PeakShape: Shape {
             path.addArc(tangent1End: at(x + radius * tan((.pi / 2 - atan2(half, base - top)) / 2), crown),
                         tangent2End: at(x + half, base), radius: radius * rect.width)
             path.addLine(to: at(x + half, base))
-            path.addLine(to: at(x - 0.010, base))
-            path.addLine(to: at(x + 0.050, top + 0.300))
+            path.addLine(to: at(x - 0.005, base))
+            path.addLine(to: at(x + 0.026, top + 0.156))
         } else {
             path.move(to: at(x - half, base))
             path.addArc(tangent1End: at(x, top), tangent2End: at(x + half, base), radius: radius * rect.width)
@@ -378,16 +380,26 @@ private struct PeakShape: Shape {
     }
 }
 
+/// The C's centre line, open 39 degrees either side of 3 o'clock.
+private struct LetterC: Shape {
+    func path(in rect: CGRect) -> Path {
+        var path = Path()
+        path.addArc(center: CGPoint(x: rect.minX + 0.485 * rect.width, y: rect.minY + 0.420 * rect.height),
+                    radius: 0.2835 * rect.width, startAngle: .degrees(39), endAngle: .degrees(321), clockwise: false)
+        return path
+    }
+}
+
 /// The clouds under the mark's peaks, off both sides and the bottom.
 private struct CloudBank: Shape {
     /// Cubic curves along the top edge: two control points and an end.
     private static let curves: [(CGFloat, CGFloat, CGFloat, CGFloat, CGFloat, CGFloat)] = [
-        (-0.250, 0.670, -0.090, 0.660, -0.020, 0.742),
-        (0.059, 0.644, 0.186, 0.644, 0.244, 0.722),
-        (0.303, 0.615, 0.488, 0.596, 0.566, 0.713),
-        (0.625, 0.644, 0.762, 0.644, 0.811, 0.732),
-        (0.879, 0.674, 0.977, 0.684, 1.040, 0.742),
-        (1.100, 0.660, 1.260, 0.660, 1.310, 0.735)
+        (-0.250, 0.770, -0.090, 0.760, -0.020, 0.842),
+        (0.059, 0.744, 0.186, 0.744, 0.244, 0.822),
+        (0.303, 0.715, 0.488, 0.696, 0.566, 0.813),
+        (0.625, 0.744, 0.762, 0.744, 0.811, 0.832),
+        (0.879, 0.774, 0.977, 0.784, 1.040, 0.842),
+        (1.100, 0.760, 1.260, 0.760, 1.310, 0.835)
     ]
 
     func path(in rect: CGRect) -> Path {
@@ -395,7 +407,7 @@ private struct CloudBank: Shape {
             CGPoint(x: rect.minX + px * rect.width, y: rect.minY + py * rect.height)
         }
         var path = Path()
-        path.move(to: at(-0.300, 0.730))
+        path.move(to: at(-0.300, 0.830))
         for c in Self.curves { path.addCurve(to: at(c.4, c.5), control1: at(c.0, c.1), control2: at(c.2, c.3)) }
         path.addLine(to: at(1.310, 1.1))
         path.addLine(to: at(-0.300, 1.1))
