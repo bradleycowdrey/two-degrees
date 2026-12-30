@@ -11,7 +11,8 @@ Usage:
   python3 scripts/check-links.py --offline  check local files and fragments only (no network)
 
 It exits with 1 when any link really fails. Sites that block robots (403, 429 or LinkedIn's 999), and the App Store
-page while the app is not live yet, are reported as unverified, not as failures.
+page while the app is not live yet, are reported as unverified, not as failures. So is the release page of
+the version in VERSION until that release is published.
 """
 
 import argparse
@@ -60,6 +61,10 @@ BOT_BLOCKING_HOSTS = {"apps.apple.com", "x.com", "twitter.com", "www.linkedin.co
 
 # The App Store page answers 404 until the app is live.
 APP_STORE_PAGE = "https://apps.apple.com/app/id6826694344"
+
+# The changelog links to the release of the version in VERSION, which is published only once Apple has
+# notarized the Mac app: minutes or hours after the push. Older versions' releases must exist.
+CURRENT_RELEASE = f"{REPO_URL}/releases/tag/v{(ROOT / 'VERSION').read_text(encoding='utf-8').strip()}"
 
 # API endpoints that need parameters. For these only the host has to answer.
 API_HOSTS = {"api.open-meteo.com", "geocoding-api.open-meteo.com", "archive-api.open-meteo.com",
@@ -344,6 +349,8 @@ def online_check(link, kind, fetch_url):
         return "FAIL", error
     if url == APP_STORE_PAGE and code == 404:
         return "UNVERIFIED", "HTTP 404: the App Store page appears once the app is live"
+    if url == CURRENT_RELEASE and code == 404:
+        return "UNVERIFIED", "HTTP 404: this version's release isn't published yet; it is once Apple notarizes the Mac app"
     if host in BOT_BLOCKING_HOSTS and code in (403, 429, 999):
         return "UNVERIFIED", f"HTTP {code}: this site blocks robots; open it in a browser to check"
     if code >= 400:

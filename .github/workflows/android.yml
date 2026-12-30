@@ -85,7 +85,8 @@ jobs:
           fi
       - name: Attach the APK to the release
         # The Android download (releases/latest/download/TwoDegrees.apk) follows main: each build on main
-        # replaces the APK on the current version's release.
+        # replaces the APK on the current version's release. If that isn't published yet (Apple still has the
+        # Mac app), finish-release.yml attaches the APK from this run's artifact right after publishing.
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -93,10 +94,12 @@ jobs:
           TAG="v$(cat VERSION)"
           if gh release view "$TAG" >/dev/null 2>&1; then
             cp android/app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/TwoDegrees.apk"
-            gh release upload "$TAG" "$RUNNER_TEMP/TwoDegrees.apk" --clobber
+            # Again if it fails: finish-release.yml may be attaching it at the same moment.
+            gh release upload "$TAG" "$RUNNER_TEMP/TwoDegrees.apk" --clobber \
+              || { sleep 15; gh release upload "$TAG" "$RUNNER_TEMP/TwoDegrees.apk" --clobber; }
             echo "::notice::TwoDegrees.apk attached to $TAG"
           else
-            echo "::warning::No release $TAG yet; the APK wasn't attached"
+            echo "::notice::No release $TAG yet; finish-release.yml attaches the APK once it's published"
           fi
       - name: Enable KVM
         run: |
