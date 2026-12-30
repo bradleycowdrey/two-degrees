@@ -495,12 +495,13 @@
   <header class="hdr">
     <svg class="mark" viewBox="0 0 28 28" aria-hidden="true">
       <defs>
-        <linearGradient id="markSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#72AAE9"/><stop offset="1" stop-color="#204294"/></linearGradient>
-        <linearGradient id="markRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F07A6E"/><stop offset="1" stop-color="#E85F84"/></linearGradient>
+        <linearGradient id="markSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD166"/><stop offset=".5" stop-color="#FF8A4C"/><stop offset="1" stop-color="#F0506E"/></linearGradient>
+        <clipPath id="markTile"><rect width="28" height="28" rx="7.3"/></clipPath>
       </defs>
-      <rect width="28" height="28" rx="7.3" fill="url(#markSky)"/>
-      <path d="M18.09 9.33A7.42 7.42 0 1 0 18.09 18.67" fill="none" stroke="#FFF" stroke-width="2.69" stroke-linecap="round"/>
-      <circle cx="21.7" cy="13.02" r="2.38" fill="none" stroke="url(#markRing)" stroke-width="1.68"/>
+      <g clip-path="url(#markTile)"><rect width="28" height="28" fill="url(#markSky)"/>
+      <path d="M6.72 25.20L16.60 5.70L16.82 5.40L17.14 5.21L17.50 5.14L17.86 5.21L18.18 5.40L18.40 5.70L28.28 25.20z" fill="#7A2E5E"/><path d="M17.50 5.14L17.86 5.21L18.18 5.40L18.40 5.70L28.28 25.20L17.22 25.20L18.90 12.32z" fill="#9C3F6C"/>
+      <path d="M0.56 25.20L8.49 10.10L8.71 9.81L9.02 9.63L9.38 9.56L9.74 9.63L10.05 9.81L10.27 10.10L18.20 25.20z" fill="#451C4B"/><path d="M9.38 9.56L9.74 9.63L10.05 9.81L10.27 10.10L18.20 25.20L9.10 25.20L10.78 16.80z" fill="#5E2A5C"/>
+      <path d="M-8.40 20.44C-7.00 18.76 -2.52 18.48 -0.56 20.78C1.65 18.03 5.21 18.03 6.83 20.22C8.48 17.22 13.66 16.69 15.85 19.96C17.50 18.03 21.34 18.03 22.71 20.50C24.61 18.87 27.36 19.15 29.12 20.78C30.80 18.48 35.28 18.48 36.68 20.58V29H-9z" fill="#FFF3E4"/></g>
     </svg>
     <h1 id="appName">Two Above™</h1>
     <span class="sp"></span>

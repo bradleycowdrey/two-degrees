@@ -327,34 +327,80 @@ struct CitySearchField: View {
 
 // MARK: - Shared bits
 
-/// Small in-app mark, as the app icon (scripts/make-icon.py): the white C, open on the right with round
-/// caps, and the coral degree ring in its opening, on the diagonal sky. Geometry in fractions of `size`.
+/// Small in-app mark, as the app icon (scripts/make-icon.py): two peaks above the clouds at sunset.
+/// Geometry in fractions of `size`.
 struct AppMark: View {
     var size: CGFloat = 28
 
     var body: some View {
-        RoundedRectangle(cornerRadius: size * 0.26, style: .continuous)
-            .fill(LinearGradient(colors: [Color(hex: 0x72AAE9), Color(hex: 0x204294)],
-                                 startPoint: .topLeading, endPoint: .bottomTrailing))
-            .overlay {
-                ZStack {
-                    // The C: centre (0.44, 0.50), outer radius 0.313, stroke 0.096, ends at +/-39 degrees.
-                    Circle()
-                        .trim(from: 39.0 / 360.0, to: 321.0 / 360.0)
-                        .stroke(Color.white, style: StrokeStyle(lineWidth: size * 0.096, lineCap: .round))
-                        .frame(width: size * 0.530, height: size * 0.530)
-                        .offset(x: -size * 0.06)
-                    // The degree ring: centre (0.775, 0.465), outer radius 0.115, stroke 0.060.
-                    Circle()
-                        .strokeBorder(LinearGradient(colors: [Color(hex: 0xF07A6E), Color(hex: 0xE85F84)],
-                                                     startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: size * 0.060)
-                        .frame(width: size * 0.23, height: size * 0.23)
-                        .offset(x: size * 0.275, y: -size * 0.035)
-                }
-                .shadow(color: Color(hex: 0x0E1E50).opacity(0.28), radius: size * 0.012, y: size * 0.008)
-            }
-            .frame(width: size, height: size)
-            .accessibilityHidden(true)
+        ZStack {
+            LinearGradient(colors: [Color(hex: 0xFFD166), Color(hex: 0xFF8A4C), Color(hex: 0xF0506E)],
+                           startPoint: .top, endPoint: .bottom)
+            PeakShape(x: 0.625, top: 0.140, half: 0.385).fill(Color(hex: 0x7A2E5E))
+            PeakShape(x: 0.625, top: 0.140, half: 0.385, litSide: true).fill(Color(hex: 0x9C3F6C))
+            PeakShape(x: 0.335, top: 0.300, half: 0.315).fill(Color(hex: 0x451C4B))
+            PeakShape(x: 0.335, top: 0.300, half: 0.315, litSide: true).fill(Color(hex: 0x5E2A5C))
+            CloudBank().fill(Color(hex: 0xFFF3E4))
+        }
+        .frame(width: size, height: size)
+        .clipShape(RoundedRectangle(cornerRadius: size * 0.26, style: .continuous))
+        .accessibilityHidden(true)
+    }
+}
+
+/// One peak of the mark, with a rounded tip; or only its lit side, right of a ridge falling from the tip.
+private struct PeakShape: Shape {
+    let x: CGFloat, top: CGFloat, half: CGFloat
+    var litSide = false
+
+    func path(in rect: CGRect) -> Path {
+        let base: CGFloat = 0.90, radius: CGFloat = 0.036
+        func at(_ px: CGFloat, _ py: CGFloat) -> CGPoint {
+            CGPoint(x: rect.minX + px * rect.width, y: rect.minY + py * rect.height)
+        }
+        // Where the rounding tops out, a little below the sharp tip.
+        let crown = top + radius / sin(atan2(half, base - top)) - radius
+        var path = Path()
+        if litSide {
+            path.move(to: at(x, crown))
+            path.addArc(tangent1End: at(x + radius * tan((.pi / 2 - atan2(half, base - top)) / 2), crown),
+                        tangent2End: at(x + half, base), radius: radius * rect.width)
+            path.addLine(to: at(x + half, base))
+            path.addLine(to: at(x - 0.010, base))
+            path.addLine(to: at(x + 0.050, top + 0.300))
+        } else {
+            path.move(to: at(x - half, base))
+            path.addArc(tangent1End: at(x, top), tangent2End: at(x + half, base), radius: radius * rect.width)
+            path.addLine(to: at(x + half, base))
+        }
+        path.closeSubpath()
+        return path
+    }
+}
+
+/// The clouds under the mark's peaks, off both sides and the bottom.
+private struct CloudBank: Shape {
+    /// Cubic curves along the top edge: two control points and an end.
+    private static let curves: [(CGFloat, CGFloat, CGFloat, CGFloat, CGFloat, CGFloat)] = [
+        (-0.250, 0.670, -0.090, 0.660, -0.020, 0.742),
+        (0.059, 0.644, 0.186, 0.644, 0.244, 0.722),
+        (0.303, 0.615, 0.488, 0.596, 0.566, 0.713),
+        (0.625, 0.644, 0.762, 0.644, 0.811, 0.732),
+        (0.879, 0.674, 0.977, 0.684, 1.040, 0.742),
+        (1.100, 0.660, 1.260, 0.660, 1.310, 0.735)
+    ]
+
+    func path(in rect: CGRect) -> Path {
+        func at(_ px: CGFloat, _ py: CGFloat) -> CGPoint {
+            CGPoint(x: rect.minX + px * rect.width, y: rect.minY + py * rect.height)
+        }
+        var path = Path()
+        path.move(to: at(-0.300, 0.730))
+        for c in Self.curves { path.addCurve(to: at(c.4, c.5), control1: at(c.0, c.1), control2: at(c.2, c.3)) }
+        path.addLine(to: at(1.310, 1.1))
+        path.addLine(to: at(-0.300, 1.1))
+        path.closeSubpath()
+        return path
     }
 }
 
