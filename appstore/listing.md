@@ -82,18 +82,22 @@ fahrenheit,celsius,temperature,forecast,widget,lock screen,hourly,10 day,rain,uv
 
 ## Screenshots
 
-One landscape, the app icon's (sunset sky, peaks, a bank of cloud), runs across the five pictures of each set. Pieces
-of the real app float over it, arranged differently on every page, and the words sit on the clouds at the bottom left.
-No device frames. The app's own numbers and labels are never edited, only cut out.
+On the Cowdrey family standard (fonts, sizes and rules in `design/app-store/README.md` in
+[bradleycowdrey/cowdrey-one](https://github.com/bradleycowdrey/cowdrey-one/blob/main/design/app-store/README.md)):
+the real app in the family's device frames, in the icon's sunset, with one-line headlines. The colours and the words
+are in `scripts/store-theme.mjs`.
 
-1. Run **App Store screenshots** (Actions). It photographs the app in the Simulator (one frozen forecast for every
-   launch) and publishes the captures to the `appstore-screenshots` branch, with the drawn iPhone and iPad pictures in
-   `framed/`. The Mac captures (`store-*.png`) come from **Self-test**, on the `ci-shots` branch.
-2. `node scripts/store-pictures.mjs --raw=DIR --mac=DIR --menu="READING|TIME"` draws all fifteen from those two
-   branches into `appstore/screenshots/`.
+1. **App Store screenshots** (Actions) photographs the app in the Simulator (one frozen forecast for every launch) and
+   publishes the captures to the `appstore-screenshots` branch, with the finished iPhone and iPad pictures in `framed/`
+   (`node scripts/app-store-screens.mjs --raw=DIR` makes the same ones here). The captures are framed as they are.
+2. The Mac captures (`store-*.png`) come from **Self-test**, on the `ci-shots` branch.
+   `python3 scripts/make-store-screenshots.py RAW --mac MAC --screens DIR --only mac` cuts out the windows, and
+   `node scripts/store-frames.mjs --screens DIR` lays them on the template's desktop and MacBook.
 
 `appstore/screenshots/` is what "App Store listing" uploads:
 - iPhone 6.9" (1320 × 2868): `iphone-1.png` … `iphone-5.png`
 - iPad 13" (2064 × 2752): `ipad-1.png` … `ipad-5.png` (needed because the app also runs on iPad)
-- Mac (2880 × 1800): `mac-1.png` … `mac-5.png`
-
+- Mac (2880 × 1800): `mac-1.png` … `mac-5.png`, made as every family app's Mac set: the template's MacBook
+  (`device: 'macbook'`) showing its shared desktop (`desktop()`: wallpaper, menu bar with the app's reading and the
+  clock, Dock on page 5) with the app's real windows and widgets on it at their real size (the 2x captures at half
+  their pixels). `scripts/store-frames.mjs` lays the pages out with the word-for-word master copy.
