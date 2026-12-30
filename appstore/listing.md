@@ -82,23 +82,18 @@ fahrenheit,celsius,temperature,forecast,widget,lock screen,hourly,10 day,rain,uv
 
 ## Screenshots
 
-On the Cowdrey family standard (fonts, sizes and rules in `design/app-store/README.md` in
-[bradleycowdrey/cowdrey-one](https://github.com/bradleycowdrey/cowdrey-one/blob/main/design/app-store/README.md)):
-the real app, framed in Two Above's sky blue (`THEMES.twodegrees`).
-`.github/workflows/appstore-screenshots.yml` photographs the app in the Simulator (one frozen forecast for every
-launch) and publishes the captures to the `appstore-screenshots` branch, with a quick framing of them in `framed/`.
-The shipped set is made from those captures in two steps:
-1. `python3 scripts/make-store-screenshots.py --screens DIR --only iphone,ipad,mac` finishes the screens: the 10-day list from its title,
-   the tiles without the empty Averages tile, the city list on the app's sky, a full battery. Only layout is
-   changed; the app's own numbers and labels are never edited.
-2. `node scripts/app-store-screens.mjs --raw=DIR` frames the iPhone and iPad screens with
-   `design/app-store/store-frame.mjs` (a word-for-word copy of the master), and `node scripts/store-frames.mjs
-   --screens DIR` lays the Mac pieces (`mac-N-*.png`, `mac.json`) on the template's desktop and MacBook.
+One landscape, the app icon's (sunset sky, peaks, a bank of cloud), runs across the five pictures of each set. Pieces
+of the real app float over it, arranged differently on every page, and the words sit on the clouds at the bottom left.
+No device frames. The app's own numbers and labels are never edited, only cut out.
+
+1. Run **App Store screenshots** (Actions). It photographs the app in the Simulator (one frozen forecast for every
+   launch) and publishes the captures to the `appstore-screenshots` branch, with the drawn iPhone and iPad pictures in
+   `framed/`. The Mac captures (`store-*.png`) come from **Self-test**, on the `ci-shots` branch.
+2. `node scripts/store-pictures.mjs --raw=DIR --mac=DIR --menu="READING|TIME"` draws all fifteen from those two
+   branches into `appstore/screenshots/`.
 
 `appstore/screenshots/` is what "App Store listing" uploads:
 - iPhone 6.9" (1320 × 2868): `iphone-1.png` … `iphone-5.png`
 - iPad 13" (2064 × 2752): `ipad-1.png` … `ipad-5.png` (needed because the app also runs on iPad)
-- Mac (2880 × 1800): `mac-1.png` … `mac-5.png`, made as every family app's Mac set: the template's MacBook
-  (`device: 'macbook'`) showing its shared desktop (`desktop()`: wallpaper, menu bar with the app's reading and the
-  clock, Dock on page 5) with the app's real windows and widgets on it at their real size (the 2x captures at half
-  their pixels). `scripts/store-frames.mjs` lays the pages out with the word-for-word master copy.
+- Mac (2880 × 1800): `mac-1.png` … `mac-5.png`
+

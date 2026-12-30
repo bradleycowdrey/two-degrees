@@ -8,6 +8,11 @@ A **patch** (2.0.1) fixes things, a **minor** version (2.1.0) adds features, and
 (3.0.0) is a big redesign or a change that stops something working the way it did. The build number
 counts every change ever made, so each build is higher than the last.
 
+## [2.4.4] - 2026-12-30
+
+- **A new icon**: two peaks above the clouds at sunset, on iPhone, iPad, Mac, Android and the web, and as the logo inside the apps.
+- New App Store pictures, drawn in the icon's landscape.
+
 ## [2.4.3] - 2026-12-24
 
 - **Mac:** the app now shows as Two Above in Finder, Spotlight, the Dock and the installer window, which still said Two Degrees.
@@ -328,6 +333,7 @@ Also new on [bradcowdrey.com/two-degrees](https://bradcowdrey.com/two-degrees) s
 - First release: the weather in °F and °C at once, in the Dock (a live temperature on the icon) and the menu bar,
   with the next 24 hours, a 5-day forecast, up to five cities and a Share button. Data from Open-Meteo.
 
+[2.4.4]: https://github.com/bradleycowdrey/two-degrees/releases/tag/v2.4.4
 [2.4.3]: https://github.com/bradleycowdrey/two-degrees/releases/tag/v2.4.3
 [2.4.2]: https://github.com/bradleycowdrey/two-degrees/releases/tag/v2.4.2
 [2.4.1]: https://github.com/bradleycowdrey/two-degrees/releases/tag/v2.4.1
