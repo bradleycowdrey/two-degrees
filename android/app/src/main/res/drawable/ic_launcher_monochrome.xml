@@ -2,12 +2,12 @@
 <!-- Written by scripts/make-icon.py: the C and two peaks above the clouds, for Android 13 themed icons. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#FFFFFFFF" android:fillAlpha="0.35"
-        android:pathData="M42.54,78.97 L58.09,48.27 L58.34,47.92 L58.68,47.64 L59.08,47.46 L59.51,47.4 L59.94,47.46 L60.34,47.64 L60.67,47.92 L60.92,48.27 L76.47,78.97z" />
-    <path android:fillColor="#FFFFFFFF" android:fillAlpha="0.5"
-        android:pathData="M32.85,78.97 L45.32,55.21 L45.57,54.86 L45.91,54.59 L46.3,54.42 L46.73,54.36 L47.16,54.42 L47.55,54.59 L47.88,54.86 L48.13,55.21 L60.61,78.97z" />
-    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="7.56" android:strokeLineCap="round"
-        android:pathData="M69.08,62.33 A20.82,20.82 0 1 1 69.08,36.12" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeAlpha="0.55" android:strokeWidth="7.56" android:strokeLineCap="round"
+        android:pathData="M69.08,61.23 A20.82,20.82 0 1 1 69.08,35.02" />
+    <path android:fillColor="#FFFFFFFF" android:fillAlpha="0.6"
+        android:pathData="M40.34,83.38 L57.55,49.44 L57.76,49.13 L58.05,48.89 L58.4,48.74 L58.77,48.69 L59.15,48.74 L59.49,48.89 L59.78,49.13 L60,49.44 L77.21,83.38z" />
+    <path android:fillColor="#FFFFFFFF" android:fillAlpha="0.8"
+        android:pathData="M31.82,83.38 L46.47,55.44 L46.68,55.14 L46.97,54.9 L47.32,54.75 L47.68,54.7 L48.05,54.75 L48.39,54.9 L48.68,55.14 L48.9,55.44 L63.55,83.38z" />
     <path android:fillColor="#FFFFFFFF" android:fillAlpha="1"
-        android:pathData="M-23.85,80.07 C-19.44,74.56 -9.89,73.83 -4.75,79.7 C-1.08,75.3 10.67,74.56 15.81,80.59 C21.61,73.39 30.94,73.39 35.2,79.12 C39.53,71.26 53.12,69.86 58.85,78.46 C63.18,73.39 73.24,73.39 76.84,79.85 C81.83,75.59 89.03,76.33 93.66,80.59 C98.06,74.56 109.81,74.56 113.49,80.07 C117.89,75.3 127.44,75.3 131.85,80.07 L131.85,131.85 L-23.85,131.85z" />
+        android:pathData="M-23.85,78.6 C-19.44,73.09 -9.89,72.36 -4.75,78.24 C-1.08,73.83 10.67,73.09 15.81,79.12 C21.61,71.92 30.94,71.92 35.2,77.65 C39.53,69.79 53.12,68.39 58.85,76.99 C63.18,71.92 73.24,71.92 76.84,78.38 C81.83,74.12 89.03,74.86 93.66,79.12 C98.06,73.09 109.81,73.09 113.49,78.6 C117.89,73.83 127.44,73.83 131.85,78.6 L131.85,131.85 L-23.85,131.85z" />
 </vector>

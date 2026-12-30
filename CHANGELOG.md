@@ -10,7 +10,7 @@ counts every change ever made, so each build is higher than the last.
 
 ## [2.4.5] - 2026-12-30
 
-- **The icon** now carries the family's C, standing in the clouds with the two peaks inside it, on every platform and in the logo inside the apps.
+- **The icon** now carries the family's C, behind the two peaks above the clouds, on every platform and in the logo inside the apps.
 
 ## [2.4.4] - 2026-12-30
 
