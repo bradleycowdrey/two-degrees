@@ -18,7 +18,7 @@ Made by <a href="https://bradcowdrey.com">Bradley Cowdrey · bradcowdrey.com</a>
 </p>
 
 <p align="center">
-  <img src="docs/screenshot-mac.png" width="380" alt="Two Above on the Mac: the menu bar panel with Share, Add and Edit cities, °F | °C, Refresh and More in its header, the city chips, New York at 41°F with 5°C beside it on a clear sky, a Highlights card, and the next 24 hours.">
+  <img src="docs/screenshot-mac.png" width="380" alt="Two Above on the Mac: the menu bar panel with Share, Add and Edit cities, °F | °C, Refresh and More in its header, the city chips, New York at 33°F with 0°C beside it on a clear night sky, and the next 24 hours.">
   <a href="https://bradcowdrey.com/two-above"><img src="docs/screenshot-app.png" width="300" alt="Two Above in the browser: New York with the temperature in °F and °C side by side on the city's sky, the next 2 and 24 hours, a 10-day forecast and twelve detail tiles. Click to try it in your browser."></a><br>
   <sub>Left: the Mac app's menu bar panel. Right: the web app; click it to try it live at <a href="https://bradcowdrey.com/two-above">bradcowdrey.com/two-above</a> (also on <a href="https://bradleycowdrey.github.io/two-degrees/">GitHub Pages</a>).</sub>
 </p>
@@ -30,6 +30,7 @@ Pick which unit is large; the other always sits right next to it.
 
 ## What's new
 
+- **2.4.6**: the icon is now the family's C with two clouds at sunset.
 - **2.4.5**: the icon now carries the family's C, behind the two peaks above the clouds.
 - **2.4.4**: a new icon, two peaks above the clouds, on every platform and inside the apps.
 - **2.4.3**: on the Mac, Finder, Spotlight, the Dock and the installer window say Two Above too.

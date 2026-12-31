@@ -327,56 +327,39 @@ struct CitySearchField: View {
 
 // MARK: - Shared bits
 
-/// Small in-app mark, as the app icon (scripts/make-icon.py): the family's white C behind
-/// two peaks above the clouds, at sunset.
+/// Small in-app mark, as the app icon (scripts/make-icon.py): the family's white C with a big cream cloud and a
+/// small peach one, thinly outlined, drifting out of its opening on a late sunset.
 /// Geometry in fractions of `size`.
 struct AppMark: View {
     var size: CGFloat = 28
 
     var body: some View {
         ZStack {
-            LinearGradient(colors: [Color(hex: 0xFFB84D), Color(hex: 0xFF7A45), Color(hex: 0xE8436B)],
+            LinearGradient(stops: [.init(color: Color(hex: 0x12306F), location: 0),
+                                   .init(color: Color(hex: 0x2F5FA8), location: 0.36),
+                                   .init(color: Color(hex: 0xB9707F), location: 0.60),
+                                   .init(color: Color(hex: 0xFF7F36), location: 0.78),
+                                   .init(color: Color(hex: 0xFFA23F), location: 1)],
                            startPoint: .top, endPoint: .bottom)
-            LetterC().stroke(.white, style: StrokeStyle(lineWidth: size * 0.103, lineCap: .round))
-            PeakShape(x: 0.565, top: 0.405, half: 0.251).fill(Color(hex: 0x7A2E5E))
-            PeakShape(x: 0.565, top: 0.405, half: 0.251, litSide: true).fill(Color(hex: 0x9C3F6C))
-            PeakShape(x: 0.414, top: 0.488, half: 0.216).fill(Color(hex: 0x451C4B))
-            PeakShape(x: 0.414, top: 0.488, half: 0.216, litSide: true).fill(Color(hex: 0x5E2A5C))
-            CloudBank().fill(Color(hex: 0xFFF3E4))
+            shaded(LetterC().stroke(.white, style: StrokeStyle(lineWidth: size * 0.108, lineCap: .round)))
+            cloud(MarkCloud(x: 0.344, base: 0.572, width: 0.408), Color(hex: 0xFFF3E4))
+            cloud(MarkCloud(x: 0.603, base: 0.612, width: 0.228, mirrored: true), Color(hex: 0xFFBE88))
         }
         .frame(width: size, height: size)
         .clipShape(RoundedRectangle(cornerRadius: size * 0.26, style: .continuous))
         .accessibilityHidden(true)
     }
-}
 
-/// One peak of the mark, with a rounded tip; or only its lit side, right of a ridge falling from the tip.
-private struct PeakShape: Shape {
-    let x: CGFloat, top: CGFloat, half: CGFloat
-    var litSide = false
+    /// The outline sits outside the cloud: the fill covers the stroke's inner half.
+    private func cloud(_ shape: MarkCloud, _ color: Color) -> some View {
+        shaded(ZStack {
+            shape.stroke(Color(hex: 0xAEA1A6), style: StrokeStyle(lineWidth: size * 0.016, lineJoin: .round))
+            shape.fill(color)
+        }.compositingGroup())
+    }
 
-    func path(in rect: CGRect) -> Path {
-        let base: CGFloat = 0.90, radius: CGFloat = 0.0187
-        func at(_ px: CGFloat, _ py: CGFloat) -> CGPoint {
-            CGPoint(x: rect.minX + px * rect.width, y: rect.minY + py * rect.height)
-        }
-        // Where the rounding tops out, a little below the sharp tip.
-        let crown = top + radius / sin(atan2(half, base - top)) - radius
-        var path = Path()
-        if litSide {
-            path.move(to: at(x, crown))
-            path.addArc(tangent1End: at(x + radius * tan((.pi / 2 - atan2(half, base - top)) / 2), crown),
-                        tangent2End: at(x + half, base), radius: radius * rect.width)
-            path.addLine(to: at(x + half, base))
-            path.addLine(to: at(x - 0.005, base))
-            path.addLine(to: at(x + 0.026, top + 0.156))
-        } else {
-            path.move(to: at(x - half, base))
-            path.addArc(tangent1End: at(x, top), tangent2End: at(x + half, base), radius: radius * rect.width)
-            path.addLine(to: at(x + half, base))
-        }
-        path.closeSubpath()
-        return path
+    private func shaded(_ shape: some View) -> some View {
+        shape.shadow(color: Color(hex: 0x1E0F38).opacity(0.36), radius: size * 0.026, y: size * 0.009)
     }
 }
 
@@ -384,34 +367,38 @@ private struct PeakShape: Shape {
 private struct LetterC: Shape {
     func path(in rect: CGRect) -> Path {
         var path = Path()
-        path.addArc(center: CGPoint(x: rect.minX + 0.485 * rect.width, y: rect.minY + 0.420 * rect.height),
-                    radius: 0.2835 * rect.width, startAngle: .degrees(39), endAngle: .degrees(321), clockwise: false)
+        path.addArc(center: CGPoint(x: rect.minX + 0.495 * rect.width, y: rect.minY + 0.500 * rect.height),
+                    radius: 0.341 * rect.width, startAngle: .degrees(39), endAngle: .degrees(321), clockwise: false)
         return path
     }
 }
 
-/// The clouds under the mark's peaks, off both sides and the bottom.
-private struct CloudBank: Shape {
-    /// Cubic curves along the top edge: two control points and an end.
-    private static let curves: [(CGFloat, CGFloat, CGFloat, CGFloat, CGFloat, CGFloat)] = [
-        (-0.250, 0.770, -0.090, 0.760, -0.020, 0.842),
-        (0.059, 0.744, 0.186, 0.744, 0.244, 0.822),
-        (0.303, 0.715, 0.488, 0.696, 0.566, 0.813),
-        (0.625, 0.744, 0.762, 0.744, 0.811, 0.832),
-        (0.879, 0.774, 0.977, 0.784, 1.040, 0.842),
-        (1.100, 0.760, 1.260, 0.760, 1.310, 0.835)
+/// One of the mark's clouds: a bar with round ends on a flat base, and three puffs. Every piece runs the same way
+/// round, so the fill stays solid where they overlap.
+private struct MarkCloud: Shape {
+    let x: CGFloat, base: CGFloat, width: CGFloat
+    var mirrored = false
+    private static let puffs: [(x: CGFloat, y: CGFloat, radius: CGFloat)] = [
+        (0.24, 0.27, 0.17), (0.51, 0.33, 0.24), (0.78, 0.24, 0.165)
     ]
 
     func path(in rect: CGRect) -> Path {
+        let unit = width * rect.width
         func at(_ px: CGFloat, _ py: CGFloat) -> CGPoint {
-            CGPoint(x: rect.minX + px * rect.width, y: rect.minY + py * rect.height)
+            CGPoint(x: rect.minX + x * rect.width + px * unit, y: rect.minY + base * rect.height - py * unit)
         }
+        let end: CGFloat = 0.155
         var path = Path()
-        path.move(to: at(-0.300, 0.830))
-        for c in Self.curves { path.addCurve(to: at(c.4, c.5), control1: at(c.0, c.1), control2: at(c.2, c.3)) }
-        path.addLine(to: at(1.310, 1.1))
-        path.addLine(to: at(-0.300, 1.1))
+        path.move(to: at(end, 2 * end))
+        path.addArc(center: at(1 - end, end), radius: end * unit, startAngle: .degrees(-90), endAngle: .degrees(90), clockwise: false)
+        path.addArc(center: at(end, end), radius: end * unit, startAngle: .degrees(90), endAngle: .degrees(270), clockwise: false)
         path.closeSubpath()
+        for puff in Self.puffs {
+            let center = at(mirrored ? 1 - puff.x : puff.x, puff.y)
+            path.move(to: CGPoint(x: center.x + puff.radius * unit, y: center.y))
+            path.addArc(center: center, radius: puff.radius * unit, startAngle: .degrees(0), endAngle: .degrees(360), clockwise: false)
+            path.closeSubpath()
+        }
         return path
     }
 }

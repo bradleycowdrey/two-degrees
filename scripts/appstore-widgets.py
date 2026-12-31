@@ -57,12 +57,12 @@ def glow(img, xx, yy, cx, cy, rx, ry, colour, strength):
 
 
 def home_wallpaper(w, h, seed=41):
-    """A wallpaper for the Home Screen in the icon's sunset: plum under the status bar, opening to coral and a warm
-    gold horizon, so the widgets' blue cards stand clear."""
+    """A wallpaper for the Home Screen like the MacBook's desktop: a lighter cut of the icon's sky, blue through
+    a dusty rose to warm gold, so the widgets' deeper blue cards stand clear."""
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
     t = np.clip(yy / h * 0.9 + xx / w * 0.1, 0, 1)
-    img = ramp(t, [(0.0, (92, 30, 78)), (0.35, (176, 52, 92)), (0.70, (244, 112, 84)), (1.0, (255, 190, 112))])
-    img = glow(img, xx, yy, w * 0.85, h * 0.22, w * 0.6, h * 0.3, (232, 67, 107), 0.35)
+    img = ramp(t, [(0.0, (74, 120, 190)), (0.30, (150, 134, 172)), (0.62, (227, 145, 127)), (1.0, (255, 180, 94))])
+    img = glow(img, xx, yy, w * 0.85, h * 0.22, w * 0.6, h * 0.3, (255, 255, 255), 0.12)
     img = glow(img, xx, yy, w * 0.15, h * 0.85, w * 0.7, h * 0.3, (255, 200, 120), 0.30)
     return to_image(img, seed).convert("RGBA")
 
