@@ -84,7 +84,7 @@ fahrenheit,celsius,temperature,forecast,widget,lock screen,hourly,10 day,rain,uv
 
 On the Cowdrey family standard (fonts, sizes and rules in `design/app-store/README.md` in
 [bradleycowdrey/cowdrey-one](https://github.com/bradleycowdrey/cowdrey-one/blob/main/design/app-store/README.md)):
-the real app in the family's device frames, on a sunset ground, with one-line headlines. The colours and the words
+the real app in the family's device frames, on the icon's late sunset, with one-line headlines. The colours and the words
 are in `scripts/store-theme.mjs`.
 
 1. **App Store screenshots** (Actions) photographs the app in the Simulator (one frozen forecast for every launch) and

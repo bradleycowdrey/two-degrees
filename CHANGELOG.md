@@ -11,6 +11,7 @@ counts every change ever made, so each build is higher than the last.
 ## [2.4.6] - 2026-12-31
 
 - **The icon** is now the family's C with two outlined clouds, a big one and a small one, drifting out of its opening at sunset, on every platform and in the logo inside the apps.
+- App Store pictures on the icon's own sky, with a new headline for the widgets.
 
 ## [2.4.5] - 2026-12-30
 
