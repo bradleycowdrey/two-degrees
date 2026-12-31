@@ -9,8 +9,9 @@ import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const font = (name) => readFileSync(join(ROOT, 'design/app-store', name)).toString('base64');
-const cloud = (x, base, w, flip, colour) => `<g fill="${colour}" filter="url(#shadow)"><g transform="translate(${flip ? x + w : x} ${base}) scale(${flip ? -w : w} ${w})">
-<rect y="-.31" width="1" height=".31" rx=".155"/><circle cx=".24" cy="-.27" r=".17"/><circle cx=".51" cy="-.33" r=".24"/><circle cx=".78" cy="-.24" r=".165"/></g></g>`;
+const puffs = '<rect y="-.31" width="1" height=".31" rx=".155"/><circle cx=".24" cy="-.27" r=".17"/><circle cx=".51" cy="-.33" r=".24"/><circle cx=".78" cy="-.24" r=".165"/>';
+const cloud = (x, base, w, flip, colour) => `<g filter="url(#shadow)"><g transform="translate(${flip ? x + w : x} ${base}) scale(${flip ? -w : w} ${w})">
+<g fill="#AEA1A6" stroke="#AEA1A6" stroke-width="${10 / w}">${puffs}</g><g fill="${colour}">${puffs}</g></g></g>`;
 
 const html = `<style>
 @font-face { font-family: Fraunces; src: url(data:font/woff2;base64,${font('fraunces.woff2')}); font-weight: 100 900; }

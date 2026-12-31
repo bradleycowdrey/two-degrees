@@ -328,7 +328,7 @@ struct CitySearchField: View {
 // MARK: - Shared bits
 
 /// Small in-app mark, as the app icon (scripts/make-icon.py): the family's white C with a big cream cloud and a
-/// small peach one drifting out of its opening, on a late sunset.
+/// small peach one, thinly outlined, drifting out of its opening on a late sunset.
 /// Geometry in fractions of `size`.
 struct AppMark: View {
     var size: CGFloat = 28
@@ -342,12 +342,20 @@ struct AppMark: View {
                                    .init(color: Color(hex: 0xFFA23F), location: 1)],
                            startPoint: .top, endPoint: .bottom)
             shaded(LetterC().stroke(.white, style: StrokeStyle(lineWidth: size * 0.108, lineCap: .round)))
-            shaded(MarkCloud(x: 0.344, base: 0.572, width: 0.408).fill(Color(hex: 0xFFF3E4)))
-            shaded(MarkCloud(x: 0.603, base: 0.612, width: 0.228, mirrored: true).fill(Color(hex: 0xFFBE88)))
+            cloud(MarkCloud(x: 0.344, base: 0.572, width: 0.408), Color(hex: 0xFFF3E4))
+            cloud(MarkCloud(x: 0.603, base: 0.612, width: 0.228, mirrored: true), Color(hex: 0xFFBE88))
         }
         .frame(width: size, height: size)
         .clipShape(RoundedRectangle(cornerRadius: size * 0.26, style: .continuous))
         .accessibilityHidden(true)
+    }
+
+    /// The outline sits outside the cloud: the fill covers the stroke's inner half.
+    private func cloud(_ shape: MarkCloud, _ color: Color) -> some View {
+        shaded(ZStack {
+            shape.stroke(Color(hex: 0xAEA1A6), style: StrokeStyle(lineWidth: size * 0.016, lineJoin: .round))
+            shape.fill(color)
+        }.compositingGroup())
     }
 
     private func shaded(_ shape: some View) -> some View {

@@ -1,5 +1,5 @@
 // Two Above's colours for its store pictures, on the Cowdrey family template (design/app-store/store-frame.mjs, a
-// word-for-word copy of the master, whose own THEMES.twodegrees is the earlier sky blue): the app icon's sunset,
+// word-for-word copy of the master, whose own THEMES.twodegrees is the earlier sky blue): a sunset,
 // from ember through wine to plum, and a brighter sunset on the MacBook's desktop.
 export const THEME = {
   ground: ['#B9452F', '#7F2550', '#2B0F35'], glow: 'rgba(255, 170, 84, .34)', floor: 'rgba(232, 67, 107, .26)',

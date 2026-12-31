@@ -1106,7 +1106,7 @@ def glyph_layer(a, y0, y1):
 
 
 def home_wallpaper(w, h, seed=41):
-    """A wallpaper for the Home Screen in the icon's sunset: plum under the status bar, opening to coral and a warm
+    """A wallpaper for the Home Screen in the pictures' sunset: plum under the status bar, opening to coral and a warm
     gold horizon, so the widgets' blue cards stand clear."""
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
     t = np.clip(yy / h * 0.9 + xx / w * 0.1, 0, 1)

@@ -2,7 +2,8 @@
 
 The mark: the Cowdrey family's white C (open on the right, round caps) with two clouds drifting out of its opening: a
 big cream one, and a small peach one over the big one's lower right corner (40% of the small cloud overlaps it). The
-sky is a late Colorado sunset, dark blue at the top through a dusty rose to orange. Each shape has a soft shadow. All
+sky is a late Colorado sunset, dark blue at the top through a dusty rose to orange. Each cloud has a thin
+grey outline, and each shape a soft shadow. All
 geometry is in fractions of the icon width; the same shapes are drawn in Swift (AppMark in
 Sources/TwoDegrees/Views/PanelParts.swift) and in the web app's header (web/app.html), so change them together.
 Run from the repository root: python3 scripts/make-icon.py  (needs Pillow and numpy). Writes:
@@ -39,6 +40,7 @@ SMALL = (0.603, 0.612, 0.228, True, (0xFF, 0xBE, 0x88))
 # A cloud, in fractions of its width, up from its base: a bar with round ends, and three puffs (x, y, radius).
 BAR = 0.31
 PUFFS = ((0.24, 0.27, 0.17), (0.51, 0.33, 0.24), (0.78, 0.24, 0.165))
+OUTLINE = ((0xAE, 0xA1, 0xA6), 0.008)   # round each cloud: colour, width
 SHADOW = ((0x1E, 0x0F, 0x38), 0.36, 0.009, 0.013)   # colour, opacity, y offset, blur (fractions of the width)
 
 
@@ -62,10 +64,10 @@ def mark(n, scale=1.0):
     at = lambda x, y: (n * (0.5 + (x - 0.5) * scale), n * (0.5 + (y - 0.5) * scale))
     layer = Image.new("RGBA", (n, n), SHADOW[0] + (0,))
 
-    def add(ink, colour):
+    def add(ink, colour, shadow=True):
         _, alpha, dy, blur = SHADOW
         soft = ink.filter(ImageFilter.GaussianBlur(blur * n * scale)).point(lambda v: round(v * alpha))
-        for mask, tint, down in ((soft, SHADOW[0], round(dy * n * scale)), (ink, colour, 0)):
+        for mask, tint, down in ((soft, SHADOW[0], round(dy * n * scale)), (ink, colour, 0))[0 if shadow else 1:]:
             moved = Image.new("L", (n, n), 0)
             moved.paste(mask, (0, down))
             part = Image.new("RGBA", (n, n), tint + (0,))
@@ -83,13 +85,16 @@ def mark(n, scale=1.0):
         d.ellipse([x - stroke / 2, y - stroke / 2, x + stroke / 2, y + stroke / 2], fill=255)
     add(ink, C_COLOR)
     for cloud in (BIG, SMALL):
-        ink = Image.new("L", (n, n), 0)
-        d = ImageDraw.Draw(ink)
         (l, t, r, b), puffs = cloud_parts(cloud)
-        d.rounded_rectangle([*at(l, t), *at(r, b)], radius=n * scale * (b - t) / 2, fill=255)
-        for x, y, q in puffs:
-            d.ellipse([*at(x - q, y - q), *at(x + q, y + q)], fill=255)
-        add(ink, cloud[4])
+        for grow, colour in ((OUTLINE[1], OUTLINE[0]), (0, cloud[4])):   # the outline, then the cloud on it
+            ink = Image.new("L", (n, n), 0)
+            d = ImageDraw.Draw(ink)
+            d.rounded_rectangle([*at(l - grow, t - grow), *at(r + grow, b + grow)],
+                                radius=n * scale * ((b - t) / 2 + grow), fill=255)
+            for x, y, q in puffs:
+                q += grow
+                d.ellipse([*at(x - q, y - q), *at(x + q, y + q)], fill=255)
+            add(ink, colour, shadow=grow > 0)
     return layer
 
 
