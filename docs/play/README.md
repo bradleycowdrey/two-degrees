@@ -5,7 +5,7 @@ This folder is the Google Play store listing. `play-listing.yml` sends it to Pla
 
 - `listing.json`: the title (Two Above Weather), short and full description, contact email and website.
 - `icon.png`: 512 x 512, the app icon, from `scripts/make-icon.py` (Google rounds the corners).
-- `feature-graphic.png`: 1024 x 500.
+- `feature-graphic.png`: 1024 x 500, from `scripts/make-feature-graphic.mjs`.
 - `phone-1.png` to `phone-5.png`: the Android app in the emulator, from the self-test's screenshots
   (`ci-shots-android` branch), in the App Store's order: every temperature in both units, ten days, every
   detail, all your cities, widgets. The status and gesture bars are cropped and the sides widened to 9:16;

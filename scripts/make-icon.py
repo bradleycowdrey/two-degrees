@@ -1,8 +1,9 @@
 """Draws the Two Above app icon and writes every size the apps use.
 
-The mark: the Cowdrey family's white C (open on the right, round caps) behind two plum peaks (a far, tall one and a
-near, lower one, each with a lit side) that rise from a cream bank of cloud running off both sides and the bottom, on
-a sunset sky (#FFB84D at the top through #FF7A45 to #E8436B). One faint shadow under the C. All geometry is in fractions of the icon width; the same shapes are drawn in Swift (AppMark in
+The mark: the Cowdrey family's white C (open on the right, round caps) with two clouds drifting out of its opening: a
+big cream one, and a small peach one over the big one's lower right corner (40% of the small cloud overlaps it). The
+sky is a late Colorado sunset, dark blue at the top through a dusty rose to orange. Each shape has a soft shadow. All
+geometry is in fractions of the icon width; the same shapes are drawn in Swift (AppMark in
 Sources/TwoDegrees/Views/PanelParts.swift) and in the web app's header (web/app.html), so change them together.
 Run from the repository root: python3 scripts/make-icon.py  (needs Pillow and numpy). Writes:
   Resources/iOS/Assets.xcassets/AppIcon.appiconset/AppIcon.png  1024, full-bleed, opaque RGB, square corners
@@ -24,90 +25,71 @@ from PIL import Image, ImageDraw, ImageFilter
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 S = 4  # supersampling
 
-SKY = ((0.0, (0xFF, 0xB8, 0x4D)), (0.5, (0xFF, 0x7A, 0x45)), (1.0, (0xE8, 0x43, 0x6B)))   # top to bottom
-CLOUD = (0xFF, 0xF3, 0xE4)
-# A peak: its tip before rounding (x, y), half its width at BASE, the tip's radius, its shaded and lit colours.
-BASE = 0.90
-FAR = (0.565, 0.405, 0.251, 0.0187, (0x7A, 0x2E, 0x5E), (0x9C, 0x3F, 0x6C))
-NEAR = (0.414, 0.488, 0.216, 0.0187, (0x45, 0x1C, 0x4B), (0x5E, 0x2A, 0x5C))
+# The sky, top to bottom.
+SKY = ((0.0, (0x12, 0x30, 0x6F)), (0.36, (0x2F, 0x5F, 0xA8)), (0.60, (0xB9, 0x70, 0x7F)),
+       (0.78, (0xFF, 0x7F, 0x36)), (1.0, (0xFF, 0xA2, 0x3F)))
 # The C, in the family's proportions: its centre, outer radius and stroke, and the angle either side of 3 o'clock
 # where it ends, with round caps.
-C = (0.485, 0.420, 0.335, 0.103)
+C = (0.495, 0.500, 0.395, 0.108)
 C_END = 39.0
-C_COLOR = (255, 255, 255)
-C_SHADOW = ((60, 16, 50), 0.30, 0.008, 0.014)   # colour, opacity, y offset, blur (fractions of the width)
-# The top edge of the clouds: a start point, then cubic curves (two control points and an end). It runs past
-# both sides so the Android launcher can shift and crop it.
-CLOUD_START = (-0.560, 0.835)
-CLOUD_TOP = [((-0.500, 0.760), (-0.370, 0.750), (-0.300, 0.830)),
-             ((-0.250, 0.770), (-0.090, 0.760), (-0.020, 0.842)),
-             ((0.059, 0.744), (0.186, 0.744), (0.244, 0.822)),
-             ((0.303, 0.715), (0.488, 0.696), (0.566, 0.813)),
-             ((0.625, 0.744), (0.762, 0.744), (0.811, 0.832)),
-             ((0.879, 0.774), (0.977, 0.784), (1.040, 0.842)),
-             ((1.100, 0.760), (1.260, 0.760), (1.310, 0.835)),
-             ((1.370, 0.770), (1.500, 0.770), (1.560, 0.835))]
-CLOUD_BOTTOM = 1.560
+C_COLOR = (0xFF, 0xFF, 0xFF)
+# The clouds: left edge, flat base and width, mirrored or not, and colour. The small one is in front.
+BIG = (0.344, 0.572, 0.408, False, (0xFF, 0xF3, 0xE4))
+SMALL = (0.603, 0.612, 0.228, True, (0xFF, 0xBE, 0x88))
+# A cloud, in fractions of its width, up from its base: a bar with round ends, and three puffs (x, y, radius).
+BAR = 0.31
+PUFFS = ((0.24, 0.27, 0.17), (0.51, 0.33, 0.24), (0.78, 0.24, 0.165))
+SHADOW = ((0x1E, 0x0F, 0x38), 0.36, 0.009, 0.013)   # colour, opacity, y offset, blur (fractions of the width)
 
 
-def sky(w, h):
-    """The sunset, top to bottom, with a little noise so it does not band."""
-    y = np.linspace(0, 1, h)
+def sky(w, h, scale=1.0):
+    """The sunset, top to bottom, with a little noise so it does not band. Scaled about the middle, as the mark is."""
+    y = 0.5 + (np.linspace(0, 1, h) - 0.5) / scale
     rgb = np.stack([np.interp(y, [s for s, _ in SKY], [c[i] for _, c in SKY]) for i in range(3)], -1)
     rgb = np.repeat(rgb[:, None, :], w, 1) + np.random.default_rng(2).uniform(-0.5, 0.5, (h, w))[..., None]
     return Image.fromarray(np.clip(np.round(rgb), 0, 255).astype(np.uint8), "RGB")
 
 
-def peak_points(peak, steps=24):
-    """The peak's outline, left foot to right foot over a rounded tip, and the index of the tip's top."""
-    x, y, half, r = peak[:4]
-    a = math.atan2(half, BASE - y)              # half the angle at the tip
-    cy = y + r / math.sin(a)
-    arc = [(x + r * math.sin(t), cy - r * math.cos(t))
-           for t in (-(math.pi / 2 - a) + (math.pi - 2 * a) * i / steps for i in range(steps + 1))]
-    return [(x - half, BASE)] + arc + [(x + half, BASE)], 1 + steps // 2
-
-
-def cloud_points(steps=40):
-    pts, p0 = [CLOUD_START], CLOUD_START
-    for c1, c2, p1 in CLOUD_TOP:
-        for i in range(1, steps + 1):
-            t = i / steps
-            u = 1 - t
-            pts.append(tuple(u ** 3 * p0[k] + 3 * u * u * t * c1[k] + 3 * u * t * t * c2[k] + t ** 3 * p1[k] for k in (0, 1)))
-        p0 = p1
-    return pts + [(CLOUD_TOP[-1][2][0], CLOUD_BOTTOM), (CLOUD_START[0], CLOUD_BOTTOM)]
+def cloud_parts(cloud):
+    """A cloud's bar (left, top, right, bottom) and its puffs (x, y, radius), in fractions of the icon."""
+    x, base, w, flip = cloud[:4]
+    puffs = [(x + w * (1 - px if flip else px), base - w * py, w * r) for px, py, r in PUFFS]
+    return (x, base - BAR * w, x + w, base), puffs
 
 
 def mark(n, scale=1.0):
-    """The C and its shadow, the peaks and the clouds on transparency, scaled about the centre."""
-    at = lambda pts: [(n * (0.5 + (x - 0.5) * scale), n * (0.5 + (y - 0.5) * scale)) for x, y in pts]
+    """The C and the two clouds, each over its own shadow, on transparency, scaled about the centre."""
+    at = lambda x, y: (n * (0.5 + (x - 0.5) * scale), n * (0.5 + (y - 0.5) * scale))
+    layer = Image.new("RGBA", (n, n), SHADOW[0] + (0,))
+
+    def add(ink, colour):
+        _, alpha, dy, blur = SHADOW
+        soft = ink.filter(ImageFilter.GaussianBlur(blur * n * scale)).point(lambda v: round(v * alpha))
+        for mask, tint, down in ((soft, SHADOW[0], round(dy * n * scale)), (ink, colour, 0)):
+            moved = Image.new("L", (n, n), 0)
+            moved.paste(mask, (0, down))
+            part = Image.new("RGBA", (n, n), tint + (0,))
+            part.putalpha(moved)
+            layer.alpha_composite(part)
+
     ink = Image.new("L", (n, n), 0)
     d = ImageDraw.Draw(ink)
-    (cx, cy), (left, top), (right, bottom) = at([C[:2], (C[0] - C[2], C[1] - C[2]), (C[0] + C[2], C[1] + C[2])])
+    (cx, cy), (left, top), (right, bottom) = at(*C[:2]), at(C[0] - C[2], C[1] - C[2]), at(C[0] + C[2], C[1] + C[2])
     stroke = n * C[3] * scale
     d.arc([left, top, right, bottom], C_END, 360 - C_END, fill=255, width=max(1, round(stroke)))
     middle = (right - left - stroke) / 2
     for a in (math.radians(C_END), -math.radians(C_END)):
         x, y = cx + middle * math.cos(a), cy + middle * math.sin(a)
         d.ellipse([x - stroke / 2, y - stroke / 2, x + stroke / 2, y + stroke / 2], fill=255)
-    colour, alpha, dy, blur = C_SHADOW
-    soft = ink.filter(ImageFilter.GaussianBlur(blur * n * scale)).point(lambda v: round(v * alpha))
-    shadow = Image.new("L", (n, n), 0)
-    shadow.paste(soft, (0, round(dy * n * scale)))
-    layer = Image.new("RGBA", (n, n), colour + (0,))
-    layer.putalpha(shadow)
-    white = Image.new("RGBA", (n, n), C_COLOR + (0,))
-    white.putalpha(ink)
-    layer.alpha_composite(white)
-    d = ImageDraw.Draw(layer)
-    for peak in (FAR, NEAR):
-        pts, top = peak_points(peak)
-        d.polygon(at(pts), fill=peak[4] + (255,))
-        # The lit side: right of a ridge that falls from the tip.
-        ridge = [(peak[0] + 0.026, peak[1] + 0.156), (peak[0] - 0.005, BASE)]
-        d.polygon(at(pts[top:] + ridge[::-1]), fill=peak[5] + (255,))
-    d.polygon(at(cloud_points()), fill=CLOUD + (255,))
+    add(ink, C_COLOR)
+    for cloud in (BIG, SMALL):
+        ink = Image.new("L", (n, n), 0)
+        d = ImageDraw.Draw(ink)
+        (l, t, r, b), puffs = cloud_parts(cloud)
+        d.rounded_rectangle([*at(l, t), *at(r, b)], radius=n * scale * (b - t) / 2, fill=255)
+        for x, y, q in puffs:
+            d.ellipse([*at(x - q, y - q), *at(x + q, y + q)], fill=255)
+        add(ink, cloud[4])
     return layer
 
 
@@ -169,24 +151,31 @@ def masked(size, shape, radius=0.0):
 
 def monochrome_xml(scale):
     """The mark as a 108 dp vector, placed exactly like the adaptive foreground (themed icons). One colour, so
-    the C is fainter than the peaks in front of it."""
+    the big cloud is fainter than the small one in front of it."""
     u = 108
     f = lambda v: ("%.2f" % v).rstrip("0").rstrip(".")
-    at = lambda p: "%s,%s" % tuple(f(u * (0.5 + (v - 0.5) * scale)) for v in p)
-    line = lambda pts: "M" + " L".join(at(p) for p in pts) + "z"
-    cloud = "M" + at(CLOUD_START) + "".join(" C%s %s %s" % tuple(at(p) for p in c) for c in CLOUD_TOP)
-    cloud += " L%s L%sz" % (at((CLOUD_TOP[-1][2][0], CLOUD_BOTTOM)), at((CLOUD_START[0], CLOUD_BOTTOM)))
-    path = '    <path android:fillColor="#FFFFFFFF" android:fillAlpha="%s"\n        android:pathData="%s" />\n'
+    at = lambda x, y: "%s,%s" % (f(u * (0.5 + (x - 0.5) * scale)), f(u * (0.5 + (y - 0.5) * scale)))
+
+    def outline(cloud):
+        # Every piece runs the same way round, so where they overlap the fill stays solid.
+        (l, t, r, b), puffs = cloud_parts(cloud)
+        q = (b - t) / 2
+        arc = lambda radius, to: "A%s,%s 0 0 1 %s" % (f(u * radius * scale), f(u * radius * scale), to)
+        path = "M%s L%s %s L%s %sz" % (at(l + q, t), at(r - q, t), arc(q, at(r - q, b)), at(l + q, b), arc(q, at(l + q, t)))
+        for x, y, p in puffs:
+            path += " M%s %s %sz" % (at(x - p, y), arc(p, at(x + p, y)), arc(p, at(x - p, y)))
+        return path
+
     r = C[2] - C[3] / 2
     ends = [(C[0] + r * math.cos(a), C[1] + r * math.sin(a)) for a in (math.radians(C_END), -math.radians(C_END))]
-    arc = ('    <path android:strokeColor="#FFFFFFFF" android:strokeAlpha="0.55" android:strokeWidth="%s" android:strokeLineCap="round"\n'
-           '        android:pathData="M%s A%s,%s 0 1 1 %s" />\n') % (f(u * C[3] * scale), at(ends[0]), f(u * r * scale), f(u * r * scale), at(ends[1]))
+    arc = ('    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="%s" android:strokeLineCap="round"\n'
+           '        android:pathData="M%s A%s,%s 0 1 1 %s" />\n') % (f(u * C[3] * scale), at(*ends[0]), f(u * r * scale), f(u * r * scale), at(*ends[1]))
+    path = '    <path android:fillColor="#FFFFFFFF" android:fillAlpha="%s"\n        android:pathData="%s" />\n'
     return ('<?xml version="1.0" encoding="utf-8"?>\n'
-            '<!-- Written by scripts/make-icon.py: the C and two peaks above the clouds, for Android 13 themed icons. -->\n'
+            '<!-- Written by scripts/make-icon.py: the C and its two clouds, for Android 13 themed icons. -->\n'
             '<vector xmlns:android="http://schemas.android.com/apk/res/android"\n'
             '    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">\n'
-            + arc + path % ("0.6", line(peak_points(FAR, 8)[0])) + path % ("0.8", line(peak_points(NEAR, 8)[0]))
-            + path % ("1", cloud) + '</vector>\n')
+            + arc + path % ("0.5", outline(BIG)) + path % ("1", outline(SMALL)) + '</vector>\n')
 
 
 def save(img, *path):
@@ -211,11 +200,11 @@ def main():
     for folder, px in (("mipmap-mdpi", 48), ("mipmap-hdpi", 72), ("mipmap-xhdpi", 96), ("mipmap-xxhdpi", 144), ("mipmap-xxxhdpi", 192)):
         save(masked(px, "square", 0.2), *res, folder, "ic_launcher.png")
         save(masked(px, "circle"), *res, folder, "ic_launcher_round.png")
-    # Adaptive icon (Android 8+): the launcher shows the middle 72 of 108 dp, so the mark is drawn at 68%, a
-    # touch larger than that window, and the clouds run past every edge of it.
+    # Adaptive icon (Android 8+): the launcher shows the middle 72 of 108 dp, so the mark and the sky are
+    # drawn at 68%, a touch larger than that window; past it the sky keeps its end colours.
     scale = 0.68
     save(mark(432 * S, scale).resize((432, 432), Image.LANCZOS), *res, "drawable-nodpi", "ic_launcher_foreground.png")
-    save(sky(432 * S, 432 * S).resize((432, 432), Image.LANCZOS), *res, "drawable-nodpi", "ic_launcher_background.png")
+    save(sky(432 * S, 432 * S, scale).resize((432, 432), Image.LANCZOS), *res, "drawable-nodpi", "ic_launcher_background.png")
     save(masked(256, "square", 0.26), *res, "drawable-nodpi", "app_mark.png")
     p = os.path.join(ROOT, *res, "drawable", "ic_launcher_monochrome.xml")
     with open(p, "w") as fh:

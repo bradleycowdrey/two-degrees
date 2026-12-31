@@ -30,6 +30,7 @@ Pick which unit is large; the other always sits right next to it.
 
 ## What's new
 
+- **2.4.6**: the icon is now the family's C with two clouds at sunset.
 - **2.4.5**: the icon now carries the family's C, behind the two peaks above the clouds.
 - **2.4.4**: a new icon, two peaks above the clouds, on every platform and inside the apps.
 - **2.4.3**: on the Mac, Finder, Spotlight, the Dock and the installer window say Two Above too.
